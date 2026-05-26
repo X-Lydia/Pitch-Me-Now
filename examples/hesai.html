@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HESAI — Pitch Me Now</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- English fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- HarmonyOS Sans SC -->
+  <link
+    href="https://chinese-fonts-cdn.deno.dev/packages/HarmonyOS_Sans_SC/dist/HarmonyOS_Sans_SC/result.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg: #0c0c0c;
+      --bg-card: #141417;
+      --bg-card-hover: #1a1a1f;
+      --border: rgba(215, 226, 234, 0.12);
+      --border-strong: rgba(215, 226, 234, 0.22);
+      --text: #d7e2ea;
+      --text-muted: rgba(215, 226, 234, 0.55);
+      --text-faint: rgba(215, 226, 234, 0.35);
+      --bull: #00d27f;
+      --bear: #ff5c5c;
+      --warn: #ffb13a;
+      --accent: #4dabf7;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Geist', 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+      font-feature-settings: 'ss01' on, 'ss02' on;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .font-cn {
+      font-family: 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+      letter-spacing: 0.005em;
+    }
+
+    .font-mono { font-family: 'Geist Mono', monospace; }
+
+    .hero-heading {
+      background: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    .hero-heading-warm {
+      background: linear-gradient(180deg, #5b5650 0%, #d8c4a8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    /* Grain */
+    .grain::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.04;
+      z-index: 100;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' /%3E%3C/svg%3E");
+    }
+
+    /* Strength bar */
+    .strength-bar {
+      height: 8px;
+      background: rgba(215, 226, 234, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .strength-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Tabs */
+    .tab-btn {
+      position: relative;
+      padding: 14px 28px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--text); }
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: -1px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 1px;
+    }
+
+    /* Sticky stacking layer cards */
+    .layer-stack { position: relative; }
+    .layer-stack-item { position: sticky; margin-bottom: 24px; }
+    .layer-stack-item[data-i="0"] { top: 84px; }
+    .layer-stack-item[data-i="1"] { top: 144px; }
+    .layer-stack-item[data-i="2"] { top: 204px; }
+    .layer-stack-item[data-i="3"] { top: 264px; }
+    .layer-stack-item[data-i="4"] { top: 324px; }
+
+    .layer-card-shell {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.3s;
+    }
+    .layer-card-shell:hover { border-color: var(--border-strong); }
+
+    .layer-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 28px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      min-height: 60px;
+    }
+    .layer-card-body { padding: 32px 28px 40px; }
+
+    @media (min-width: 768px) {
+      .layer-card-header { padding: 18px 40px; }
+      .layer-card-body { padding: 40px 40px 56px; }
+    }
+
+    /* Vertical timeline */
+    .tl-wrap { position: relative; max-width: 1100px; margin: 0 auto; padding: 16px 0; }
+    .tl-spine {
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, transparent 0%, var(--border) 8%, var(--border) 92%, transparent 100%);
+    }
+    @media (min-width: 768px) {
+      .tl-spine { left: 50%; transform: translateX(-0.5px); }
+    }
+
+    .tl-event { position: relative; padding-left: 56px; margin-bottom: 36px; }
+    @media (min-width: 768px) {
+      .tl-event {
+        padding-left: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 64px;
+      }
+      .tl-event.right .tl-card-wrap { grid-column: 2; }
+      .tl-event.left .tl-card-wrap { grid-column: 1; display: flex; justify-content: flex-end; }
+    }
+
+    .tl-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 24px;
+      max-width: 420px;
+      transition: border-color 0.3s, background 0.3s, transform 0.3s;
+      cursor: default;
+    }
+    .tl-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+    .tl-card.error {
+      border-color: rgba(255, 92, 92, 0.28);
+      background: linear-gradient(135deg, rgba(255, 92, 92, 0.04), transparent 60%), var(--bg-card);
+    }
+    .tl-card.pivot {
+      border-color: rgba(255, 177, 58, 0.28);
+      background: linear-gradient(135deg, rgba(255, 177, 58, 0.04), transparent 60%), var(--bg-card);
+    }
+
+    .tl-year {
+      font-family: 'Geist Mono', monospace;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .tl-card.error .tl-year { color: var(--bear); }
+    .tl-card.pivot .tl-year { color: var(--warn); }
+
+    .tl-title {
+      font-family: 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .tl-desc {
+      font-family: 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: 14px;
+      top: 24px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 3px solid var(--bg);
+      z-index: 2;
+    }
+    @media (min-width: 768px) {
+      .tl-dot { left: 50%; transform: translateX(-50%); }
+    }
+    .tl-dot.milestone { background: var(--text); box-shadow: 0 0 0 4px rgba(215, 226, 234, 0.12); }
+    .tl-dot.error { background: var(--bear); box-shadow: 0 0 0 4px rgba(255, 92, 92, 0.18); }
+    .tl-dot.pivot { background: var(--warn); box-shadow: 0 0 0 4px rgba(255, 177, 58, 0.18); }
+
+    /* Chip */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: rgba(215, 226, 234, 0.03);
+    }
+    .chip.bull { border-color: rgba(0, 210, 127, 0.3); color: var(--bull); background: rgba(0, 210, 127, 0.06); }
+    .chip.bear { border-color: rgba(255, 92, 92, 0.3); color: var(--bear); background: rgba(255, 92, 92, 0.06); }
+    .chip.warn { border-color: rgba(255, 177, 58, 0.3); color: var(--warn); background: rgba(255, 177, 58, 0.06); }
+
+    .pull-quote {
+      border-left: 2px solid var(--text);
+      padding: 16px 20px;
+      background: rgba(215, 226, 234, 0.025);
+      font-style: italic;
+      color: var(--text);
+    }
+
+    [data-tab-content] { display: none; }
+    [data-tab-content].active { display: block; animation: fadeIn 0.4s ease-out; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .thesis-card {
+      transition: transform 0.3s, background 0.3s, border-color 0.3s;
+    }
+    .thesis-card:hover {
+      transform: translateY(-2px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+  </style>
+</head>
+
+<body class="grain">
+  <!-- ============ NAV ============ -->
+  <nav class="px-6 md:px-12 pt-6 md:pt-8">
+    <a href="#" class="text-sm font-medium tracking-wider uppercase text-[#d7e2ea]">PITCH ME NOW</a>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section class="px-6 md:px-12 pt-20 md:pt-28 pb-16">
+    <div class="max-w-[1400px] mx-auto">
+
+      <div class="flex items-center gap-3 mb-8 font-mono text-xs tracking-wider text-[var(--text-faint)] flex-wrap">
+        <span class="px-3 py-1 border border-[var(--border)] rounded-full">NASDAQ : HSAI</span>
+        <span class="px-3 py-1 border border-[var(--border)] rounded-full">HK : 02525</span>
+        <span>·</span>
+        <span>UPDATED 2026.05.15</span>
+        <span>·</span>
+        <span>AUTOMOTIVE LIDAR · ROBOTICS · PHYSICAL AI</span>
+      </div>
+
+      <h1
+        class="hero-heading font-black uppercase tracking-tighter leading-none whitespace-nowrap"
+        style="font-size: clamp(4rem, 17vw, 17rem); margin-left: -0.04em;"
+      >
+        HESAI
+      </h1>
+
+      <p
+        class="font-cn font-light text-[var(--text-muted)] mt-6 md:mt-8 max-w-3xl"
+        style="font-size: clamp(1rem, 1.6vw, 1.5rem); line-height: 1.5;"
+      >
+        从"危险气体检测"差点做不下去、被迫 ALL IN 激光雷达的硅谷创业公司，到全球首家全年盈利的车规 LiDAR 上市公司——一个"被市场逼出来的专注"如何变成工程型护城河的故事。
+      </p>
+
+      <!-- Strength signature bars -->
+      <div class="mt-14 md:mt-20 grid md:grid-cols-2 gap-6 max-w-3xl">
+        <div>
+          <div class="flex items-baseline justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-[var(--bull)] font-mono text-xs tracking-widest uppercase">Bull</span>
+              <span class="font-cn text-sm text-[var(--text-muted)]">论据强度</span>
+            </div>
+            <span class="font-mono text-sm text-[var(--bull)]">MEDIUM-HIGH</span>
+          </div>
+          <div class="strength-bar">
+            <span style="width: 68%; background: linear-gradient(90deg, #006e42 0%, #00d27f 100%);"></span>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-baseline justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-[var(--bear)] font-mono text-xs tracking-widest uppercase">Bear</span>
+              <span class="font-cn text-sm text-[var(--text-muted)]">论据强度</span>
+            </div>
+            <span class="font-mono text-sm text-[var(--bear)]">MEDIUM</span>
+          </div>
+          <div class="strength-bar">
+            <span style="width: 52%; background: linear-gradient(90deg, #8a2929 0%, #ff5c5c 100%);"></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ QUICK KPIs ============ -->
+  <section class="px-6 md:px-12 py-12">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-[var(--border)] border border-[var(--border)] rounded-2xl overflow-hidden">
+
+        <div class="bg-[var(--bg-card)] p-6">
+          <div class="text-[var(--text-faint)] text-xs font-mono uppercase tracking-wider mb-3">Revenue FY25</div>
+          <div class="font-mono text-3xl font-semibold">$433M</div>
+          <div class="text-[var(--bull)] text-xs font-mono mt-2">▲ +45.8% YoY · 强增长</div>
+        </div>
+
+        <div class="bg-[var(--bg-card)] p-6">
+          <div class="text-[var(--text-faint)] text-xs font-mono uppercase tracking-wider mb-3">Gross Margin FY25</div>
+          <div class="font-mono text-3xl font-semibold">41.8%</div>
+          <div class="text-[var(--bull)] text-xs font-mono mt-2">▲ vs 速腾 26.5% · 领先 15pp</div>
+        </div>
+
+        <div class="bg-[var(--bg-card)] p-6">
+          <div class="text-[var(--text-faint)] text-xs font-mono uppercase tracking-wider mb-3">Net Income FY25</div>
+          <div class="font-mono text-3xl font-semibold">+¥436M</div>
+          <div class="text-[var(--bull)] text-xs font-mono mt-2">▲ 行业首家年度盈利</div>
+        </div>
+
+        <div class="bg-[var(--bg-card)] p-6">
+          <div class="text-[var(--text-faint)] text-xs font-mono uppercase tracking-wider mb-3">Shipments FY25</div>
+          <div class="font-mono text-3xl font-semibold">1.62M</div>
+          <div class="text-[var(--bull)] text-xs font-mono mt-2">▲ +223% · 出货量三倍</div>
+        </div>
+
+        <div class="bg-[var(--bg-card)] p-6">
+          <div class="text-[var(--text-faint)] text-xs font-mono uppercase tracking-wider mb-3">Cash + Equity</div>
+          <div class="font-mono text-3xl font-semibold">$1.07B</div>
+          <div class="text-[var(--text-muted)] text-xs font-mono mt-2">─ 低杠杆 + 双重上市</div>
+        </div>
+
+        <div class="bg-[var(--bg-card)] p-6">
+          <div class="text-[var(--text-faint)] text-xs font-mono uppercase tracking-wider mb-3">Q1 2026 Guide</div>
+          <div class="font-mono text-3xl font-semibold">+24–33%</div>
+          <div class="text-[var(--warn)] text-xs font-mono mt-2">⚠ 增速从 +46% 显著放缓</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB NAV ============ -->
+  <section class="px-6 md:px-12 pt-12 sticky top-0 z-40" style="background: linear-gradient(180deg, var(--bg) 70%, transparent 100%);">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="flex items-center justify-between border-b border-[var(--border)]">
+        <div class="flex">
+          <button class="tab-btn active" data-tab="story">公司故事 · Story</button>
+          <button class="tab-btn" data-tab="thesis">投资观点 · Thesis</button>
+          <button class="tab-btn" data-tab="watch">关注事项 · Watch</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STORY TAB ============ -->
+  <div data-tab-content="story" class="active">
+
+    <!-- TIMELINE -->
+    <section class="px-6 md:px-12 py-20">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="flex items-baseline justify-between mb-12 flex-wrap gap-4">
+          <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2rem, 5vw, 4rem);">Timeline</h2>
+          <div class="hidden sm:flex items-center gap-4 text-xs font-cn tracking-wider text-[var(--text-muted)]">
+            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[var(--text)]"></span>里程碑</span>
+            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[var(--bear)]"></span>至暗时刻</span>
+            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[var(--warn)]"></span>转向</span>
+          </div>
+        </div>
+
+        <div class="tl-wrap">
+          <div class="tl-spine"></div>
+
+          <!-- 2012 硅谷酒桌 -->
+          <div class="tl-event left">
+            <div class="tl-card-wrap"><div class="tl-card">
+              <div class="tl-year">2012</div>
+              <div class="tl-title">起点 · 硅谷酒桌</div>
+              <div class="tl-desc">李一帆 + 孙恺在硅谷喝酒，吹牛"要不然搞一个 billion dollar company"。三周后拉清华学长向少卿入伙。</div>
+            </div></div>
+            <div class="tl-dot milestone"></div>
+          </div>
+
+          <!-- 2014.10 创立 -->
+          <div class="tl-event right">
+            <div class="tl-card-wrap"><div class="tl-card">
+              <div class="tl-year">2014.10</div>
+              <div class="tl-title">公司创立 · 圣何塞</div>
+              <div class="tl-desc">为纪念创立于 San Jose，公司定名"禾赛"（He = 河 + Sai = 赛）。起步业务：危险气体激光检测。</div>
+            </div></div>
+            <div class="tl-dot milestone"></div>
+          </div>
+
+          <!-- 2014-2017 气体检测困境 -->
+          <div class="tl-event left">
+            <div class="tl-card-wrap"><div class="tl-card error">
+              <div class="tl-year">2014–17</div>
+              <div class="tl-title">第 1 次至暗时刻 · 气体检测做不下去</div>
+              <div class="tl-desc">中国气体传感器整个市场只有 4 亿人民币，撑不起"billion dollar company"——3 年困境，被迫寻找新赛道。</div>
+            </div></div>
+            <div class="tl-dot error"></div>
+          </div>
+
+          <!-- 2017 ALL IN LiDAR -->
+          <div class="tl-event right">
+            <div class="tl-card-wrap"><div class="tl-card pivot">
+              <div class="tl-year">2017</div>
+              <div class="tl-title">战略转向 · ALL IN 激光雷达</div>
+              <div class="tl-desc">不是 visionary 选择，是没有别的路。李一帆当年对媒体说"我们造出了无人车上的核武器"——当时禾赛还没有大客户。</div>
+            </div></div>
+            <div class="tl-dot pivot"></div>
+          </div>
+
+          <!-- 2018 Baidu Apollo -->
+          <div class="tl-event left">
+            <div class="tl-card-wrap"><div class="tl-card">
+              <div class="tl-year">2018</div>
+              <div class="tl-title">Baidu Apollo 首单</div>
+              <div class="tl-desc">高精度 + Robotaxi 路线打通。Pandar 系列对标 Velodyne，单价 ~$8,000，攻占 L4 自动驾驶高端市场。</div>
+            </div></div>
+            <div class="tl-dot milestone"></div>
+          </div>
+
+          <!-- 2021 乘用车定点危机 -->
+          <div class="tl-event right">
+            <div class="tl-card-wrap"><div class="tl-card error">
+              <div class="tl-year">2021</div>
+              <div class="tl-title">第 2 次至暗时刻 · 乘用车几乎输给速腾</div>
+              <div class="tl-desc">禾赛只拿到 4 家车厂、十几款车型；速腾已拿下 40+ 款。Robotaxi 路线的单价 $8,000 上不了车，差点被结构性按死。</div>
+            </div></div>
+            <div class="tl-dot error"></div>
+          </div>
+
+          <!-- 2021.Q4 拿下理想 L9 -->
+          <div class="tl-event left">
+            <div class="tl-card-wrap"><div class="tl-card">
+              <div class="tl-year">2021.Q4</div>
+              <div class="tl-title">钢丝转弯 · 拿下理想 L9 定点</div>
+              <div class="tl-desc">AT128 把激光雷达从"光学装配厂"变成"半导体封装厂"。2022 销量 4 倍增长，理想 L9/L8/L7 卖爆。</div>
+            </div></div>
+            <div class="tl-dot milestone"></div>
+          </div>
+
+          <!-- 2023.02 NASDAQ IPO -->
+          <div class="tl-event right">
+            <div class="tl-card-wrap"><div class="tl-card">
+              <div class="tl-year">2023.02</div>
+              <div class="tl-title">NASDAQ IPO · 中国激光雷达第一股</div>
+              <div class="tl-desc">代码 HSAI，募资 $190M，市值 $2.4B。从硅谷起步，9 年后回到美国资本市场。</div>
+            </div></div>
+            <div class="tl-dot milestone"></div>
+          </div>
+
+          <!-- 2024.01 CMC List -->
+          <div class="tl-event left">
+            <div class="tl-card-wrap"><div class="tl-card error">
+              <div class="tl-year">2024.01</div>
+              <div class="tl-title">第 3 次至暗时刻 · DOD 列入 CMC List</div>
+              <div class="tl-desc">美国国防部"Chinese Military Companies"清单。2025.07 DC 法院维持决定。代价至今未偿还——海外业务的非关税壁垒。</div>
+            </div></div>
+            <div class="tl-dot error"></div>
+          </div>
+
+          <!-- 2025.09 HK 双重上市 -->
+          <div class="tl-event right">
+            <div class="tl-card-wrap"><div class="tl-card">
+              <div class="tl-year">2025.09</div>
+              <div class="tl-title">HK 双重主要上市 · 02525.HK</div>
+              <div class="tl-desc">募资 HKD 4.16B（~$530M），首日开盘 HKD 244，市值 $4.6B。全球第一家双重主要上市的激光雷达公司。</div>
+            </div></div>
+            <div class="tl-dot milestone"></div>
+          </div>
+
+          <!-- 2026.03 首家年度盈利 -->
+          <div class="tl-event left">
+            <div class="tl-card-wrap"><div class="tl-card">
+              <div class="tl-year">2026.03</div>
+              <div class="tl-title">里程碑 · 行业首家全年盈利</div>
+              <div class="tl-desc">FY2025 营收 $433M (+45.8%)、GM 41.8%、净利 ¥436M、出货 162 万台。"激光雷达应该是商品"被证明。</div>
+            </div></div>
+            <div class="tl-dot milestone"></div>
+          </div>
+
+          <!-- 2026.04 Kosmo / 物理 AI -->
+          <div class="tl-event right">
+            <div class="tl-card-wrap"><div class="tl-card pivot">
+              <div class="tl-year">2026.04</div>
+              <div class="tl-title">战略转向 · 物理 AI 基础设施</div>
+              <div class="tl-desc">发布 Kosmo 空间智能 AI 硬件 + 机器人电源模组三线齐发。第二曲线占位——但下一波是真兑现还是借势，未知。</div>
+            </div></div>
+            <div class="tl-dot pivot"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 LAYER CARDS — sticky stacking -->
+    <section class="px-6 md:px-12 pt-12 pb-32">
+      <div class="max-w-[1400px] mx-auto">
+
+        <div class="flex items-baseline justify-between mb-16">
+          <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2rem, 5vw, 4rem);">五层结构</h2>
+          <span class="font-mono text-xs tracking-widest text-[var(--text-faint)]">5 LAYERS / SCROLL TO STACK</span>
+        </div>
+
+        <div class="layer-stack">
+
+          <!-- Layer 01 — 人物 -->
+          <div class="layer-stack-item" data-i="0">
+            <div class="layer-card-shell">
+              <div class="layer-card-header">
+                <div class="flex items-center gap-4">
+                  <span class="font-black text-3xl md:text-4xl leading-none" style="color: var(--text);">01</span>
+                  <div class="h-8 w-px bg-[var(--border)]"></div>
+                  <span class="font-cn text-sm font-medium uppercase tracking-wider text-[var(--text-muted)]">人物层 · Who</span>
+                </div>
+                <span class="font-mono text-xs text-[var(--text-faint)] tracking-widest hidden md:inline">FIRST PRINCIPLES</span>
+              </div>
+              <div class="layer-card-body">
+                <h3 class="font-cn font-medium text-2xl md:text-3xl leading-tight mb-6">
+                  三个 85 后理工互补的人——起点是"想搞个大事"，不是"看见远见"
+                </h3>
+                <ul class="font-cn space-y-3 text-[var(--text-muted)] text-base leading-relaxed mb-6">
+                  <li>· <strong class="text-[var(--text)]">李一帆</strong>（CEO，清华精仪 + UIUC 机器人博士）从 Western Digital 磁头控制转激光雷达——能力迁移不是抽象的</li>
+                  <li>· <strong class="text-[var(--text)]">孙恺</strong>（首席科学家，上交大热能 + 斯坦福 ME/EE 双博士）的散热与可靠性背景是 AT128 量产化的隐性原因</li>
+                  <li>· <strong class="text-[var(--text)]">向少卿</strong>（CTO，清华精仪 + 斯坦福 EE/ME 双硕士）负责"把方案落地"——三人正好各踩光学 / 机械 / 电子一只脚</li>
+                </ul>
+                <div class="pull-quote font-cn text-lg max-w-2xl">
+                  "我们造出了无人车上的<strong>核武器</strong>。"
+                  <div class="text-xs not-italic text-[var(--text-faint)] font-mono mt-2">— 李一帆，新浪科技专访 2017.04（当时禾赛还没有大客户）</div>
+                </div>
+                <p class="font-cn text-sm text-[var(--text-muted)] mt-6 max-w-2xl">
+                  <span class="text-[var(--accent)] font-medium">这一层告诉我们：</span>禾赛不是"AI 天才看到未来"的故事，是"友谊 + 野心"先于"赛道判断"——这反而解释了为什么他们后面能 pivot。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layer 02 — 押注 -->
+          <div class="layer-stack-item" data-i="1">
+            <div class="layer-card-shell">
+              <div class="layer-card-header">
+                <div class="flex items-center gap-4">
+                  <span class="font-black text-3xl md:text-4xl leading-none" style="color: var(--text);">02</span>
+                  <div class="h-8 w-px bg-[var(--border)]"></div>
+                  <span class="font-cn text-sm font-medium uppercase tracking-wider text-[var(--text-muted)]">押注层 · Bet</span>
+                </div>
+                <span class="font-mono text-xs text-[var(--text-faint)] tracking-widest hidden md:inline">CONTRARIAN</span>
+              </div>
+              <div class="layer-card-body">
+                <h3 class="font-cn font-medium text-2xl md:text-3xl leading-tight mb-6">
+                  反共识不是"LiDAR 会火"——是"LiDAR 会以乘用车 ADAS 而非 Robotaxi 的姿势火"
+                </h3>
+                <ul class="font-cn space-y-3 text-[var(--text-muted)] text-base leading-relaxed mb-6">
+                  <li>· 2017 年的事实标准是 <strong class="text-[var(--text)]">Velodyne HDL-64E 卖 $75,000/台</strong>——禾赛押"机械式可以被半固态化、被价格屠杀"</li>
+                  <li>· 押"<strong class="text-[var(--text)]">中国主机厂会先于美国 OEM 大规模上车</strong>"——因为中国车企智驾军备竞赛更激烈</li>
+                  <li>· 押"<strong class="text-[var(--text)]">L2+/L3 乘用车 ADAS 先爆，L4 Robotaxi 后爆</strong>"——这是细节判断但事后关键</li>
+                </ul>
+                <div class="pull-quote font-cn text-lg max-w-2xl">
+                  "激光雷达应该是<strong>商品</strong>，不能卖一台亏一台。"
+                  <div class="text-xs not-italic text-[var(--text-faint)] font-mono mt-2">— 李一帆，36氪专访 2024.04（背后的潜台词是：别人卖一台亏一台）</div>
+                </div>
+                <p class="font-cn text-sm text-[var(--text-muted)] mt-6 max-w-2xl">
+                  <span class="text-[var(--accent)] font-medium">这一层告诉我们：</span>真正的反共识是"二阶判断"——多人看见了 LiDAR 会火，但只有禾赛押对了"以什么姿势火"。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layer 03 — 错误 (red accent) -->
+          <div class="layer-stack-item" data-i="2">
+            <div class="layer-card-shell" style="background: linear-gradient(180deg, rgba(255, 92, 92, 0.04), var(--bg-card) 30%);">
+              <div class="layer-card-header">
+                <div class="flex items-center gap-4">
+                  <span class="font-black text-3xl md:text-4xl leading-none" style="color: var(--bear);">03</span>
+                  <div class="h-8 w-px bg-[var(--border)]"></div>
+                  <span class="font-cn text-sm font-medium uppercase tracking-wider" style="color: var(--bear);">错误层 · Errors</span>
+                </div>
+                <span class="font-mono text-xs text-[var(--text-faint)] tracking-widest hidden md:inline">3 NEAR-DEATH MOMENTS</span>
+              </div>
+              <div class="layer-card-body">
+                <h3 class="font-cn font-medium text-2xl md:text-3xl leading-tight mb-6">
+                  2 次至暗时刻 + 1 个至今未偿还的代价
+                </h3>
+                <ul class="font-cn space-y-3 text-[var(--text-muted)] text-base leading-relaxed mb-6">
+                  <li>· <strong class="text-[var(--text)]">2014–17 气体检测</strong>：浪费 3 年。ALL IN LiDAR 不是 visionary 选择，<strong class="text-[var(--bear)]">是没有别的路可走</strong>——这件事本身很重要</li>
+                  <li>· <strong class="text-[var(--text)]">2021 乘用车定点失误</strong>：禾赛只拿 4 家车厂、十几款车型 vs 速腾 40+ 款。<strong class="text-[var(--bear)]">晚 6 个月转弯就被按死</strong>，靠 2021.Q4 拿下理想 L9 完成"钢丝转弯"</li>
+                  <li>· <strong class="text-[var(--text)]">2024.01 至今 CMC List 未解</strong>：美国 DC 法院措辞奇怪——"无证据但维持指控"，已实质影响海外业务</li>
+                </ul>
+                <p class="font-cn text-sm text-[var(--text-muted)] mt-6 max-w-2xl">
+                  <span class="text-[var(--bear)] font-medium">这一层告诉我们：</span>禾赛的成功不是直线的——它在"商业落地"上踩过一次大坑，如果不是 2021.Q4 拿下理想，今天的故事可能完全反过来。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layer 04 — 飞轮 -->
+          <div class="layer-stack-item" data-i="3">
+            <div class="layer-card-shell">
+              <div class="layer-card-header">
+                <div class="flex items-center gap-4">
+                  <span class="font-black text-3xl md:text-4xl leading-none" style="color: var(--text);">04</span>
+                  <div class="h-8 w-px bg-[var(--border)]"></div>
+                  <span class="font-cn text-sm font-medium uppercase tracking-wider text-[var(--text-muted)]">飞轮层 · Flywheel</span>
+                </div>
+                <span class="font-mono text-xs text-[var(--text-faint)] tracking-widest hidden md:inline">COMPOUNDING ENGINE</span>
+              </div>
+              <div class="layer-card-body">
+                <h3 class="font-cn font-medium text-2xl md:text-3xl leading-tight mb-6">
+                  真正最值钱的齿轮在工厂里——不在算法里
+                </h3>
+                <ul class="font-cn space-y-3 text-[var(--text-muted)] text-base leading-relaxed mb-6">
+                  <li>· <strong class="text-[var(--text)]">AT128 是分水岭，不是因为性能</strong>——而是因为它把激光雷达"从光学装配厂变成半导体封装厂"，自研 V1.0/V2.0 芯片减少手工装配</li>
+                  <li>· <strong class="text-[var(--text)]">毛利率差就是隐形齿轮</strong>：禾赛 <strong class="text-[var(--bull)]">41.8%</strong> vs 速腾 <strong class="text-[var(--bear)]">26.5%</strong>——速腾要补贴客户，禾赛不需要</li>
+                  <li>· <strong class="text-[var(--text)]">理想这一单逼出消费电子级量产能力</strong>：12 个月把工厂改造成消费电子级供应链——永远拉开了和只服务 Robotaxi 的同业的距离</li>
+                </ul>
+                <p class="font-cn text-sm text-[var(--text-muted)] mt-6 max-w-2xl">
+                  <span class="text-[var(--accent)] font-medium">这一层告诉我们：</span>这是工程型护城河，短期速腾很难追平；但中长期随行业整体良率上升会变浅——这是 bull case 的核心也是其周期边界。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layer 05 — 时机 -->
+          <div class="layer-stack-item" data-i="4">
+            <div class="layer-card-shell">
+              <div class="layer-card-header">
+                <div class="flex items-center gap-4">
+                  <span class="font-black text-3xl md:text-4xl leading-none" style="color: var(--text);">05</span>
+                  <div class="h-8 w-px bg-[var(--border)]"></div>
+                  <span class="font-cn text-sm font-medium uppercase tracking-wider text-[var(--text-muted)]">时机层 · Timing</span>
+                </div>
+                <span class="font-mono text-xs text-[var(--text-faint)] tracking-widest hidden md:inline">3 WINDOWS</span>
+              </div>
+              <div class="layer-card-body">
+                <h3 class="font-cn font-medium text-2xl md:text-3xl leading-tight mb-6">
+                  踩中了 3 个窗口——但下一波是真兑现还是借势？
+                </h3>
+                <ul class="font-cn space-y-3 text-[var(--text-muted)] text-base leading-relaxed mb-6">
+                  <li>· <strong class="text-[var(--text)]">第一波（2014–17 硬件凉透）</strong>：VC 不愿投硬件反而救了禾赛，没被烧钱逻辑绑架——后来能从容拐弯</li>
+                  <li>· <strong class="text-[var(--text)]">第二波（2021 中国新势力智驾军备竞赛）</strong>：理想、蔚来、小鹏同期把激光雷达当差异化卖点——窗口正好</li>
+                  <li>· <strong class="text-[var(--text)]">第三波（2024+ 中国全球化窗口）</strong>：Yole 2025 报告中国厂商占全球车载 LiDAR <strong class="text-[var(--bull)]">93%</strong>——但 CMC List 在反向挤压</li>
+                </ul>
+                <p class="font-cn text-sm text-[var(--text-muted)] mt-6 max-w-2xl">
+                  <span class="text-[var(--accent)] font-medium">这一层告诉我们：</span>车规激光雷达浪在退潮（增速降至 +24–33%），物理 AI 浪还没起来——中间 18 个月怎么过是当下最大悬念。
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- OPEN QUESTIONS -->
+    <section class="px-6 md:px-12 py-24 md:py-32">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="mb-16">
+          <div class="font-mono text-xs tracking-widest text-[var(--text-faint)] uppercase mb-4">Unresolved · 还没答案</div>
+          <h2 class="hero-heading-warm font-black uppercase tracking-tight" style="font-size: clamp(2.5rem, 8vw, 7rem); line-height: 0.95;">
+            Open<br />Questions
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-x-12 gap-y-10 max-w-5xl">
+          <div>
+            <div class="font-mono text-sm text-[var(--text-faint)] mb-3">Q1</div>
+            <p class="font-cn text-lg leading-relaxed text-[var(--text-muted)]">
+              <span class="text-[var(--text)]">2026–27 的"S 曲线 gap"怎么过？</span> 车规增速从 45.8% 已经降到 Q1 指引 24–33%，物理 AI 收入要等到 2027——中间 18 个月用什么撑增长故事？
+            </p>
+          </div>
+          <div>
+            <div class="font-mono text-sm text-[var(--text-faint)] mb-3">Q2</div>
+            <p class="font-cn text-lg leading-relaxed text-[var(--text-muted)]">
+              速腾的追赶曲线斜率<span class="text-[var(--text)]">会比禾赛维持差距的斜率陡吗？</span> 速腾 Q4 2025 首次盈利、毛利从 18% → 26.5%——如果 24 个月追到 35%，工程型护城河还能讲多久？
+            </p>
+          </div>
+          <div>
+            <div class="font-mono text-sm text-[var(--text-faint)] mb-3">Q3</div>
+            <p class="font-cn text-lg leading-relaxed text-[var(--text-muted)]">
+              CMC List 这个代价的真实账单是多少？<span class="text-[var(--text)]">Toyota EV 定点说明部分海外车厂可以接受</span>，但量级、价格让步、备份供应商条款这些细节未披露。如果川普二期升级为采购禁令呢？
+            </p>
+          </div>
+          <div>
+            <div class="font-mono text-sm text-[var(--text-faint)] mb-3">Q4</div>
+            <p class="font-cn text-lg leading-relaxed text-[var(--text-muted)]">
+              李一帆说"物理 AI 瓶颈不是模型，而是高质量真实世界数据"时，<span class="text-[var(--text)]">是说真话还是重新定位估值锚？</span> 如果机器人数据采集真成千万级硬件需求，故事会重写；如果不是，Kosmo 会是另一个"危险气体检测"。
+            </p>
+          </div>
+          <div class="md:col-span-2">
+            <div class="font-mono text-sm text-[var(--text-faint)] mb-3">Q5</div>
+            <p class="font-cn text-lg leading-relaxed text-[var(--text-muted)]">
+              中国激光雷达全球 93% 份额的窗口还能持续多久？<span class="text-[var(--text)]">2024–25 的全球化窗口正在被 CMC List 反向挤压</span>——禾赛 2025 在曼谷建厂、HK 双重上市，都是在抢这个窗口收尾前的最后空间。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============ THESIS TAB ============ -->
+  <div data-tab-content="thesis">
+
+    <section class="px-6 md:px-12 pt-16">
+      <div class="max-w-[1400px] mx-auto">
+        <a href="hesai-full.html" class="inline-flex items-center gap-4 px-6 py-4 border border-[var(--border)] rounded-2xl hover:border-[var(--border-strong)] hover:bg-[var(--bg-card)] transition group flex-wrap">
+          <span class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)]">Long Form</span>
+          <span class="h-5 w-px bg-[var(--border)]"></span>
+          <span class="font-cn text-sm font-medium text-[var(--text)]">查看完整投资备忘录</span>
+          <span class="font-cn text-xs text-[var(--text-muted)] hidden md:inline">— 全文版含完整证据、Risk Matrix、Recommendation</span>
+          <span class="text-[var(--text-muted)] group-hover:translate-x-1 transition">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- COMPANY SNAPSHOT -->
+    <section class="px-6 md:px-12 py-20">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="mb-12">
+          <div class="font-mono text-xs tracking-widest text-[var(--text-faint)] uppercase mb-4">Snapshot · 公司速写</div>
+          <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2rem, 5vw, 4rem);">Company</h2>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)] mb-4">Business</div>
+            <p class="font-cn text-lg leading-relaxed text-[var(--text)] mb-6">
+              <strong>主业三条线</strong>：（i）<strong>车规激光雷达</strong>（AT128、Pandar 等，理想/长城/长安/Mercedes/Toyota），（ii）<strong>L4 自动驾驶</strong>（Baidu Apollo、Cruise、Aurora、Pony.ai），（iii）<strong>机器人 + 物理 AI</strong>（Kosmo 空间智能 + 机器人电源模组，2026 H2 发布）。
+            </p>
+            <p class="font-cn text-base leading-relaxed text-[var(--text-muted)]">
+              定位变化：<strong class="text-[var(--text)]">2023 IPO 时是"中国激光雷达第一股"，2026 在李一帆的叙事里是"物理 AI 基础设施供应商"</strong>。
+            </p>
+          </div>
+
+          <div class="p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)] mb-4">Founder Mental Model</div>
+            <p class="font-cn text-lg leading-relaxed text-[var(--text)] italic mb-4">
+              "物理 AI 瓶颈不是模型，<strong>而是高质量真实世界数据</strong>。"
+            </p>
+            <p class="font-mono text-xs text-[var(--text-faint)] mb-6">— 李一帆，智车星球 2026.04</p>
+            <p class="font-cn text-sm leading-relaxed text-[var(--text-muted)]">
+              这是他的<strong class="text-[var(--text)]">估值锚切换</strong>——从"卖硬件"切换到"为机器人采集数据"，重新定义 TAM。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BULL CASE -->
+    <section class="px-6 md:px-12 py-20">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="flex items-baseline justify-between mb-16">
+          <div>
+            <div class="font-mono text-xs tracking-widest text-[var(--bull)] uppercase mb-4">Bull Case · 为什么投</div>
+            <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2.5rem, 7vw, 6rem);">Why Invest</h2>
+          </div>
+          <div class="font-mono text-xs tracking-widest text-[var(--text-faint)]">5 THESES</div>
+        </div>
+
+        <div class="space-y-4">
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bull)]" style="font-size: clamp(3rem, 7vw, 6rem);">01</div>
+              <span class="chip mt-3">Catalyst</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">行业首家全年盈利，规模化经济性已闭合</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">
+                FY2025 营收 $433M (+45.8%)、毛利率 41.8%、净利转正 ¥436M（vs FY24 -¥102M）。出货量 162 万台（+223%）——硬件公司从"烧钱"到"印钱"的拐点。
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · 行业首家 GAAP 盈利</span>
+                <span class="chip">证据 · Non-GAAP NI ¥550M</span>
+                <span class="chip bear">⊘ 证伪 · 若 2026 GM 跌回 < 38%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bull)]" style="font-size: clamp(3rem, 7vw, 6rem);">02</div>
+              <span class="chip mt-3">Structural</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">工程型护城河领先速腾 1–2 年</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">
+                毛利率 41.8% vs 速腾 26.5%——15 个百分点的差距来自自研 V1.0/V2.0 芯片 + 消费电子级量产能力。速腾仍需补贴客户，禾赛不需要。
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · GM 领先 15pp</span>
+                <span class="chip">证据 · 2025 H1 份额 33% vs 速腾 27.4%</span>
+                <span class="chip bear">⊘ 证伪 · 速腾 2026 GM 突破 35%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bull)]" style="font-size: clamp(3rem, 7vw, 6rem);">03</div>
+              <span class="chip mt-3">Catalyst</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">海外突破窗口正在打开</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">
+                Toyota EV 定点（2026 量产）是首个非中国大宗 OEM。泰国曼谷建厂 + HK 双重主要上市，都是在抢中国激光雷达全球化窗口收尾前的最后空间。
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · Toyota 定点公告</span>
+                <span class="chip">证据 · 曼谷建厂 + HK 上市</span>
+                <span class="chip bear">⊘ 证伪 · 12 个月内无新海外 OEM 定点</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bull)]" style="font-size: clamp(3rem, 7vw, 6rem);">04</div>
+              <span class="chip mt-3">Structural</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">物理 AI 二次曲线提前占位</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">
+                Kosmo（空间智能数据采集）+ 机器人电源模组 + 6D 全彩 LiDAR 三线齐发。复用现有产能与芯片能力——边际成本低，2026 H2 发布，2027 规模化。
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · 2026.04 战略发布</span>
+                <span class="chip">证据 · 复用车规产线</span>
+                <span class="chip bear">⊘ 证伪 · 2027 末 Kosmo 收入 < $50M</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bull)]" style="font-size: clamp(3rem, 7vw, 6rem);">05</div>
+              <span class="chip mt-3">Structural</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">产能翻倍 + 强资产负债表 = 长期份额扩张</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">
+                2026 CES 宣布产能从 2M → 4M units/年。净现金 $1.07B + 双重上市后再融资能力——可以承受 2-3 年高 capex 同时维持价格战防御。
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · 2M → 4M units 公告</span>
+                <span class="chip">证据 · Cash $1.07B</span>
+                <span class="chip bear">⊘ 证伪 · 产能利用率 < 50%（积压）</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAR CASE -->
+    <section class="px-6 md:px-12 py-20">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="flex items-baseline justify-between mb-16">
+          <div>
+            <div class="font-mono text-xs tracking-widest text-[var(--bear)] uppercase mb-4">Bear Case · 为什么不投</div>
+            <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2.5rem, 7vw, 6rem);">Why Not</h2>
+          </div>
+          <div class="font-mono text-xs tracking-widest text-[var(--text-faint)]">5 THESES</div>
+        </div>
+
+        <div class="space-y-4">
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bear)]" style="font-size: clamp(3rem, 7vw, 6rem);">01</div>
+              <span class="chip warn mt-3">⚠ 部分缓释</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">车规激光雷达增速断崖式放缓</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">
+                FY2025 +45.8% → Q1 2026 指引 +24–33%——18 个百分点的下降。行业整体进入"千万台 ADAS 装机"平台期，禾赛 5 年 CAGR 49% 时代结束。
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · Q1 2026 营收 $93–100M</span>
+                <span class="chip">证据 · Yole 2030 CAGR 仅 28%</span>
+                <span class="chip warn">⚡ 触发 · H2 2026 增速 < 20%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bear)]" style="font-size: clamp(3rem, 7vw, 6rem);">02</div>
+              <span class="chip warn mt-3">⚠ 部分缓释</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">速腾追赶速度可能超预期</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">
+                速腾 Q4 2025 首次单季度盈利、GM 从 18% → 26.5%（斜率陡）+ 机器人 LiDAR 全球 #1（出货 30 万台）。如果 24 个月追到 35%，禾赛工程护城河叙事弱化。
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · 速腾 Q4 首次盈利</span>
+                <span class="chip">证据 · 机器人 LiDAR 远超禾赛</span>
+                <span class="chip warn">⚡ 触发 · 速腾 2026 GM > 35%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bear)]" style="font-size: clamp(3rem, 7vw, 6rem);">03</div>
+              <span class="chip bear mt-3">⊗ 无缓释</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">CMC List 未解 + 川普二期升级风险</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">
+                2025.07 DC 法院维持 DOD 决定。如果川普二期把 CMC List 从"披露"升级为"采购禁令"或"实体清单"，海外业务直接归零、剩余北美定点流失。
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · 法院措辞"无证据但维持"</span>
+                <span class="chip">证据 · DJI 已被类似升级</span>
+                <span class="chip warn">⚡ 触发 · 列入实体清单</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bear)]" style="font-size: clamp(3rem, 7vw, 6rem);">04</div>
+              <span class="chip warn mt-3">⚠ 部分缓释</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">物理 AI 押注可能是 TAM 想象</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">
+                Kosmo 价格区间几万元、定位"专业用户"——市场窄。速腾机器人业务已有 30 万台量产基础，禾赛起步晚。"物理 AI 基础设施"可能是另一个"危险气体检测"。
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · 速腾机器人远超禾赛</span>
+                <span class="chip">证据 · Kosmo 单价过万</span>
+                <span class="chip warn">⚡ 触发 · 2027 末 Kosmo 收入 < $30M</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bear)]" style="font-size: clamp(3rem, 7vw, 6rem);">05</div>
+              <span class="chip warn mt-3">⚠ 部分缓释</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">客户集中度过高 — 理想依赖症</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">
+                理想 L 系列贡献巨大（具体披露未公开 [unverified]），加上长城/长安等。任一 Top OEM 流失或销量大跌都会直接拖累禾赛——这是硬件 ODM 商业模式的结构性脆弱性。
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · 2021 拿单救命=2026 失单致命</span>
+                <span class="chip">证据 · Top 3 OEM 估计 > 40% 收入</span>
+                <span class="chip warn">⚡ 触发 · 理想 / 长城任一流失</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FIT -->
+    <section class="px-6 md:px-12 py-20">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="mb-12">
+          <div class="font-mono text-xs tracking-widest text-[var(--text-faint)] uppercase mb-4">Investor Fit · 适合谁</div>
+          <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2rem, 5vw, 4rem);">Fit</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="text-[var(--bull)] font-mono text-xs uppercase tracking-widest mb-6">✓ 适合</div>
+            <ul class="font-cn space-y-4 text-[var(--text)]">
+              <li>· <strong>相信中国硬科技长期突围</strong>——能容忍中美脱钩节奏的不确定性、看好"中国激光雷达占全球 93% 份额"是结构性事件</li>
+              <li>· <strong>物理 AI 主题型投资人</strong>——把 Kosmo / 机器人 LiDAR 当作"物理 AI 基础设施"配置，能等 18 个月看二次曲线兑现</li>
+              <li>· <strong>价值 + 成长混合型</strong>——能欣赏"行业首家全年盈利 + 41.8% GM"的稀缺性，同时押增长延续</li>
+            </ul>
+          </div>
+          <div class="p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="text-[var(--bear)] font-mono text-xs uppercase tracking-widest mb-6">✗ 不适合</div>
+            <ul class="font-cn space-y-4 text-[var(--text)]">
+              <li>· <strong>美国政治敏感型投资人</strong>——CMC List 是结构性问题，无明显缓释路径</li>
+              <li>· <strong>只看 12 个月车规增长</strong>——2026 Q1 增速已断崖式放缓，短期 multiple 重估风险</li>
+              <li>· <strong>ESG 严格型 / DEI 优先型基金</strong>——中国军工关联指控、地缘政治持仓风险溢价高</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============ WATCH TAB ============ -->
+  <div data-tab-content="watch">
+    <section class="px-6 md:px-12 py-20">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="mb-12">
+          <div class="font-mono text-xs tracking-widest text-[var(--text-faint)] uppercase mb-4">Key Watch Items · 改变看法的事件</div>
+          <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2rem, 5vw, 4rem);">Watch</h2>
+        </div>
+
+        <div class="space-y-4">
+
+          <div class="thesis-card p-6 md:p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="flex flex-wrap items-baseline justify-between gap-4 mb-3">
+              <h3 class="font-cn font-medium text-xl">Q2/Q3 2026 营收 YoY</h3>
+              <div class="font-mono text-xs text-[var(--text-faint)]">下次检查：2026.08</div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3">
+                <span class="chip bull">▲ Bull</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">> +35% 任一季度 → 确认 "增速反弹" thesis</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="chip bear">▼ Bear</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">< +25% 持续 2 季 → 验证 "断崖式放缓" bear</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card p-6 md:p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="flex flex-wrap items-baseline justify-between gap-4 mb-3">
+              <h3 class="font-cn font-medium text-xl">速腾 2026 全年 GM</h3>
+              <div class="font-mono text-xs text-[var(--text-faint)]">下次检查：2027.03</div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3">
+                <span class="chip bull">▲ Bull</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">< 30% → 工程型护城河维持 1+ 年</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="chip bear">▼ Bear</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">> 35% → 验证 "速腾追赶" bear</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card p-6 md:p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="flex flex-wrap items-baseline justify-between gap-4 mb-3">
+              <h3 class="font-cn font-medium text-xl">海外 OEM 第二款定点</h3>
+              <div class="font-mono text-xs text-[var(--text-faint)]">下次检查：2026.Q3</div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3">
+                <span class="chip bull">▲ Bull</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">至少 1 家欧/日 OEM 公告 → 海外突破 thesis 强化</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="chip bear">▼ Bear</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">12 个月无新定点 → "Toyota 是孤例"</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card p-6 md:p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="flex flex-wrap items-baseline justify-between gap-4 mb-3">
+              <h3 class="font-cn font-medium text-xl">Kosmo 2026 H2 发布 + 首批客户</h3>
+              <div class="font-mono text-xs text-[var(--text-faint)]">下次检查：2026.12</div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3">
+                <span class="chip bull">▲ Bull</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">按时发布 + 至少 1 个机器人公司客户公告</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="chip bear">▼ Bear</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">延期 或 无客户 → "物理 AI 押注是 TAM 想象" bear</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card p-6 md:p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="flex flex-wrap items-baseline justify-between gap-4 mb-3">
+              <h3 class="font-cn font-medium text-xl">CMC List 上诉进展</h3>
+              <div class="font-mono text-xs text-[var(--text-faint)]">下次检查：持续</div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3">
+                <span class="chip bull">▲ Bull</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">上诉部分胜诉 → 估值压制解除 10–15%</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="chip bear">▼ Bear</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">升级至实体清单或采购禁令 → 海外收入归零</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card p-6 md:p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="flex flex-wrap items-baseline justify-between gap-4 mb-3">
+              <h3 class="font-cn font-medium text-xl">4M units/年 产能爬坡进度</h3>
+              <div class="font-mono text-xs text-[var(--text-faint)]">下次检查：2026.Q4</div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3">
+                <span class="chip bull">▲ Bull</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">利用率 > 70% → 订单可见度强</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="chip bear">▼ Bear</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">利用率 < 50% → 产能积压 + FCF 压力</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="px-6 md:px-12 py-16 mt-20 border-t border-[var(--border)]">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="grid md:grid-cols-2 gap-12">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)] mb-4">Sources（主要）</div>
+          <ul class="font-cn text-xs space-y-2 text-[var(--text-muted)]">
+            <li>· Hesai Q4 2025 + FY2025 IR 财报</li>
+            <li>· 李一帆 36氪专访（2024.04）/ 智车星球（2026.04）/ 新浪科技（2017）</li>
+            <li>· DC Court Ruling on Hesai CMC Designation（2025.07）</li>
+            <li>· Yole Group Automotive LiDAR 2025</li>
+            <li>· 速腾聚创 2498.HK 2025 年报</li>
+            <li>· HK 招股书 02525（2025.09）</li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)] mb-4">Disclaimer</div>
+          <p class="font-cn text-xs leading-relaxed text-[var(--text-faint)]">
+            Draft prepared as qualitative investment memorandum. Does not contain price targets or valuation multiples. All figures subject to independent verification. Data current as of 2026.05.15. Not investment advice.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('[data-tab-content]');
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        tabContents.forEach((c) => c.classList.toggle('active', c.dataset.tabContent === target));
+        window.scrollTo({ top: btn.closest('section').offsetTop - 100, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>

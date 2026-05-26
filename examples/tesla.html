@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TESLA — Pitch Me Now</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- English fonts: Geist + Geist Mono via Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- HarmonyOS Sans SC (Chinese, finance-friendly) via chinese-fonts-cdn -->
+  <link
+    href="https://chinese-fonts-cdn.deno.dev/packages/HarmonyOS_Sans_SC/dist/HarmonyOS_Sans_SC/result.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg: #0c0c0c;
+      --bg-card: #141417;
+      --bg-card-hover: #1a1a1f;
+      --border: rgba(215, 226, 234, 0.12);
+      --border-strong: rgba(215, 226, 234, 0.22);
+      --text: #d7e2ea;
+      --text-muted: rgba(215, 226, 234, 0.55);
+      --text-faint: rgba(215, 226, 234, 0.35);
+      --bull: #00d27f;
+      --bear: #ff5c5c;
+      --warn: #ffb13a;
+      --accent: #4dabf7;
+    }
+
+    html,
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Geist', 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+      font-feature-settings: 'ss01' on, 'ss02' on;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .font-cn {
+      font-family: 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+      letter-spacing: 0.005em;
+    }
+
+    .font-mono {
+      font-family: 'Geist Mono', monospace;
+    }
+
+    .hero-heading {
+      background: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    .hero-heading-warm {
+      background: linear-gradient(180deg, #5b5650 0%, #d8c4a8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    .cta-gradient {
+      background: linear-gradient(123deg, #001e2f 7%, #006bb5 37%, #00a8e8 72%, #4dd9ff 100%);
+      box-shadow:
+        0 4px 4px rgba(0, 168, 232, 0.18),
+        4px 4px 12px rgba(0, 107, 181, 0.4) inset;
+      outline: 2px solid #ffffff;
+      outline-offset: -3px;
+    }
+
+    /* Subtle grain noise overlay */
+    .grain::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.04;
+      z-index: 100;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' /%3E%3C/svg%3E");
+    }
+
+    /* Bull/Bear strength bar */
+    .strength-bar {
+      height: 8px;
+      background: rgba(215, 226, 234, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .strength-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Tab nav */
+    .tab-btn {
+      position: relative;
+      padding: 14px 28px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      color: var(--text);
+    }
+
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: -1px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 1px;
+    }
+
+    /* ====== STICKY STACKING LAYER CARDS ====== */
+    .layer-stack {
+      position: relative;
+    }
+
+    .layer-stack-item {
+      position: sticky;
+      margin-bottom: 24px;
+    }
+
+    /* Progressive top offsets — each card stacks 60px below the previous */
+    .layer-stack-item[data-i="0"] { top: 84px; }
+    .layer-stack-item[data-i="1"] { top: 144px; }
+    .layer-stack-item[data-i="2"] { top: 204px; }
+    .layer-stack-item[data-i="3"] { top: 264px; }
+    .layer-stack-item[data-i="4"] { top: 324px; }
+
+    .layer-card-shell {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.3s;
+    }
+
+    .layer-card-shell:hover {
+      border-color: var(--border-strong);
+    }
+
+    .layer-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 28px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      min-height: 60px;
+    }
+
+    .layer-card-body {
+      padding: 32px 28px 40px;
+    }
+
+    @media (min-width: 768px) {
+      .layer-card-header {
+        padding: 18px 40px;
+      }
+      .layer-card-body {
+        padding: 40px 40px 56px;
+      }
+    }
+
+    /* ====== VERTICAL TIMELINE ====== */
+    .tl-wrap {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px 0;
+    }
+
+    .tl-spine {
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, transparent 0%, var(--border) 8%, var(--border) 92%, transparent 100%);
+    }
+
+    @media (min-width: 768px) {
+      .tl-spine {
+        left: 50%;
+        transform: translateX(-0.5px);
+      }
+    }
+
+    .tl-event {
+      position: relative;
+      padding-left: 56px;
+      margin-bottom: 36px;
+    }
+
+    @media (min-width: 768px) {
+      .tl-event {
+        padding-left: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 64px;
+      }
+      .tl-event.right .tl-card-wrap {
+        grid-column: 2;
+      }
+      .tl-event.left .tl-card-wrap {
+        grid-column: 1;
+        display: flex;
+        justify-content: flex-end;
+      }
+    }
+
+    .tl-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 24px;
+      max-width: 420px;
+      transition: border-color 0.3s, background 0.3s, transform 0.3s;
+      cursor: default;
+    }
+
+    .tl-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .tl-card.error {
+      border-color: rgba(255, 92, 92, 0.28);
+      background: linear-gradient(135deg, rgba(255, 92, 92, 0.04), transparent 60%), var(--bg-card);
+    }
+
+    .tl-card.pivot {
+      border-color: rgba(255, 177, 58, 0.28);
+      background: linear-gradient(135deg, rgba(255, 177, 58, 0.04), transparent 60%), var(--bg-card);
+    }
+
+    .tl-year {
+      font-family: 'Geist Mono', monospace;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .tl-card.error .tl-year { color: var(--bear); }
+    .tl-card.pivot .tl-year { color: var(--warn); }
+
+    .tl-title {
+      font-family: 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .tl-desc {
+      font-family: 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: 14px;
+      top: 24px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 3px solid var(--bg);
+      z-index: 2;
+    }
+
+    @media (min-width: 768px) {
+      .tl-dot {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    .tl-dot.milestone {
+      background: var(--text);
+      box-shadow: 0 0 0 4px rgba(215, 226, 234, 0.12);
+    }
+    .tl-dot.error {
+      background: var(--bear);
+      box-shadow: 0 0 0 4px rgba(255, 92, 92, 0.18);
+    }
+    .tl-dot.pivot {
+      background: var(--warn);
+      box-shadow: 0 0 0 4px rgba(255, 177, 58, 0.18);
+    }
+
+    /* Chip */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: rgba(215, 226, 234, 0.03);
+    }
+
+    .chip.bull {
+      border-color: rgba(0, 210, 127, 0.3);
+      color: var(--bull);
+      background: rgba(0, 210, 127, 0.06);
+    }
+
+    .chip.bear {
+      border-color: rgba(255, 92, 92, 0.3);
+      color: var(--bear);
+      background: rgba(255, 92, 92, 0.06);
+    }
+
+    .chip.warn {
+      border-color: rgba(255, 177, 58, 0.3);
+      color: var(--warn);
+      background: rgba(255, 177, 58, 0.06);
+    }
+
+    /* Pull quote box */
+    .pull-quote {
+      border-left: 2px solid var(--text);
+      padding: 16px 20px;
+      background: rgba(215, 226, 234, 0.025);
+      font-style: italic;
+      color: var(--text);
+    }
+
+    /* Tab content fade */
+    [data-tab-content] {
+      display: none;
+    }
+
+    [data-tab-content].active {
+      display: block;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Bull / Bear card hover */
+    .thesis-card {
+      transition: transform 0.3s, background 0.3s, border-color 0.3s;
+    }
+
+    .thesis-card:hover {
+      transform: translateY(-2px);
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+    }
+  </style>
+</head>
+
+<body class="grain">
+  <!-- ============ NAV ============ -->
+  <nav class="px-6 md:px-12 pt-6 md:pt-8">
+    <a href="#" class="text-sm font-medium tracking-wider uppercase text-[#d7e2ea]">PITCH ME NOW</a>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section class="px-6 md:px-12 pt-20 md:pt-28 pb-16">
+    <div class="max-w-[1400px] mx-auto">
+
+      <!-- Top chip row -->
+      <div class="flex items-center gap-3 mb-8 font-mono text-xs tracking-wider text-[var(--text-faint)]">
+        <span class="px-3 py-1 border border-[var(--border)] rounded-full">NASDAQ : TSLA</span>
+        <span class="px-3 py-1 border border-[var(--border)] rounded-full">HK : —</span>
+        <span>·</span>
+        <span>UPDATED 2026.05.15</span>
+        <span>·</span>
+        <span>EV · ENERGY · AI / ROBOTICS</span>
+      </div>
+
+      <!-- Massive heading -->
+      <h1
+        class="hero-heading font-black uppercase tracking-tighter leading-none whitespace-nowrap"
+        style="font-size: clamp(4rem, 17vw, 17rem); margin-left: -0.04em;"
+      >
+        TESLA
+      </h1>
+
+      <!-- Tagline -->
+      <p
+        class="font-cn font-light text-[var(--text-muted)] mt-6 md:mt-8 max-w-3xl"
+        style="font-size: clamp(1rem, 1.6vw, 1.5rem); line-height: 1.5;"
+      >
+        从濒临破产的硅谷初创，到全球市值最高的车企，再到一家"用车厂养着的 AI 公司"——一个人如何把同一份押注重新讲三次的故事。
+      </p>
+
+      <!-- Strength signature bars -->
+      <div class="mt-14 md:mt-20 grid md:grid-cols-2 gap-6 max-w-3xl">
+        <div>
+          <div class="flex items-baseline justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-[var(--bull)] font-mono text-xs tracking-widest uppercase">Bull</span>
+              <span class="font-cn text-sm text-[var(--text-muted)]">论据强度</span>
+            </div>
+            <span class="font-mono text-sm text-[var(--bull)]">MEDIUM</span>
+          </div>
+          <div class="strength-bar">
+            <span style="width: 55%; background: linear-gradient(90deg, #006e42 0%, #00d27f 100%);"></span>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-baseline justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-[var(--bear)] font-mono text-xs tracking-widest uppercase">Bear</span>
+              <span class="font-cn text-sm text-[var(--text-muted)]">论据强度</span>
+            </div>
+            <span class="font-mono text-sm text-[var(--bear)]">MEDIUM-HIGH</span>
+          </div>
+          <div class="strength-bar">
+            <span style="width: 72%; background: linear-gradient(90deg, #8a2929 0%, #ff5c5c 100%);"></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ QUICK KPIs ============ -->
+  <section class="px-6 md:px-12 py-12">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-[var(--border)] border border-[var(--border)] rounded-2xl overflow-hidden">
+
+        <div class="bg-[var(--bg-card)] p-6">
+          <div class="text-[var(--text-faint)] text-xs font-mono uppercase tracking-wider mb-3">Revenue FY25</div>
+          <div class="font-mono text-3xl font-semibold">$94.8B</div>
+          <div class="text-[var(--bear)] text-xs font-mono mt-2">▼ -3% YoY · 首次年度下滑</div>
+        </div>
+
+        <div class="bg-[var(--bg-card)] p-6">
+          <div class="text-[var(--text-faint)] text-xs font-mono uppercase tracking-wider mb-3">Gross Margin Q1'26</div>
+          <div class="font-mono text-3xl font-semibold">21.1%</div>
+          <div class="text-[var(--bull)] text-xs font-mono mt-2">▲ +480bps · 两年新高</div>
+        </div>
+
+        <div class="bg-[var(--bg-card)] p-6">
+          <div class="text-[var(--text-faint)] text-xs font-mono uppercase tracking-wider mb-3">Energy Revenue FY25</div>
+          <div class="font-mono text-3xl font-semibold">$12.8B</div>
+          <div class="text-[var(--bull)] text-xs font-mono mt-2">▲ +27% YoY · GM ~30%</div>
+        </div>
+
+        <div class="bg-[var(--bg-card)] p-6">
+          <div class="text-[var(--text-faint)] text-xs font-mono uppercase tracking-wider mb-3">Deliveries FY25</div>
+          <div class="font-mono text-3xl font-semibold">1.64M</div>
+          <div class="text-[var(--bear)] text-xs font-mono mt-2">▼ -9% · 被 BYD 反超</div>
+        </div>
+
+        <div class="bg-[var(--bg-card)] p-6">
+          <div class="text-[var(--text-faint)] text-xs font-mono uppercase tracking-wider mb-3">Cash + Investments</div>
+          <div class="font-mono text-3xl font-semibold">$36.8B</div>
+          <div class="text-[var(--text-muted)] text-xs font-mono mt-2">─ 低杠杆，强弹性</div>
+        </div>
+
+        <div class="bg-[var(--bg-card)] p-6">
+          <div class="text-[var(--text-faint)] text-xs font-mono uppercase tracking-wider mb-3">2026 Capex Guide</div>
+          <div class="font-mono text-3xl font-semibold">$25B+</div>
+          <div class="text-[var(--warn)] text-xs font-mono mt-2">▲ 翻倍，押 AI / Robotics</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB NAV ============ -->
+  <section class="px-6 md:px-12 pt-12 sticky top-0 z-40" style="background: linear-gradient(180deg, var(--bg) 70%, transparent 100%);">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="flex items-center justify-between border-b border-[var(--border)]">
+        <div class="flex">
+          <button class="tab-btn active" data-tab="story">公司故事 · Story</button>
+          <button class="tab-btn" data-tab="thesis">投资观点 · Thesis</button>
+          <button class="tab-btn" data-tab="watch">关注事项 · Watch</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STORY TAB ============ -->
+  <div data-tab-content="story" class="active">
+
+    <!-- TIMELINE — vertical alternating -->
+    <section class="px-6 md:px-12 py-20">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="flex items-baseline justify-between mb-12">
+          <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2rem, 5vw, 4rem);">Timeline</h2>
+          <div class="hidden sm:flex items-center gap-4 text-xs font-cn tracking-wider text-[var(--text-muted)]">
+            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[var(--text)]"></span>里程碑</span>
+            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[var(--bear)]"></span>至暗时刻</span>
+            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[var(--warn)]"></span>转向</span>
+          </div>
+        </div>
+
+        <div class="tl-wrap">
+          <div class="tl-spine"></div>
+
+          <!-- 2003 创立 (left) -->
+          <div class="tl-event left">
+            <div class="tl-card-wrap"><div class="tl-card">
+              <div class="tl-year">2003</div>
+              <div class="tl-title">创立</div>
+              <div class="tl-desc">Eberhard + Tarpenning 在硅谷成立 Tesla Motors，对 GM EV1 被销毁感到愤怒。</div>
+            </div></div>
+            <div class="tl-dot milestone"></div>
+          </div>
+
+          <!-- 2008 濒临破产 (right) -->
+          <div class="tl-event right">
+            <div class="tl-card-wrap"><div class="tl-card error">
+              <div class="tl-year">2008</div>
+              <div class="tl-title">第 1 次至暗时刻</div>
+              <div class="tl-desc">Roadster 量产灾难，账上剩几周资金。Musk 抵押 SpaceX 资金救场并接 CEO，Eberhard 被赶走。</div>
+            </div></div>
+            <div class="tl-dot error"></div>
+          </div>
+
+          <!-- 2010 IPO (left) -->
+          <div class="tl-event left">
+            <div class="tl-card-wrap"><div class="tl-card">
+              <div class="tl-year">2010</div>
+              <div class="tl-title">NASDAQ IPO</div>
+              <div class="tl-desc">募资 $226M。Obama 政府 DOE $465M loan + ZEV credits 是早期现金流的实质来源。</div>
+            </div></div>
+            <div class="tl-dot milestone"></div>
+          </div>
+
+          <!-- 2017-18 Production Hell (right) -->
+          <div class="tl-event right">
+            <div class="tl-card-wrap"><div class="tl-card error">
+              <div class="tl-year">2017–18</div>
+              <div class="tl-title">第 2 次至暗时刻 · Production Hell</div>
+              <div class="tl-desc">Model 3 "alien dreadnought" 全自动产线灾难，Q1 2018 烧光 $1B+。Musk 工厂打地铺，最终承认 "humans are underrated"。</div>
+            </div></div>
+            <div class="tl-dot error"></div>
+          </div>
+
+          <!-- 2020 市值破 $1T (left) -->
+          <div class="tl-event left">
+            <div class="tl-card-wrap"><div class="tl-card">
+              <div class="tl-year">2020.10</div>
+              <div class="tl-title">市值首破 $1T</div>
+              <div class="tl-desc">P/E ~1000x。零利率 + retail era + 气候叙事三重 tailwind。Tesla 借此密集融资建 Berlin / Texas Giga。</div>
+            </div></div>
+            <div class="tl-dot milestone"></div>
+          </div>
+
+          <!-- 2022.10 收购 Twitter (right) -->
+          <div class="tl-event right">
+            <div class="tl-card-wrap"><div class="tl-card pivot">
+              <div class="tl-year">2022.10</div>
+              <div class="tl-title">收购 Twitter</div>
+              <div class="tl-desc">Musk 完成 $44B 收购并改名 X，开始密集卷入政治议题。Tesla 品牌的损伤窗口正式打开。</div>
+            </div></div>
+            <div class="tl-dot pivot"></div>
+          </div>
+
+          <!-- 2024.04 裁员 10% (left) -->
+          <div class="tl-event left">
+            <div class="tl-card-wrap"><div class="tl-card pivot">
+              <div class="tl-year">2024.04</div>
+              <div class="tl-title">全球裁员 10%</div>
+              <div class="tl-desc">从汽车增长叙事转向 AI / 机器人叙事——不是优化是事实承认。AI / Robotics 团队成"未来唯一希望"。</div>
+            </div></div>
+            <div class="tl-dot pivot"></div>
+          </div>
+
+          <!-- 2025.06 Robotaxi 上线 (right) -->
+          <div class="tl-event right">
+            <div class="tl-card-wrap"><div class="tl-card">
+              <div class="tl-year">2025.06</div>
+              <div class="tl-title">Robotaxi 在 Austin 上线</div>
+              <div class="tl-desc">带安全员，2025.12 实现 unsupervised。Musk 首个"先承诺后兑现"的项目，但规模化曲线远低于预期。</div>
+            </div></div>
+            <div class="tl-dot milestone"></div>
+          </div>
+
+          <!-- 2026.01 营收首次下滑 (left) -->
+          <div class="tl-event left">
+            <div class="tl-card-wrap"><div class="tl-card error">
+              <div class="tl-year">2026.01</div>
+              <div class="tl-title">第 5 次至暗时刻 · 营收首次下滑</div>
+              <div class="tl-desc">FY2025 营收 $94.8B vs $97.7B——史上首次年度下滑。被 BYD 超越成为全球第二大 EV 销售商。</div>
+            </div></div>
+            <div class="tl-dot error"></div>
+          </div>
+
+          <!-- 2026.07 Optimus V3 (right) -->
+          <div class="tl-event right">
+            <div class="tl-card-wrap"><div class="tl-card">
+              <div class="tl-year">2026.07</div>
+              <div class="tl-title">Optimus V3 量产</div>
+              <div class="tl-desc">Fremont 工厂从 Model S/X 转产，目标 1M units/年。"trillion dollar opportunity" 的第一次实质验证。</div>
+            </div></div>
+            <div class="tl-dot milestone"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 LAYER CARDS — sticky stacking -->
+    <section class="px-6 md:px-12 pt-12 pb-32">
+      <div class="max-w-[1400px] mx-auto">
+
+        <div class="flex items-baseline justify-between mb-16">
+          <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2rem, 5vw, 4rem);">五层结构</h2>
+          <span class="font-mono text-xs tracking-widest text-[var(--text-faint)]">5 LAYERS / SCROLL TO STACK</span>
+        </div>
+
+        <div class="layer-stack">
+
+          <!-- Layer 01 — 人物 -->
+          <div class="layer-stack-item" data-i="0">
+            <div class="layer-card-shell">
+              <div class="layer-card-header">
+                <div class="flex items-center gap-4">
+                  <span class="font-black text-3xl md:text-4xl leading-none" style="color: var(--text);">01</span>
+                  <div class="h-8 w-px bg-[var(--border)]"></div>
+                  <span class="font-cn text-sm font-medium uppercase tracking-wider text-[var(--text-muted)]">人物层 · Who</span>
+                </div>
+                <span class="font-mono text-xs text-[var(--text-faint)] tracking-widest hidden md:inline">FIRST PRINCIPLES</span>
+              </div>
+              <div class="layer-card-body">
+                <h3 class="font-cn font-medium text-2xl md:text-3xl leading-tight mb-6">
+                  Tesla 不是被创建，是被接管——一切由马斯克的判断、性格、时间分配决定
+                </h3>
+                <ul class="font-cn space-y-3 text-[var(--text-muted)] text-base leading-relaxed mb-6">
+                  <li>· 真正的创始人是 <strong class="text-[var(--text)]">Eberhard + Tarpenning</strong>（2003），Musk 2004 A 轮投资 $6.5M，2008 内部冲突中接 CEO</li>
+                  <li>· 2008 年同时救 Tesla + SpaceX，<strong class="text-[var(--text)]">抵押个人剩余资产</strong>——这是他"first principles 思维"的起点</li>
+                  <li>· 当前同时领导 Tesla / SpaceX / xAI / X / Neuralink + Trump DOGE 顾问——<strong class="text-[var(--text)]">时间分配是最大的隐性变量</strong></li>
+                </ul>
+                <div class="pull-quote font-cn text-lg max-w-2xl">
+                  "Excessive automation at Tesla was a mistake. <strong>Humans are underrated.</strong>"
+                  <div class="text-xs not-italic text-[var(--text-faint)] font-mono mt-2">— ELON MUSK, TWITTER 2018.04.13（PRODUCTION HELL 期间）</div>
+                </div>
+                <p class="font-cn text-sm text-[var(--text-muted)] mt-6 max-w-2xl">
+                  <span class="text-[var(--accent)] font-medium">这一层告诉我们：</span>命运几乎完全个人化是最大资产（极致执行 + 视野），也是最大风险（注意力分散到 5 家公司 + 政治）。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layer 02 — 押注 -->
+          <div class="layer-stack-item" data-i="1">
+            <div class="layer-card-shell">
+              <div class="layer-card-header">
+                <div class="flex items-center gap-4">
+                  <span class="font-black text-3xl md:text-4xl leading-none" style="color: var(--text);">02</span>
+                  <div class="h-8 w-px bg-[var(--border)]"></div>
+                  <span class="font-cn text-sm font-medium uppercase tracking-wider text-[var(--text-muted)]">押注层 · Bet</span>
+                </div>
+                <span class="font-mono text-xs text-[var(--text-faint)] tracking-widest hidden md:inline">CONTRARIAN</span>
+              </div>
+              <div class="layer-card-body">
+                <h3 class="font-cn font-medium text-2xl md:text-3xl leading-tight mb-6">
+                  反共识不是"EV 会火"——是"汽车是软件 + 政府会买单"
+                </h3>
+                <ul class="font-cn space-y-3 text-[var(--text-muted)] text-base leading-relaxed mb-6">
+                  <li>· 2006 年 Musk 写下 <strong class="text-[var(--text)]">"Secret Master Plan"</strong>：高端起步、用学习曲线降到大众车价、把汽车软件化</li>
+                  <li>· <strong class="text-[var(--text)]">2009 年 DOE $465M 贷款</strong> + ZEV credits 累计 $5B+ ——Tesla 是政策投机者，也赌对了</li>
+                  <li>· "EV 是软件不是机械" 是真正的二阶反共识——2008 年没人懂，2018 年传统车企也没几个懂</li>
+                </ul>
+                <div class="pull-quote font-cn text-lg max-w-2xl">
+                  "Tesla really is the leader in real-world AI. <strong>No one can do what we can do with real-world AI.</strong>"
+                  <div class="text-xs not-italic text-[var(--text-faint)] font-mono mt-2">— ELON MUSK, Q3 2025 EARNINGS CALL（押注重新定价 AI 平台）</div>
+                </div>
+                <p class="font-cn text-sm text-[var(--text-muted)] mt-6 max-w-2xl">
+                  <span class="text-[var(--accent)] font-medium">这一层告诉我们：</span>真正的反共识在二阶判断，不在一阶共识——所有车企都看到了 EV，但只有 Tesla 把它当软件公司做。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layer 03 — 错误 (red accent) -->
+          <div class="layer-stack-item" data-i="2">
+            <div class="layer-card-shell" style="background: linear-gradient(180deg, rgba(255, 92, 92, 0.04), var(--bg-card) 30%);">
+              <div class="layer-card-header">
+                <div class="flex items-center gap-4">
+                  <span class="font-black text-3xl md:text-4xl leading-none" style="color: var(--bear);">03</span>
+                  <div class="h-8 w-px bg-[var(--border)]"></div>
+                  <span class="font-cn text-sm font-medium uppercase tracking-wider" style="color: var(--bear);">错误层 · Errors</span>
+                </div>
+                <span class="font-mono text-xs text-[var(--text-faint)] tracking-widest hidden md:inline">5 NEAR-DEATH MOMENTS</span>
+              </div>
+              <div class="layer-card-body">
+                <h3 class="font-cn font-medium text-2xl md:text-3xl leading-tight mb-6">
+                  至少 5 次至暗时刻，Musk 只公开承认了一次
+                </h3>
+                <ul class="font-cn space-y-3 text-[var(--text-muted)] text-base leading-relaxed mb-6">
+                  <li>· <strong class="text-[var(--text)]">5 次危机</strong>：2008 Roadster ↓ 2017–18 Model 3 Hell ↓ Cybertruck 失败 ↓ 2024 裁员 10% ↓ 2024–25 政治化</li>
+                  <li>· 品牌价值 2 年蒸发 <strong class="text-[var(--bear)]">$38B（$66B → $28B，-58%）</strong>——欧洲销量连降 13 个月</li>
+                  <li>· <strong class="text-[var(--text)]">第 5 次"考验"代价至今未偿还</strong>——没有先例可参考，Volkswagen 排放门也只是公司行为不是 CEO 个人行为</li>
+                </ul>
+                <p class="font-cn text-sm text-[var(--text-muted)] mt-6 max-w-2xl">
+                  <span class="text-[var(--bear)] font-medium">这一层告诉我们：</span>Tesla 的故事不是直线上升——它结构性脆弱于单次危机公司，5 次危机中只公开承认 1 次本身就是信号。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layer 04 — 飞轮 -->
+          <div class="layer-stack-item" data-i="3">
+            <div class="layer-card-shell">
+              <div class="layer-card-header">
+                <div class="flex items-center gap-4">
+                  <span class="font-black text-3xl md:text-4xl leading-none" style="color: var(--text);">04</span>
+                  <div class="h-8 w-px bg-[var(--border)]"></div>
+                  <span class="font-cn text-sm font-medium uppercase tracking-wider text-[var(--text-muted)]">飞轮层 · Flywheel</span>
+                </div>
+                <span class="font-mono text-xs text-[var(--text-faint)] tracking-widest hidden md:inline">COMPOUNDING ENGINE</span>
+              </div>
+              <div class="layer-card-body">
+                <h3 class="font-cn font-medium text-2xl md:text-3xl leading-tight mb-6">
+                  最值钱的齿轮不是数据飞轮——是"造工厂"本身
+                </h3>
+                <ul class="font-cn space-y-3 text-[var(--text-muted)] text-base leading-relaxed mb-6">
+                  <li>· <strong class="text-[var(--text)]">Shanghai Giga 11 个月</strong>从破土到量产——任何传统车企做不到的工程能力</li>
+                  <li>· NACS 标准化：超充从独家护城河 → <strong class="text-[var(--text)]">行业收费基础设施</strong>，飞轮的高级形态</li>
+                  <li>· 数据飞轮 <strong class="text-[var(--warn)]">还没真正转起来</strong>——700万+ 辆累计采集 ≠ FSD 性能直接领先 Waymo</li>
+                </ul>
+                <p class="font-cn text-sm text-[var(--text-muted)] mt-6 max-w-2xl">
+                  <span class="text-[var(--accent)] font-medium">这一层告诉我们：</span>2023+ 飞轮至少两个齿（品牌、独家性）反向运动——bull 容易忽视这个结构性变化。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layer 05 — 时机 -->
+          <div class="layer-stack-item" data-i="4">
+            <div class="layer-card-shell">
+              <div class="layer-card-header">
+                <div class="flex items-center gap-4">
+                  <span class="font-black text-3xl md:text-4xl leading-none" style="color: var(--text);">05</span>
+                  <div class="h-8 w-px bg-[var(--border)]"></div>
+                  <span class="font-cn text-sm font-medium uppercase tracking-wider text-[var(--text-muted)]">时机层 · Timing</span>
+                </div>
+                <span class="font-mono text-xs text-[var(--text-faint)] tracking-widest hidden md:inline">3 WAVES RIDDEN</span>
+              </div>
+              <div class="layer-card-body">
+                <h3 class="font-cn font-medium text-2xl md:text-3xl leading-tight mb-6">
+                  三波浪都踩中了——但都是"借势"不是"造势"
+                </h3>
+                <ul class="font-cn space-y-3 text-[var(--text-muted)] text-base leading-relaxed mb-6">
+                  <li>· <strong class="text-[var(--text)]">第一波（2008-12）</strong>：Obama + DOE $465M loan + ZEV credits 救场——没有这波 Tesla 大概率没了</li>
+                  <li>· <strong class="text-[var(--text)]">第二波（2017-21）</strong>：retail era + 零利率 + 气候叙事高峰——市值首破 $1T 时 P/E ~1000x</li>
+                  <li>· <strong class="text-[var(--text)]">第三波（2023+ 进行中）</strong>：AI / Robotics 叙事——但 Robotaxi 6 个月只到 19 辆 unsupervised</li>
+                </ul>
+                <p class="font-cn text-sm text-[var(--text-muted)] mt-6 max-w-2xl">
+                  <span class="text-[var(--accent)] font-medium">这一层告诉我们：</span>Tesla 比大多数"visionary"叙事更依赖时机——第三波是真兑现还是借势，是当下最大悬念。
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- OPEN QUESTIONS -->
+    <section class="px-6 md:px-12 py-24 md:py-32">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="mb-16">
+          <div class="font-mono text-xs tracking-widest text-[var(--text-faint)] uppercase mb-4">Unresolved · 还没答案</div>
+          <h2 class="hero-heading-warm font-black uppercase tracking-tight" style="font-size: clamp(2.5rem, 8vw, 7rem); line-height: 0.95;">
+            Open<br />Questions
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-x-12 gap-y-10 max-w-5xl">
+          <div>
+            <div class="font-mono text-sm text-[var(--text-faint)] mb-3">Q1</div>
+            <p class="font-cn text-lg leading-relaxed text-[var(--text-muted)]">
+              Musk 的政治化是周期性还是结构性？<span class="text-[var(--text)]">当代商业史第一次出现这种规模的"CEO 个人风险"实验</span>，没有先例可参考。
+            </p>
+          </div>
+          <div>
+            <div class="font-mono text-sm text-[var(--text-faint)] mb-3">Q2</div>
+            <p class="font-cn text-lg leading-relaxed text-[var(--text-muted)]">
+              Robotaxi / Optimus 是真的第三波时机，<span class="text-[var(--text)]">还是借 AI 叙事的话语权？</span> Austin 半年 19 辆的执行 vs 5–10 倍的叙事承诺差距。
+            </p>
+          </div>
+          <div>
+            <div class="font-mono text-sm text-[var(--text-faint)] mb-3">Q3</div>
+            <p class="font-cn text-lg leading-relaxed text-[var(--text-muted)]">
+              Gigafactory 模式还能复制几次？Berlin / Texas / Mexico 爬坡曲线均不如 Shanghai 当年，<span class="text-[var(--text)]">边际收益递减阶段是否已到？</span>
+            </p>
+          </div>
+          <div>
+            <div class="font-mono text-sm text-[var(--text-faint)] mb-3">Q4</div>
+            <p class="font-cn text-lg leading-relaxed text-[var(--text-muted)]">
+              Musk 时间分配会怎么演变？$1T 薪酬包绑定长期 incentive，<span class="text-[var(--text)]">但短期 attention 几乎肯定分散</span>到 SpaceX / xAI / X / Neuralink / 政治。
+            </p>
+          </div>
+          <div class="md:col-span-2">
+            <div class="font-mono text-sm text-[var(--text-faint)] mb-3">Q5</div>
+            <p class="font-cn text-lg leading-relaxed text-[var(--text-muted)]">
+              当 Musk 不在 CEO 位置时（无论主动或被动），<span class="text-[var(--text)]">Tesla 还是 Tesla 吗？</span> 没有任何公司可以回答自己的版本——但 Tesla 是当代极少数"完全个人化"的大公司。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============ THESIS TAB ============ -->
+  <div data-tab-content="thesis">
+
+    <!-- VIEW FULL CTA -->
+    <section class="px-6 md:px-12 pt-16">
+      <div class="max-w-[1400px] mx-auto">
+        <a href="tesla-full.html" class="inline-flex items-center gap-4 px-6 py-4 border border-[var(--border)] rounded-2xl hover:border-[var(--border-strong)] hover:bg-[var(--bg-card)] transition group">
+          <span class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)]">Long Form</span>
+          <span class="h-5 w-px bg-[var(--border)]"></span>
+          <span class="font-cn text-sm font-medium text-[var(--text)]">查看完整投资备忘录</span>
+          <span class="font-cn text-xs text-[var(--text-muted)] hidden md:inline">— 全文版含完整证据、Risk Matrix、Recommendation</span>
+          <span class="text-[var(--text-muted)] group-hover:translate-x-1 transition">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- COMPANY SNAPSHOT -->
+    <section class="px-6 md:px-12 py-20">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="mb-12">
+          <div class="font-mono text-xs tracking-widest text-[var(--text-faint)] uppercase mb-4">Snapshot · 公司速写</div>
+          <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2rem, 5vw, 4rem);">Company</h2>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)] mb-4">Business</div>
+            <p class="font-cn text-lg leading-relaxed text-[var(--text)] mb-6">
+              <strong>三块业务</strong>：（i）整车制造（Model 3/Y/S/X + Cybertruck + 即将量产的 Cybercab），（ii）能源（Megapack 储能 + Solar + 充电网络），（iii）AI / Robotics（FSD、Robotaxi 网络、Optimus 人形机器人、自研 AI5 / Dojo 芯片）。
+            </p>
+            <p class="font-cn text-base leading-relaxed text-[var(--text-muted)]">
+              定位变化：<strong class="text-[var(--text)]">2018 像"会做软件的车厂"，2026 在 Musk 的叙事里是"用车厂养着的 AI 与机器人公司"</strong>。
+            </p>
+          </div>
+
+          <div class="p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)] mb-4">Founder Mental Model</div>
+            <p class="font-cn text-lg leading-relaxed text-[var(--text)] italic mb-4">
+              "Optimus could become <strong>the largest product in history</strong>."
+            </p>
+            <p class="font-mono text-xs text-[var(--text-faint)] mb-6">— MUSK, EARNINGS CALL 2025</p>
+            <p class="font-cn text-sm leading-relaxed text-[var(--text-muted)]">
+              这是他的<strong class="text-[var(--text)]">叙事保险</strong>——即使 Robotaxi 落地慢，他还有第二个"trillion dollar"挂在墙上。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BULL CASE -->
+    <section class="px-6 md:px-12 py-20">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="flex items-baseline justify-between mb-16">
+          <div>
+            <div class="font-mono text-xs tracking-widest text-[var(--bull)] uppercase mb-4">Bull Case · 为什么投</div>
+            <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2.5rem, 7vw, 6rem);">Why Invest</h2>
+          </div>
+          <div class="font-mono text-xs tracking-widest text-[var(--text-faint)]">5 THESES</div>
+        </div>
+
+        <div class="space-y-4">
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bull)]" style="font-size: clamp(3rem, 7vw, 6rem);">01</div>
+              <span class="chip mt-3">Catalyst</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">Robotaxi 从"概念"过渡到"早期商用"，2026 是兑现年</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">
+                Austin 已实现无安全员运行、累计 70 万付费英里。Cybercab 2026.04 量产是车队规模化的硬件锚点。Musk 公开承诺"年底 8-10 城"。
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · 25 辆无安全员车队</span>
+                <span class="chip">证据 · Cybercab 量产</span>
+                <span class="chip bear">⊘ 证伪 · 若 2026.12 仍 < 5 城</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bull)]" style="font-size: clamp(3rem, 7vw, 6rem);">02</div>
+              <span class="chip mt-3">Structural</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">储能业务结构性 + 加速：AI 数据中心电网升级是 5-10 年级 tailwind</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">
+                FY2025 营收 $12.77B (+27%)、GM ~30%（汽车的 1.5 倍）。Deferred revenue $4.96B 将在 2026 确认——高可见度。
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · 46.7 GWh 部署 (+49%)</span>
+                <span class="chip">证据 · Megapack 3 2026 H2</span>
+                <span class="chip bear">⊘ 证伪 · 若 2026 增速 < 20%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bull)]" style="font-size: clamp(3rem, 7vw, 6rem);">03</div>
+              <span class="chip mt-3">Catalyst</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">Q1 2026 毛利率回升暗示汽车业务底部已过</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">
+                Q1 GM 21.1%（两年新高），auto GM ex-credits 19.2%——降价 + 产能拐点已过，最差时期可能在 2024-2025 已触底。
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · 连续 3 季 GM 改善</span>
+                <span class="chip">证据 · 平价 Model Y/3 已上线</span>
+                <span class="chip bear">⊘ 证伪 · H2 2026 GM 跌回 < 18%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bull)]" style="font-size: clamp(3rem, 7vw, 6rem);">04</div>
+              <span class="chip mt-3">Structural</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">$1T 薪酬包把 Musk-股东利益捆绑到极致</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">
+                股东 75% 同意通过 10 年期 $1T 包：12 个 milestone、达到 $8.5T 市值才能获 424M 股。锁定 Musk 至少未来 5-10 年的 attention。
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · 全部业绩股票</span>
+                <span class="chip">证据 · Operating + 市值双 milestone</span>
+                <span class="chip bear">⊘ 证伪 · 第 1-2 tranche 未在 2027 前达成</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bull)]" style="font-size: clamp(3rem, 7vw, 6rem);">05</div>
+              <span class="chip mt-3">Structural</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">AI 平台叙事尚未完全定价——估值锚还在切换</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">
+                自研 AI5（"40 倍于 AI4"）+ Dojo + Optimus + FSD + Robotaxi——每个独立看都有 unicorn 潜力。2026 capex $25B+ 明显倾向 AI 基础设施。
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · 资本配置倾斜</span>
+                <span class="chip">证据 · Optimus Fremont 1M / 年规划</span>
+                <span class="chip bear">⊘ 证伪 · 24 个月内 Robotaxi + Optimus + FSD 全 underperform</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAR CASE -->
+    <section class="px-6 md:px-12 py-20">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="flex items-baseline justify-between mb-16">
+          <div>
+            <div class="font-mono text-xs tracking-widest text-[var(--bear)] uppercase mb-4">Bear Case · 为什么不投</div>
+            <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2.5rem, 7vw, 6rem);">Why Not</h2>
+          </div>
+          <div class="font-mono text-xs tracking-widest text-[var(--text-faint)]">5 THESES</div>
+        </div>
+
+        <div class="space-y-4">
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bear)]" style="font-size: clamp(3rem, 7vw, 6rem);">01</div>
+              <span class="chip warn mt-3">⚠ 部分缓释</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">汽车业务结构性退化，不只是周期问题</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">
+                中国（#5，4.9%）、欧洲（13 月连降）、全球被 BYD 超越——这是产品老化（Model 3/Y 上市 7-8 年）+ 品牌损伤 + 中国对手成本结构碾压的三重结构性问题。
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · FY25 首次年度下滑</span>
+                <span class="chip">证据 · 品牌价值 -36% (-$15.4B)</span>
+                <span class="chip warn">⚡ 触发 · 2026 auto delivery 再 -5%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bear)]" style="font-size: clamp(3rem, 7vw, 6rem);">02</div>
+              <span class="chip bear mt-3">⊗ 无缓释</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">Musk 政治化是结构性品牌资产侵蚀，难逆转</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">
+                Trump DOGE 顾问 + 公开支持 AfD / Tommy Robinson / Bolsonaro——已对欧亚 + 美国 progressive 群体造成结构性品牌损伤，非危机公关可解。
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · 品牌价值 2 年 -58% ($66B→$28B)</span>
+                <span class="chip">证据 · 欧洲连降 13 月</span>
+                <span class="chip warn">⚡ 触发 · Musk 持续 + 不换 CEO</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bear)]" style="font-size: clamp(3rem, 7vw, 6rem);">03</div>
+              <span class="chip warn mt-3">⚠ 部分缓释</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">Robotaxi 单位经济至今未验证，可能永远不行</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">
+                Austin 6 个月只达 19 辆 unsupervised——远低于 Musk 承诺曲线。Musk 自己也说"no material revenue until 2027"。
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · 半年 0→25 辆</span>
+                <span class="chip">证据 · FSD v15 延期至 2026 末</span>
+                <span class="chip warn">⚡ 触发 · 2026.12 车队 < 5,000 辆</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bear)]" style="font-size: clamp(3rem, 7vw, 6rem);">04</div>
+              <span class="chip warn mt-3">⚠ 部分缓释</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">Optimus 商业化路径 + TAM 完全未验证</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">
+                "$1T+ 产品"叙事但没有客户、没有详细规格、没有第三方测试。竞品 Figure / 1X / Boston Dynamics / Apptronik / 宇树技术未必落后。
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · 1M units / 年无订单背书</span>
+                <span class="chip">证据 · Musk 历史时间表延期记录</span>
+                <span class="chip warn">⚡ 触发 · 2027 末外部交付 < 5,000 台</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bear)]" style="font-size: clamp(3rem, 7vw, 6rem);">05</div>
+              <span class="chip bear mt-3">⊗ 无缓释</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">中国市场可能是"长期失血点"</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">
+                从 #3（6.0%，2024）跌至 #5（4.9%，2025）。BYD / Geely / Xiaomi / Leapmotor / 华为系多线挤压。失去中国 = 失去 EV 长期定价权。
+              </p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · 份额 -110bps YoY</span>
+                <span class="chip">证据 · Xiaomi SU7 直接对标 Model 3/Y</span>
+                <span class="chip warn">⚡ 触发 · 2027 跌至 < 3%</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FIT -->
+    <section class="px-6 md:px-12 py-20">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="mb-12">
+          <div class="font-mono text-xs tracking-widest text-[var(--text-faint)] uppercase mb-4">Investor Fit · 适合谁</div>
+          <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2rem, 5vw, 4rem);">Fit</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="text-[var(--bull)] font-mono text-xs uppercase tracking-widest mb-6">✓ 适合</div>
+            <ul class="font-cn space-y-4 text-[var(--text)]">
+              <li>· <strong>长期成长型投资人</strong>——相信"实体 AI"是 5-10 年级主题、能容忍 12-24 个月汽车业务承压</li>
+              <li>· <strong>主题型基金</strong>——把 Tesla 作为 AI / Robotics 主题持仓的一部分，在多个子持仓中做风险分散</li>
+              <li>· <strong>事件驱动型投资人</strong>——能在 Robotaxi、Optimus 催化剂前后 12 个月持续跟踪</li>
+            </ul>
+          </div>
+          <div class="p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="text-[var(--bear)] font-mono text-xs uppercase tracking-widest mb-6">✗ 不适合</div>
+            <ul class="font-cn space-y-4 text-[var(--text)]">
+              <li>· <strong>价值型 / 收益型投资人</strong>——追求确定性、稳定 FCF、稳定派息</li>
+              <li>· <strong>ESG 严格型基金</strong>——不能容忍管理层政治化、治理风险溢价</li>
+              <li>· <strong>短期汽车分析师视角</strong>——只看 12 个月汽车基本面、不愿付"AI option value"溢价</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============ WATCH TAB ============ -->
+  <div data-tab-content="watch">
+    <section class="px-6 md:px-12 py-20">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="mb-12">
+          <div class="font-mono text-xs tracking-widest text-[var(--text-faint)] uppercase mb-4">Key Watch Items · 改变看法的事件</div>
+          <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2rem, 5vw, 4rem);">Watch</h2>
+        </div>
+
+        <div class="space-y-4">
+
+          <div class="thesis-card p-6 md:p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="flex flex-wrap items-baseline justify-between gap-4 mb-3">
+              <h3 class="font-cn font-medium text-xl">Q2/Q3 2026 Auto Delivery YoY</h3>
+              <div class="font-mono text-xs text-[var(--text-faint)]">下次检查：2026.07</div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3">
+                <span class="chip bull">▲ Bull</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">> +5% 任一季度 → 确认 "汽车触底" thesis</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="chip bear">▼ Bear</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">继续负增长 → 验证 "结构性退化" bear</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card p-6 md:p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="flex flex-wrap items-baseline justify-between gap-4 mb-3">
+              <h3 class="font-cn font-medium text-xl">Robotaxi 城市覆盖（2026 年底）</h3>
+              <div class="font-mono text-xs text-[var(--text-faint)]">下次检查：2026.12</div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3">
+                <span class="chip bull">▲ Bull</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">≥ 8 城无安全员 → 确认 Musk 承诺执行力</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="chip bear">▼ Bear</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">≤ 5 城 → 验证 "Robotaxi 单位经济不行" bear</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card p-6 md:p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="flex flex-wrap items-baseline justify-between gap-4 mb-3">
+              <h3 class="font-cn font-medium text-xl">Optimus V3 量产数（2026 年底）</h3>
+              <div class="font-mono text-xs text-[var(--text-faint)]">下次检查：2027.01</div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3">
+                <span class="chip bull">▲ Bull</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">≥ 5,000 台 + 1 外部商用客户公告</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="chip bear">▼ Bear</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">< 1,000 台 或量产延期 → 验证 "Optimus 未验证" bear</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card p-6 md:p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="flex flex-wrap items-baseline justify-between gap-4 mb-3">
+              <h3 class="font-cn font-medium text-xl">2026 全年储能营收 + GM</h3>
+              <div class="font-mono text-xs text-[var(--text-faint)]">下次检查：2027.01</div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3">
+                <span class="chip bull">▲ Bull</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">营收 > $18B (+40%+) → 确认 "储能结构性" thesis</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="chip bear">▼ Bear</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">GM < 25% → Tesla 已 warning 压缩，需关注幅度</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card p-6 md:p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="flex flex-wrap items-baseline justify-between gap-4 mb-3">
+              <h3 class="font-cn font-medium text-xl">Musk 政治曝光度</h3>
+              <div class="font-mono text-xs text-[var(--text-faint)]">下次检查：持续</div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3">
+                <span class="chip bull">▲ Bull</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">< 1 次/月政治公开言论 → 缓释品牌损伤</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="chip bear">▼ Bear</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">持续或升级 → 加速 bear thesis #2</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card p-6 md:p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="flex flex-wrap items-baseline justify-between gap-4 mb-3">
+              <h3 class="font-cn font-medium text-xl">FSD v15 发布时间</h3>
+              <div class="font-mono text-xs text-[var(--text-faint)]">下次检查：2026.12 - 2027.06</div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3">
+                <span class="chip bull">▲ Bull</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">2026 末按计划发布 → 强化 AI 平台 thesis</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="chip bear">▼ Bear</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">延期至 H2 2027 → 加速 bear thesis #3</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="px-6 md:px-12 py-16 mt-20 border-t border-[var(--border)]">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="grid md:grid-cols-2 gap-12">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)] mb-4">Sources（主要）</div>
+          <ul class="font-cn text-xs space-y-2 text-[var(--text-muted)]">
+            <li>· Tesla Q4 2025 + Q1 2026 IR 财报</li>
+            <li>· Tesla Q3 2025 earnings call transcript</li>
+            <li>· Walter Isaacson《Elon Musk》(2023)</li>
+            <li>· CnEVPost 2025-2026 月度销量</li>
+            <li>· Brand Finance 2025 brand value report</li>
+            <li>· Yole Group Automotive LiDAR 2025</li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)] mb-4">Disclaimer</div>
+          <p class="font-cn text-xs leading-relaxed text-[var(--text-faint)]">
+            Draft prepared as qualitative investment memorandum. Does not contain price targets or valuation multiples. All figures subject to independent verification. Data current as of 2026.05.15. Not investment advice.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Tab switching
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('[data-tab-content]');
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        tabContents.forEach((c) => c.classList.toggle('active', c.dataset.tabContent === target));
+        window.scrollTo({ top: btn.closest('section').offsetTop - 100, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>

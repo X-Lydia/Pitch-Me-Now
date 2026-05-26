@@ -1,0 +1,35 @@
+# 本地归档（旧的系统 prompt + 长文版 HTML，保留但不公开发布）
+archive/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node (if you later add tooling)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Python (if you later add tooling)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Build artifacts
+dist/
+build/
+.cache/
+
+# Env / secrets
+.env
+.env.local
+*.pem
