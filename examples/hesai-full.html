@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HESAI · 完整投资备忘录 — Pitch Me Now</title>
+
+  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://chinese-fonts-cdn.deno.dev/packages/HarmonyOS_Sans_SC/dist/HarmonyOS_Sans_SC/result.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg: #0c0c0c;
+      --bg-card: #141417;
+      --border: rgba(215, 226, 234, 0.12);
+      --border-strong: rgba(215, 226, 234, 0.22);
+      --text: #d7e2ea;
+      --text-muted: rgba(215, 226, 234, 0.62);
+      --text-faint: rgba(215, 226, 234, 0.35);
+      --bull: #00d27f;
+      --bear: #ff5c5c;
+      --warn: #ffb13a;
+      --accent: #4dabf7;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Geist', 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-cn {
+      font-family: 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+      letter-spacing: 0.005em;
+    }
+
+    .font-mono { font-family: 'Geist Mono', monospace; }
+
+    .hero-heading {
+      background: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .grain::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.04;
+      z-index: 100;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' /%3E%3C/svg%3E");
+    }
+
+    .prose-memo {
+      font-family: 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 16px;
+    }
+
+    .prose-memo h2 {
+      font-family: 'Geist', sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-top: 5rem;
+      margin-bottom: 2rem;
+      background: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .prose-memo h3 {
+      font-family: 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', sans-serif;
+      font-weight: 500;
+      font-size: 1.4rem;
+      color: var(--text);
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .prose-memo h4 {
+      font-family: 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', sans-serif;
+      font-weight: 500;
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .prose-memo p {
+      color: var(--text-muted);
+      margin: 1rem 0;
+    }
+
+    .prose-memo strong { color: var(--text); font-weight: 600; }
+    .prose-memo em { color: var(--text); font-style: italic; }
+
+    .prose-memo ul, .prose-memo ol {
+      color: var(--text-muted);
+      padding-left: 1.5rem;
+      margin: 1rem 0;
+    }
+
+    .prose-memo ul li, .prose-memo ol li { margin: 0.5rem 0; }
+    .prose-memo ul { list-style-type: '· '; }
+    .prose-memo ol { list-style-type: decimal; }
+
+    .prose-memo blockquote {
+      border-left: 3px solid var(--warn);
+      padding: 1rem 1.5rem;
+      background: rgba(255, 177, 58, 0.05);
+      margin: 1.5rem 0;
+      color: var(--text);
+      border-radius: 0 8px 8px 0;
+    }
+    .prose-memo blockquote p { color: var(--text); margin: 0; }
+
+    .prose-memo table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 14px;
+      background: var(--bg-card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .prose-memo th {
+      background: rgba(215, 226, 234, 0.05);
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      font-family: 'Geist', sans-serif;
+    }
+
+    .prose-memo td {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      vertical-align: top;
+    }
+
+    .prose-memo td:first-child { color: var(--text); font-weight: 500; }
+    .prose-memo tr:last-child td { border-bottom: none; }
+
+    .prose-memo code {
+      background: rgba(215, 226, 234, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Geist Mono', monospace;
+      font-size: 0.9em;
+      color: var(--warn);
+    }
+
+    .prose-memo hr { border: none; border-top: 1px solid var(--border); margin: 3rem 0; }
+    .prose-memo a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent); }
+    .prose-memo a:hover { border-bottom-style: solid; }
+
+    .toc-sticky { position: sticky; top: 2rem; }
+
+    .toc-item {
+      display: block;
+      padding: 8px 12px;
+      color: var(--text-muted);
+      font-size: 13px;
+      border-left: 1px solid var(--border);
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .toc-item:hover { color: var(--text); border-left-color: var(--text); }
+    .toc-item.active { color: var(--text); border-left-color: var(--accent); }
+
+    .callout-warn {
+      background: rgba(255, 177, 58, 0.05);
+      border: 1px solid rgba(255, 177, 58, 0.25);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 1rem 0;
+      font-size: 14px;
+      color: var(--warn);
+    }
+  </style>
+</head>
+<body class="grain">
+
+  <nav class="px-6 md:px-12 pt-6 md:pt-8 flex items-center justify-between">
+    <a href="#" class="text-sm font-medium tracking-wider uppercase text-[#d7e2ea]">PITCH ME NOW</a>
+    <a href="hesai.html" class="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)] hover:text-[var(--text)] transition">
+      ← 返回 HESAI 概览
+    </a>
+  </nav>
+
+  <header class="px-6 md:px-12 pt-16 pb-12 border-b border-[var(--border)]">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="flex items-center gap-3 mb-6 font-mono text-xs tracking-wider text-[var(--text-faint)] flex-wrap">
+        <span class="px-3 py-1 border border-[var(--border)] rounded-full">NASDAQ : HSAI</span>
+        <span class="px-3 py-1 border border-[var(--border)] rounded-full">HK : 02525</span>
+        <span>·</span>
+        <span>FULL MEMO</span>
+        <span>·</span>
+        <span>UPDATED 2026.05.15</span>
+      </div>
+      <h1 class="hero-heading font-black uppercase tracking-tight" style="font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: 0.95;">
+        Hesai<br />Investment Memorandum
+      </h1>
+      <p class="font-cn font-light text-[var(--text-muted)] mt-6 max-w-3xl text-lg">
+        完整文字版 · 按 7 章结构组织（Situation / Company / Sector / Competition / Bull / Bear / Watch）<br/>
+        <span class="text-[var(--text-faint)] text-sm">本备忘录不含估值定价。所有数字主观判断都可证伪。</span>
+      </p>
+    </div>
+  </header>
+
+  <main class="px-6 md:px-12 py-16">
+    <div class="max-w-[1400px] mx-auto grid lg:grid-cols-[240px_1fr] gap-12">
+
+      <aside class="hidden lg:block">
+        <div class="toc-sticky">
+          <div class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)] mb-4">Contents</div>
+          <nav class="space-y-px">
+            <a href="#s1" class="toc-item">1. Situation Overview</a>
+            <a href="#s2" class="toc-item">2. Company Deep Dive</a>
+            <a href="#s3" class="toc-item">3. Sector & Market</a>
+            <a href="#s4" class="toc-item">4. Competitive Positioning</a>
+            <a href="#s5" class="toc-item">5. Why Invest — Bull</a>
+            <a href="#s6" class="toc-item">6. Why Not — Bear</a>
+            <a href="#s7" class="toc-item">7. Watch & Recommendation</a>
+          </nav>
+        </div>
+      </aside>
+
+      <article class="prose-memo max-w-4xl">
+
+        <!-- ============ Section 1 ============ -->
+        <section id="s1">
+          <h2>1. Situation Overview</h2>
+          <div class="callout-warn font-cn">
+            <strong>Default scope assumption</strong>：用户未提供具体 investment angle。本备忘录按"二级市场投资人的研究备忘录"撰写，受众假设为对中国硬科技、物理 AI 长期叙事有 thesis 的成长型基金投资人，时间窗口为 12–24 个月。
+          </div>
+
+          <h3>Trigger events（过去 12 个月，时间倒序）</h3>
+          <ul>
+            <li><strong>2026.05.19（即将）</strong>：Q1 2026 业绩发布</li>
+            <li><strong>2026.04.17</strong>：Technology Open Day，发布 Kosmo 空间智能 AI 硬件，战略升级为<strong>"物理 AI 基础设施"</strong></li>
+            <li><strong>2026.03.24</strong>：FY2025 全年业绩——<strong>史上首家全年 GAAP 盈利的激光雷达上市公司</strong>。营收 $433M (+45.8%)、GM 41.8%、净利 ¥436M</li>
+            <li><strong>2026.01</strong>：CES 宣布激光雷达产能从 2M → <strong>4M units/年</strong></li>
+            <li><strong>2025.11</strong>：宣布泰国曼谷建厂（首座海外工厂）</li>
+            <li><strong>2025.09.16</strong>：HK 双重主要上市（02525.HK），募资 HKD 4.16B（~$530M），首日开盘 HKD 244，市值 $4.6B</li>
+            <li><strong>2025.07</strong>：DC 联邦法院维持 DOD 对禾赛"Chinese Military Company"指定，禾赛上诉中</li>
+          </ul>
+
+          <h3>核心问题（本备忘录回答）</h3>
+          <ol>
+            <li>在车规激光雷达从超高增长（FY25 +45.8%）切换到中速增长（Q1 2026 指引 +24–33%）的拐点上，bull case 是否仍然成立？</li>
+            <li>物理 AI / Kosmo 这个第二曲线，是真兑现还是借势？</li>
+            <li>速腾聚创以更低毛利率换更快份额增长，对禾赛"工程型护城河"叙事构成多大威胁？</li>
+            <li>CMC List 这个"未偿还代价"在川普二期的升级风险有多大？</li>
+            <li>2026–27 的 18 个月 S 曲线 gap（车规放缓 + 物理 AI 未起量）用什么撑增长故事？</li>
+          </ol>
+        </section>
+
+        <!-- ============ Section 2 ============ -->
+        <section id="s2">
+          <h2>2. Company Deep Dive</h2>
+
+          <h3>2.1 Business Description</h3>
+          <p>
+            禾赛科技（成立于 2014.10，上海/硅谷起家）是<strong>全球出货量与营收双第一的车规激光雷达制造商</strong>，主营业务为面向乘用车 ADAS、L4 自动驾驶（Robotaxi）、机器人与工业的激光雷达硬件研发与量产。2023.02 NASDAQ IPO（HSAI），2025.09 港股双重主要上市（02525.HK），全球第一家双重主要上市的激光雷达公司。
+          </p>
+          <p>
+            类比上的定位变化：<strong>2023 IPO 时是"中国激光雷达第一股"，2026 在李一帆的叙事里是"物理 AI 基础设施供应商"</strong>。这是一次主动的估值锚切换。
+          </p>
+
+          <h3>2.2 Products & Technology</h3>
+          <table>
+            <thead>
+              <tr><th>产品线</th><th>状态</th><th>战略地位</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>AT128</td><td>主力 ADAS 量产产品，2022 上市</td><td><strong>现金流支柱</strong>，理想 / 长城 / 长安 等</td></tr>
+              <tr><td>Pandar 系列</td><td>L4 Robotaxi 高端产品</td><td>Baidu Apollo, Cruise, Aurora, Pony.ai</td></tr>
+              <tr><td>6D 全彩 LiDAR</td><td>2026 H2 发布</td><td>物理 AI 数据采集</td></tr>
+              <tr><td>Kosmo 空间智能 AI 硬件</td><td>2026 H2 发布</td><td><strong>第二曲线核心</strong>，机器人数据采集</td></tr>
+              <tr><td>机器人电源模组</td><td>2026 战略发布</td><td>物理 AI"执行系统"</td></tr>
+            </tbody>
+          </table>
+
+          <h4>技术路线核心差异（vs 同业）</h4>
+          <ul>
+            <li><strong>半固态 + 自研芯片化集成</strong>：AT128 用了大量芯片化集成（自研 V1.0、V2.0 芯片），减少手工装配环节——把激光雷达"从光学装配厂变成半导体封装厂"</li>
+            <li><strong>消费电子级量产能力</strong>：2021.Q4 拿下理想 L9 后，12 个月内把工厂改造成消费电子级供应链——这件事一旦做成，永远拉开了和只服务 Robotaxi 同业的距离</li>
+            <li><strong>"商品化"定价哲学</strong>：李一帆明确说"激光雷达应该是商品，不能卖一台亏一台"——拒绝速腾式价格补贴战</li>
+          </ul>
+
+          <h3>2.3 Business Model</h3>
+          <p><strong>收入来源</strong>：硬件销售（激光雷达单元）。ADAS 单价 ~$200-500（消费级），Robotaxi 级 $3,000-8,000（高端） <code>[est., based on industry reports]</code>。</p>
+
+          <h4>客户类型</h4>
+          <ul>
+            <li><strong>OEM 主机厂</strong>（理想、长城、长安、Mercedes、Toyota 等）—— 主要收入来源</li>
+            <li><strong>Robotaxi / L4</strong>（Baidu Apollo, Cruise, Aurora, Pony.ai, DiDi）—— 高单价低量</li>
+            <li><strong>机器人 / 工业</strong> —— 新兴增长（速腾在这块已远超禾赛）</li>
+          </ul>
+
+          <h4>核销逻辑</h4>
+          <p>典型为车型定点 → 工程开发 → 量产爬坡 3-5 年生命周期，订单可见度较高。</p>
+
+          <h3>2.4 Customer Base</h3>
+          <ul>
+            <li><strong>理想汽车</strong>：最大客户，L 系列（L7/L8/L9）全系搭载 AT128。2021.Q4 定点是禾赛"钢丝转弯"的关键</li>
+            <li><strong>长城、长安、Mercedes</strong>：第二梯队 OEM 客户</li>
+            <li><strong>Toyota</strong>：2026 量产的 EV 定点——<strong>首个非中国大宗 OEM 客户</strong></li>
+            <li><strong>客户集中度</strong>：Top 3 OEM 占收入 <code>[n/a, unverified, 估计 >40%]</code> ——关键风险指标</li>
+          </ul>
+
+          <h3>2.5 Operating Metrics</h3>
+          <table>
+            <thead>
+              <tr><th>Metric</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>YoY</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Revenue (RMB M)</td><td>1,877</td><td>2,077</td><td><strong>3,028</strong></td><td><strong>+45.8%</strong></td></tr>
+              <tr><td>Revenue (USD M)</td><td>~264</td><td>~292</td><td><strong>~433</strong></td><td>—</td></tr>
+              <tr><td>Gross Margin</td><td>35.2% <code>[est.]</code></td><td>39.2% <code>[est.]</code></td><td><strong>41.8%</strong></td><td>+260bps</td></tr>
+              <tr><td>Net Income (RMB M)</td><td>-476</td><td>-102</td><td><strong>+436</strong></td><td>turn to profit</td></tr>
+              <tr><td>Non-GAAP NI (RMB M)</td><td>n/a</td><td>n/a</td><td><strong>+551</strong></td><td>—</td></tr>
+              <tr><td>Shipments (units)</td><td>~222k <code>[est.]</code></td><td>~502k</td><td><strong>1,620,406</strong></td><td><strong>+223%</strong></td></tr>
+            </tbody>
+          </table>
+
+          <p><strong>Q4 2025 spot check</strong>：营收 RMB 1,000.5M (~$143M)，单季度 YoY +39%。<br/>
+          <strong>Q1 2026 guidance</strong>：RMB 650-700M (~$93-100M)，YoY +24-33% ——<strong>从 FY25 +46% 显著放缓 18 个百分点</strong>。</p>
+
+          <h3>2.6 Capital Structure & Ownership</h3>
+          <ul>
+            <li><strong>Cash + investments</strong>：RMB 7,511M (~<strong>$1.07B</strong>)（2025.12.31）</li>
+            <li><strong>Total shareholders' equity</strong>：RMB 8,959M (~$1.28B)</li>
+            <li><strong>Total debt</strong>：低杠杆 <code>[unverified specific]</code></li>
+            <li><strong>股本结构</strong>：单层股，Cayman 注册，VIE 架构典型</li>
+            <li><strong>主要股东</strong>：三位创始人 + 早期 VC（百度、博世、光速、启明等）+ 公开市场流通 <code>[需查 HK 招股书]</code></li>
+            <li><strong>双重主要上市</strong>：HSAI（NASDAQ）+ 02525.HK（2025.09），两地都是 primary listing</li>
+          </ul>
+
+          <h3>2.7 Corporate Timeline</h3>
+          <table>
+            <thead>
+              <tr><th>时间</th><th>事件</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2012</td><td>李一帆 + 孙恺在硅谷酒桌上吹牛"要不然搞一个 billion dollar company"</td></tr>
+              <tr><td>2014.10</td><td>三位创始人（李一帆 / 孙恺 / 向少卿）在圣何塞创立。命名"禾赛" = He + Sai of San Jose</td></tr>
+              <tr><td>2014–17</td><td><strong>第 1 次至暗时刻</strong>：危险气体激光检测做不下去，市场只有 4 亿人民币</td></tr>
+              <tr><td>2017</td><td><strong>战略转向</strong>：ALL IN 激光雷达。李一帆"无人车上的核武器"那句话出在此时</td></tr>
+              <tr><td>2018</td><td>Baidu Apollo 首单，进入 Robotaxi 高端市场</td></tr>
+              <tr><td>2020.07</td><td>Velodyne 专利和解，长期 licensing 协议</td></tr>
+              <tr><td>2021</td><td><strong>第 2 次至暗时刻</strong>：乘用车定点 4 家 vs 速腾 40+ 款。差点被结构性按死</td></tr>
+              <tr><td>2021.Q4</td><td><strong>钢丝转弯</strong>：拿下理想 L9 定点。AT128 上市首年 6.2 万台</td></tr>
+              <tr><td>2023.02</td><td>NASDAQ IPO（HSAI），募资 $190M，市值 $2.4B</td></tr>
+              <tr><td>2024.01</td><td><strong>第 3 次至暗时刻（未解）</strong>：DOD 列入 Chinese Military Companies List</td></tr>
+              <tr><td>2025.07</td><td>DC 联邦法院维持 DOD 决定，禾赛上诉</td></tr>
+              <tr><td>2025.09.16</td><td>HK 双重主要上市，募资 HKD 4.16B</td></tr>
+              <tr><td>2026.01</td><td>CES 宣布产能从 2M → 4M units/年</td></tr>
+              <tr><td>2026.03</td><td>FY2025 首家全年盈利</td></tr>
+              <tr><td>2026.04</td><td>Kosmo 物理 AI 战略发布</td></tr>
+            </tbody>
+          </table>
+
+          <h3>2.8 Founder / CEO 的核心 mental model</h3>
+          <p>李一帆在过去 18 个月反复说三件事：</p>
+          <blockquote>
+            <p>"激光雷达应该是<strong>商品</strong>，不能卖一台亏一台。"</p>
+          </blockquote>
+          <p>—— 36氪专访 2024.04。这是他的<strong>商业模式定位</strong>：拒绝速腾式价格补贴战，赌"价格战的胜者是工程能力最强的，不是融资能力最强的"。</p>
+
+          <blockquote>
+            <p>"在中国练肌肉不挣钱，<strong>在海外秀肌肉挣钱</strong>。"</p>
+          </blockquote>
+          <p>—— 上海车展观察者网 2025.04。这是他的<strong>地理战略</strong>：中国是练兵场，海外是利润源——解释了 Toyota 定点 + 曼谷建厂的优先级。</p>
+
+          <blockquote>
+            <p>"物理 AI 瓶颈不是模型，<strong>而是高质量真实世界数据</strong>。"</p>
+          </blockquote>
+          <p>—— 智车星球 2026.04。这是他的<strong>估值锚切换</strong>：从"卖硬件"转到"为机器人采集数据"，重新定义 TAM。</p>
+
+          <p><strong>解读</strong>：这三句话拼起来反映李一帆的赌注——<strong>用工程能力 + 海外利润 + 物理 AI 三层叙事，把禾赛从"周期性硬件公司"重新定位为"长期 AI 基础设施"</strong>。这是 thesis 也是风险。</p>
+        </section>
+
+        <!-- ============ Section 3 ============ -->
+        <section id="s3">
+          <h2>3. Sector & Market Context</h2>
+
+          <h3>3.1 TAM & Growth</h3>
+          <table>
+            <thead>
+              <tr><th>市场</th><th>2024</th><th>2030F</th><th>CAGR</th><th>来源</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>全球车载 LiDAR</td><td>$861M</td><td>$3.56–3.80B</td><td>~28%</td><td>Yole 2025</td></tr>
+              <tr><td>全球车载 LiDAR（2025E）</td><td>$1.2B (+42%)</td><td>—</td><td>—</td><td>Yole 2025</td></tr>
+              <tr><td>2035 长期预测</td><td>—</td><td>$25.75B</td><td>—</td><td>Astute Analytica</td></tr>
+              <tr><td>机器人 / 工业 LiDAR</td><td><$500M <code>[est.]</code></td><td>$5–10B <code>[est.]</code></td><td>n/m</td><td>速腾披露口径</td></tr>
+            </tbody>
+          </table>
+
+          <h4>关键事实</h4>
+          <ul>
+            <li><strong>2024 全球车载 LiDAR 市场 YoY +68%</strong>——Chinese 厂商占 <strong>93%</strong> 市场份额（Yole）</li>
+            <li><strong>禾赛 2025 H1 全球自动驾驶 / ADAS LiDAR 份额 33%</strong>，重夺第一（vs 速腾 27.4%）</li>
+            <li><strong>2024 全球 LiDAR 装机量 1.6M 单元</strong>，2025 预计破 3M——千万级量产时代到来</li>
+          </ul>
+
+          <h3>3.2 Industry Structure</h3>
+          <ul>
+            <li><strong>双寡头格局</strong>：禾赛 + 速腾合计 ~60% 全球车载 LiDAR 出货量。第三名以下全部 < 5%</li>
+            <li><strong>美国 pure-play 全面溃败</strong>：Luminar 2025.12 申请破产 + 资产被 MicroVision $33M 收购；Innoviz / Aeva 持续亏损</li>
+            <li><strong>欧洲 Tier-1 自研不力</strong>：Valeo、Continental 激光雷达自研均落后</li>
+            <li><strong>中美双阵营 + 中国双寡头</strong>是 2025 终局格局</li>
+          </ul>
+
+          <h3>3.3 Key Trends</h3>
+          <table>
+            <thead>
+              <tr><th>Trend</th><th>方向</th><th>影响</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>比亚迪"天神之眼"全系标配 + 中国新势力智驾军备竞赛</td><td><strong>Tailwind</strong></td><td>驱动 ADAS LiDAR 在 10-15 万元价位车型渗透</td></tr>
+              <tr><td>物理 AI / 具身智能起势</td><td><strong>Tailwind</strong></td><td>带来非汽车 LiDAR 需求（速腾 2025 机器人出货 30 万台）</td></tr>
+              <tr><td>价格战（ASP 从 2021 ~$1000 跌至 2025 ~$200-300）</td><td><strong>Headwind</strong></td><td>毛利率长期压缩</td></tr>
+              <tr><td>Tesla 路线"纯视觉"</td><td><strong>Headwind</strong></td><td>限制北美 OEM 渗透</td></tr>
+              <tr><td>地缘政治（CMC List、潜在出口管制）</td><td><strong>Headwind</strong></td><td>对中国 LiDAR 设非关税壁垒</td></tr>
+            </tbody>
+          </table>
+
+          <h3>3.4 Disruption Vectors</h3>
+          <ul>
+            <li><strong>视觉 + Radar + Foundation Model 路线</strong>（Tesla, Wayve）若在 L4 突破，LiDAR TAM 可能被压缩——<strong>时间窗口：2-3 年</strong></li>
+            <li><strong>纯固态 LiDAR 量产突破</strong>（Innoviz, Aeva FMCW）有可能从技术上颠覆半固态——<strong>时间窗口：3-5 年</strong></li>
+            <li><strong>物理 AI 的传感器需求</strong>如果真如禾赛预期规模化，可能开出比汽车更大的 TAM——<strong>未验证</strong></li>
+          </ul>
+        </section>
+
+        <!-- ============ Section 4 ============ -->
+        <section id="s4">
+          <h2>4. Competitive Positioning</h2>
+
+          <h3>4.1 Peer Set Table</h3>
+          <table>
+            <thead>
+              <tr><th>Company</th><th>Ticker</th><th>Rev LTM</th><th>YoY</th><th>GM</th><th>盈利</th><th>差异化</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Hesai（Target）</strong></td><td>HSAI / 02525</td><td><strong>$433M</strong></td><td><strong>+45.8%</strong></td><td><strong>41.8%</strong></td><td>+$62M</td><td>工程量产 / 全年盈利 / GM 第一</td></tr>
+              <tr><td>Robosense</td><td>2498.HK</td><td>~$276M</td><td>—</td><td>26.5%</td><td>Q4 首次盈利</td><td>乘用车份额 + 机器人 LiDAR #1</td></tr>
+              <tr><td>Luminar</td><td>LAZR</td><td>~$80M <code>[est.]</code></td><td>declining</td><td>负</td><td>2025.12 <strong>破产</strong></td><td>资产被 MicroVision $33M 收</td></tr>
+              <tr><td>Innoviz</td><td>INVZ</td><td>~$25M <code>[est.]</code></td><td>—</td><td>负</td><td>持续亏损</td><td>Mobileye / VW 合作</td></tr>
+              <tr><td>Aeva</td><td>AEVA</td><td>~$14M <code>[est.]</code></td><td>—</td><td>负</td><td>持续亏损</td><td>FMCW 4D LiDAR</td></tr>
+              <tr><td>MicroVision</td><td>MVIS</td><td><$20M</td><td>—</td><td>负</td><td>持续亏损</td><td>2025 接盘 Luminar 资产</td></tr>
+              <tr><td>华为系</td><td>非公开</td><td>n/a</td><td>—</td><td>—</td><td>—</td><td>Tier-1 整合，鸿蒙智行</td></tr>
+            </tbody>
+          </table>
+
+          <div class="callout-warn">
+            ⚠️ <strong>Data gap</strong>：Robosense 2025 完整年报数字 RMB 1.94B（中文披露口径），需查 HKEx 英文披露原文。
+          </div>
+
+          <h3>4.2 Competitive Dynamics</h3>
+          <ul>
+            <li><strong>2025 H1 禾赛重夺第一</strong>：份额 33% vs 速腾 27.4%——通过对 10 万元级车型平台渗透实现</li>
+            <li><strong>速腾在机器人 LiDAR 远超禾赛</strong>：2025 出货 30.3 万台，全球 #1，GM 从 26% → 45%</li>
+            <li><strong>美国 pure-play 集体倒闭</strong>：Luminar 破产、Aeva 试图收 Ouster 等都是垂死挣扎</li>
+            <li><strong>Tier-1 整合趋势已起</strong>：Koito 收购 Cepton 模式可能是未来 OEM-Tier1-LiDAR 整合的模板</li>
+          </ul>
+
+          <h4>禾赛在格局中的位置</h4>
+          <ul>
+            <li>车规 LiDAR：<strong>领先者</strong>（H1 2025 重夺份额第一 + 唯一全年盈利）</li>
+            <li>机器人 LiDAR：<strong>追赶者</strong>（Kosmo 2026 H2 才推出，速腾领先 1-2 年）</li>
+            <li>海外市场：<strong>突破期</strong>（Toyota 是首个非中国大宗 OEM，曼谷建厂分散供应链）</li>
+          </ul>
+
+          <h3>4.3 Moat Assessment</h3>
+          <table>
+            <thead>
+              <tr><th>护城河类型</th><th>评估</th><th>5 年视角</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>工程型（自研芯片 + 消费电子级量产能力）</strong></td><td>领先速腾 1-2 年，难以快速复制</td><td>在变浅——速腾追赶斜率较陡</td></tr>
+              <tr><td><strong>分发型（OEM 定点 + 供应商资格）</strong></td><td>理想 / 长城等定点的转换成本</td><td>稳定，但客户集中度过高是风险</td></tr>
+              <tr><td><strong>规模型（产能 + 单台 BOM 优势）</strong></td><td>2M → 4M units/年扩张</td><td>结构性优势，但需求侧待验证</td></tr>
+              <tr><td><strong>叙事型（物理 AI 基础设施）</strong></td><td>未验证</td><td>取决于 Kosmo 兑现</td></tr>
+            </tbody>
+          </table>
+
+          <p><strong>关键问题——护城河有多宽？</strong> 复制禾赛的工程能力需要 <strong>3-5 年时间 + $1-2B 资本 <code>[est.]</code></strong>。短期速腾难以追平 15pp 毛利率差距，但 24 个月内能追平 5-10pp 是有可能的。</p>
+        </section>
+
+        <!-- ============ Section 5 ============ -->
+        <section id="s5">
+          <h2>5. Why Invest — Bull Case</h2>
+
+          <h3>Thesis #1 — 行业首家全年盈利，规模化经济性已闭合</h3>
+          <ul>
+            <li><strong>论点</strong>：硬件公司从"烧钱"到"印钱"的拐点。FY2025 营收 $433M (+45.8%)、GM 41.8%、净利转正 ¥436M（vs FY24 -¥102M）、Non-GAAP NI ¥550M——出货量 162 万台 (+223%) 验证规模经济性</li>
+            <li><strong>依据</strong>：（i）<strong>行业首家 GAAP 盈利的激光雷达 pure-play</strong>；（ii）GM 持续提升 35.2% → 39.2% → 41.8%；（iii）净现金 $1.07B 充足</li>
+            <li><strong>结构性 / 催化剂</strong>：催化剂——12 个月内通过 Q1-Q4 业绩可持续验证</li>
+            <li><strong>可证伪条件</strong>：如果 2026 全年 GM 跌回 < 38%，或 H2 2026 单季营收 YoY < 20%，本论点弱化</li>
+            <li><strong>验证信号</strong>：每季 GM 变化 + Non-GAAP NI 趋势</li>
+          </ul>
+
+          <h3>Thesis #2 — 工程型护城河领先速腾 1–2 年</h3>
+          <ul>
+            <li><strong>论点</strong>：毛利率 41.8% vs 速腾 26.5%——<strong>15 个百分点的差距</strong>来自自研 V1.0/V2.0 芯片 + 消费电子级量产能力。速腾仍需补贴客户，禾赛不需要</li>
+            <li><strong>依据</strong>：（i）禾赛 ASP 比速腾高，但 GM 反而高 15pp；（ii）2025 H1 份额 33% vs 速腾 27.4%；（iii）AT128 量产爬坡能力已被理想 L 系列大规模验证</li>
+            <li><strong>结构性 / 催化剂</strong>：结构性——18-24 个月窗口</li>
+            <li><strong>可证伪条件</strong>：如果速腾 2026 全年 GM 突破 35%（差距收窄至 7pp 内），本论点弱化</li>
+          </ul>
+
+          <h3>Thesis #3 — 海外突破窗口正在打开</h3>
+          <ul>
+            <li><strong>论点</strong>：Toyota EV 定点（2026 量产）是首个非中国大宗 OEM。泰国曼谷建厂 + HK 双重主要上市，都是在抢中国激光雷达全球化窗口收尾前的最后空间</li>
+            <li><strong>依据</strong>：（i）Toyota 定点公告——CMC List 没有阻断日本 OEM；（ii）曼谷工厂分散供应链；（iii）HK 双重上市完成，海外资本市场对接更完整</li>
+            <li><strong>结构性 / 催化剂</strong>：催化剂——12-24 个月内每个新 OEM 定点都是验证</li>
+            <li><strong>可证伪条件</strong>：如果未来 12 个月无新海外 OEM 定点公告，"Toyota 是孤例"逻辑成立</li>
+          </ul>
+
+          <h3>Thesis #4 — 物理 AI 二次曲线提前占位</h3>
+          <ul>
+            <li><strong>论点</strong>：Kosmo（空间智能数据采集）+ 机器人电源模组 + 6D 全彩 LiDAR 三线齐发。复用现有产能与芯片能力——边际成本低，2026 H2 发布</li>
+            <li><strong>依据</strong>：（i）2026.04 战略发布完整；（ii）<strong>复用车规产线，无需新增 capex</strong>；（iii）李一帆 mental model 切换到"物理 AI 基础设施"</li>
+            <li><strong>结构性 / 催化剂</strong>：结构性——3-5 年级别叙事</li>
+            <li><strong>可证伪条件</strong>：如果 2027 末 Kosmo 收入 < $50M，"物理 AI 占位" thesis 失效</li>
+          </ul>
+
+          <h3>Thesis #5 — 产能翻倍 + 强资产负债表 = 长期份额扩张</h3>
+          <ul>
+            <li><strong>论点</strong>：2026 CES 宣布产能从 2M → 4M units/年。净现金 $1.07B + 双重上市后再融资能力——可以承受 2-3 年高 capex 同时维持价格战防御</li>
+            <li><strong>依据</strong>：（i）4M units 产能目标已公告；（ii）Cash + Equity $1.07B / $1.28B 充足；（iii）2025 双重上市再募资 $530M</li>
+            <li><strong>可证伪条件</strong>：如果产能利用率 < 50%（积压），或 FCF 连续 4 季为负</li>
+          </ul>
+
+          <h3>Thesis #6（结构性）— 全球车载 LiDAR 中国厂商占 93% 是结构性事件</h3>
+          <ul>
+            <li><strong>论点</strong>：Yole 2025 报告显示 2024 中国厂商占全球车载 LiDAR 市场 93%。美国 pure-play 集体退场（Luminar 破产、Innoviz / Aeva 苦撑），欧洲 Tier-1 自研不力——<strong>禾赛 + 速腾的双寡头格局在未来 3-5 年难被颠覆</strong></li>
+            <li><strong>依据</strong>：（i）Luminar 2025.12 申请破产；（ii）禾赛 + 速腾合计 > 60% 全球份额；（iii）中国新势力 + 比亚迪 ADAS LiDAR 大规模上车</li>
+            <li><strong>可证伪条件</strong>：如果川普二期把 LiDAR 列为战略物资 + 大规模补贴美国 pure-play 复活，本论点弱化</li>
+          </ul>
+        </section>
+
+        <!-- ============ Section 6 ============ -->
+        <section id="s6">
+          <h2>6. Why Not Invest — Bear Case & Risks</h2>
+
+          <h3>Bear Thesis #1 — 车规激光雷达增速断崖式放缓</h3>
+          <ul>
+            <li><strong>论点</strong>：FY2025 +45.8% → Q1 2026 指引 +24-33%——<strong>18 个百分点的下降</strong>。行业整体进入"千万台 ADAS 装机"平台期，禾赛 5 年 CAGR 49% 时代结束</li>
+            <li><strong>依据</strong>：（i）Q1 2026 营收 $93-100M；（ii）Yole 2030 CAGR 仅 28%（远低于历史）；（iii）ASP 持续压缩</li>
+            <li><strong>触发条件</strong>：如果 H2 2026 单季增速 < 20% 持续 2 季，本论点验证</li>
+            <li><strong>缓释因素</strong>：<strong>部分缓释</strong>（Kosmo 物理 AI 接力，但 2027 才能贡献收入）</li>
+          </ul>
+
+          <h3>Bear Thesis #2 — 速腾追赶速度可能超预期</h3>
+          <ul>
+            <li><strong>论点</strong>：速腾 Q4 2025 首次单季度盈利、GM 从 18% → 26.5%（斜率陡）+ 机器人 LiDAR 全球 #1（出货 30 万台）。如果 24 个月追到 35%，禾赛工程护城河叙事弱化</li>
+            <li><strong>依据</strong>：（i）速腾 Q4 首次盈利、GM 提升斜率快；（ii）机器人 LiDAR 远超禾赛；（iii）速腾乘用车份额 27.4% 与禾赛 33% 差距仅 6pp</li>
+            <li><strong>触发条件</strong>：如果速腾 2026 全年 GM > 35% + 份额追平禾赛</li>
+            <li><strong>缓释因素</strong>：<strong>部分缓释</strong>（禾赛产能翻倍 + 工程能力时间窗口仍在）</li>
+          </ul>
+
+          <h3>Bear Thesis #3 — CMC List 未解 + 川普二期升级风险</h3>
+          <ul>
+            <li><strong>论点</strong>：2025.07 DC 法院维持 DOD 决定，法官措辞奇怪："no evidence Hesai's products have been used for military purposes, nor any direct or indirect connection between Hesai and the Chinese military"——但仍维持指控。如果川普二期把 CMC List 从"披露"升级为"采购禁令"或"实体清单"，海外业务直接归零</li>
+            <li><strong>依据</strong>：（i）DJI 已被类似机制升级（Pentagon 拒绝供应商资格）；（ii）禾赛海外业务 ~10% [est.]；（iii）法律抗辩前景不明</li>
+            <li><strong>触发条件</strong>：列入实体清单 / Toyota 取消定点 / 任一海外定点流失</li>
+            <li><strong>缓释因素</strong>：<strong>无明显缓释</strong>（除非上诉胜诉或政治环境变化）</li>
+          </ul>
+
+          <h3>Bear Thesis #4 — 物理 AI 押注可能是 TAM 想象</h3>
+          <ul>
+            <li><strong>论点</strong>：Kosmo 价格区间几万元、定位"专业用户"——市场窄。速腾机器人业务已有 30 万台量产基础，禾赛起步晚。<strong>"物理 AI 基础设施"可能是另一个"危险气体检测"</strong>——TAM 想象但实际收入有限</li>
+            <li><strong>依据</strong>：（i）速腾机器人 2025 出货 30 万台，禾赛 0；（ii）Kosmo 单价过万；（iii）人形机器人 TAM 估算极不可靠（Goldman 区间跨度 5 倍）</li>
+            <li><strong>触发条件</strong>：如果 2027 末 Kosmo 收入 < $30M</li>
+            <li><strong>缓释因素</strong>：<strong>部分缓释</strong>（速腾已验证机器人 LiDAR 商业可行性，禾赛技术能力跟上不难）</li>
+          </ul>
+
+          <h3>Bear Thesis #5 — 客户集中度过高（理想依赖症）</h3>
+          <ul>
+            <li><strong>论点</strong>：理想 L 系列贡献巨大（具体披露未公开 <code>[unverified]</code>），加上长城/长安等。<strong>任一 Top OEM 流失或销量大跌都会直接拖累禾赛</strong>——这是硬件 ODM 商业模式的结构性脆弱性。2021 拿单救命=2026 失单致命</li>
+            <li><strong>依据</strong>：（i）Top 3 OEM 估计 > 40% 收入；（ii）理想 L 系列贡献最大；（iii）理想 2025 销量增长承压</li>
+            <li><strong>触发条件</strong>：如果理想 / 长城任一 Top 3 OEM 流失定点</li>
+            <li><strong>缓释因素</strong>：<strong>部分缓释</strong>（Toyota + Mercedes 等海外扩张，4M 产能可消化更多客户）</li>
+          </ul>
+
+          <h3>Bear Thesis #6 — 中国 EV 增速放缓 + 智驾标配化压价</h3>
+          <ul>
+            <li><strong>论点</strong>：比亚迪"天神之眼"全系标配是把激光雷达拖向 sub-$150 价位。中国 NEV 渗透率已 50%+，2026-2028 增速放缓——量增可能无法补偿价跌</li>
+            <li><strong>依据</strong>：（i）ADAS LiDAR ASP 从 ~$700-1000（2021）跌至 ~$200-300（2025）；（ii）BYD 全系标配 = 价格中枢继续下移；（iii）禾赛 Q1 2026 增速放缓</li>
+            <li><strong>触发条件</strong>：如果 2026-2027 ADAS LiDAR ASP 再跌 30%+</li>
+            <li><strong>缓释因素</strong>：<strong>部分缓释</strong>（自研芯片化能持续摊薄成本）</li>
+          </ul>
+
+          <h3>6.2 Risk Matrix</h3>
+          <table>
+            <thead>
+              <tr><th>Category</th><th>Risk</th><th>Prob</th><th>Impact</th><th>Mitigant</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>业务 / 运营</td><td>车规增速持续放缓</td><td><strong>H</strong></td><td><strong>H</strong></td><td>Kosmo 接力 — <strong>部分</strong></td></tr>
+              <tr><td>业务 / 运营</td><td>客户集中度风险（理想依赖）</td><td>M</td><td><strong>H</strong></td><td>海外扩张 — <strong>部分</strong></td></tr>
+              <tr><td>业务 / 运营</td><td>物理 AI 落地不及预期</td><td>M</td><td>M</td><td>速腾验证商业可行 — <strong>部分</strong></td></tr>
+              <tr><td>监管 / 政策</td><td>CMC List 升级</td><td>M</td><td><strong>H</strong></td><td><strong>无明显缓释</strong></td></tr>
+              <tr><td>监管 / 政策</td><td>中美脱钩加速</td><td>M</td><td>M</td><td>曼谷建厂 + HK 上市 — <strong>部分</strong></td></tr>
+              <tr><td>监管 / 政策</td><td>中国 ESG / 数据出境法规</td><td>L</td><td>M</td><td><strong>无明显缓释</strong></td></tr>
+              <tr><td>财务 / 资本</td><td>产能扩张 capex 压力</td><td>M</td><td>L</td><td>Cash $1.07B 充足 — <strong>有效</strong></td></tr>
+              <tr><td>竞争 / 颠覆</td><td>速腾追赶毛利率</td><td><strong>H</strong></td><td><strong>H</strong></td><td>工程时间窗口 — <strong>部分</strong></td></tr>
+              <tr><td>竞争 / 颠覆</td><td>视觉路线在 L4 突破</td><td>M</td><td>M</td><td>双路线 hedge — <strong>部分</strong></td></tr>
+              <tr><td>竞争 / 颠覆</td><td>固态 LiDAR 技术代际突破</td><td>L</td><td><strong>H</strong></td><td>自研 FMCW 进度未明</td></tr>
+              <tr><td>ESG / 声誉</td><td>中国军工关联指控持续</td><td><strong>H</strong></td><td>M</td><td>法律抗辩 — <strong>部分</strong></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- ============ Section 7 ============ -->
+        <section id="s7">
+          <h2>7. Key Watch Items & Recommendation</h2>
+
+          <h3>7.1 Key Watch Items — 让你改变看法的事件</h3>
+          <table>
+            <thead>
+              <tr><th>Item</th><th>方向</th><th>If observed</th><th>对 thesis 的影响</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Q2/Q3 2026 营收 YoY</td><td>Bull</td><td>&gt; +35%</td><td>确认"增速反弹" thesis</td></tr>
+              <tr><td>Q2/Q3 2026 营收 YoY</td><td>Bear</td><td>&lt; +25% 持续 2 季</td><td>验证"断崖式放缓" bear (#1)</td></tr>
+              <tr><td>速腾 2026 全年 GM</td><td>Bull</td><td>&lt; 30%</td><td>工程护城河维持 1+ 年</td></tr>
+              <tr><td>速腾 2026 全年 GM</td><td>Bear</td><td>&gt; 35%</td><td>验证"速腾追赶" bear (#2)</td></tr>
+              <tr><td>海外 OEM 第二款定点</td><td>Bull</td><td>至少 1 家欧/日 OEM</td><td>"海外突破" thesis 强化 (#3)</td></tr>
+              <tr><td>海外 OEM 第二款定点</td><td>Bear</td><td>12 个月无新定点</td><td>"Toyota 是孤例"</td></tr>
+              <tr><td>Kosmo 2026 H2 发布</td><td>Bull</td><td>按时 + 至少 1 个机器人客户</td><td>验证物理 AI thesis (#4)</td></tr>
+              <tr><td>Kosmo 2026 H2 发布</td><td>Bear</td><td>延期 或 无客户</td><td>"TAM 想象" bear (#4)</td></tr>
+              <tr><td>CMC List 上诉进展</td><td>Bull</td><td>部分胜诉</td><td>估值压制解除 10-15%</td></tr>
+              <tr><td>CMC List 上诉进展</td><td>Bear</td><td>升级为实体清单</td><td>海外收入归零</td></tr>
+              <tr><td>4M 产能利用率</td><td>Bull</td><td>&gt; 70%</td><td>订单可见度强</td></tr>
+              <tr><td>4M 产能利用率</td><td>Bear</td><td>&lt; 50%</td><td>产能积压 + FCF 压力</td></tr>
+            </tbody>
+          </table>
+
+          <h3>7.2 Confidence Statement</h3>
+          <ul>
+            <li><strong>Bull case 整体强度：Medium-High</strong> ——盈利、毛利率领先、海外突破、产能翻倍均有实质数据支撑。物理 AI 是 option value 而非 base case</li>
+            <li><strong>Bear case 整体强度：Medium</strong> ——增速放缓 + 速腾追赶是真实威胁。CMC List 是 tail risk 但目前已被市场部分定价</li>
+          </ul>
+
+          <h4>关键信息缺口</h4>
+          <ol>
+            <li>客户集中度（Top 3 / Top 5 占收入 %）未充分披露</li>
+            <li>海外营收口径与具体客户分布未明</li>
+            <li>4M units 产能利用率假设未公开</li>
+            <li>Kosmo 单台经济、目标客户、定价策略未披露</li>
+          </ol>
+
+          <h4>未能解决的矛盾</h4>
+          <p>"FY25 营收 +46% + 出货 +223%" vs "Q1 2026 营收指引 +24-33%" 之间的差距是<strong>季节性、客户去库存、还是结构性放缓</strong>？需要 Q2 业绩验证。</p>
+
+          <h3>7.3 Recommendation</h3>
+          <p>本备忘录<strong>不给出价格目标，不给出 buy/sell 二元结论</strong>。</p>
+
+          <h4>禾赛适合什么样的投资人</h4>
+          <ul>
+            <li>✅ <strong>相信中国硬科技长期突围</strong>——能容忍中美脱钩节奏的不确定性、看好"中国激光雷达占全球 93% 份额"是结构性事件</li>
+            <li>✅ <strong>物理 AI 主题型投资人</strong>——把 Kosmo / 机器人 LiDAR 当作"物理 AI 基础设施"配置，能等 18 个月看二次曲线兑现</li>
+            <li>✅ <strong>价值 + 成长混合型</strong>——能欣赏"行业首家全年盈利 + 41.8% GM"的稀缺性，同时押增长延续</li>
+          </ul>
+
+          <h4>禾赛不适合什么样的投资人</h4>
+          <ul>
+            <li>❌ <strong>美国政治敏感型投资人</strong>——CMC List 是结构性问题，无明显缓释路径</li>
+            <li>❌ <strong>只看 12 个月车规增长</strong>——2026 Q1 增速已断崖式放缓，短期 multiple 重估风险</li>
+            <li>❌ <strong>ESG 严格型 / DEI 优先型基金</strong>——中国军工关联指控、地缘政治持仓风险溢价高</li>
+          </ul>
+
+          <h4>在什么条件下会变得更适合 / 更不适合投资</h4>
+          <p>如果 Q2/Q3 2026 营收同比 > 35% + 速腾 GM 仍 < 30% + Kosmo 按时发布且有商用客户 → <strong>bull case 三大支柱都得到强化</strong>。反之，<strong>如果 Q2 营收 < +25% + 速腾 GM 突破 35% + CMC List 升级 → bear case 风险溢价应该被显著放大</strong>。</p>
+
+          <h4>建议的下一步研究 / 行动</h4>
+          <ol>
+            <li><strong>核对 FY2025 20-F</strong>（filed 后）—— 补全客户集中度、海外营收口径、Cap structure 细节</li>
+            <li><strong>跟踪 2026 Q2 业绩</strong>（约 2026.08）—— 验证增速放缓是结构性还是季节性</li>
+            <li><strong>跟踪 Kosmo 2026 H2 发布 + 首批客户公告</strong></li>
+            <li>建立 watch list：每月监测海外 OEM 定点、速腾季度 GM、CMC List 法律进展</li>
+            <li>对比维度：建立 HSAI vs 02525.HK 价差跟踪（跨市场套利空间）</li>
+          </ol>
+        </section>
+
+        <hr />
+        <p class="text-sm text-[var(--text-faint)]" style="font-style: italic;">
+          Draft prepared as qualitative investment memorandum. Does not contain price targets or valuation multiples. All figures subject to independent verification. Data current as of 2026.05.15.
+        </p>
+
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="px-6 md:px-12 py-12 mt-12 border-t border-[var(--border)]">
+    <div class="max-w-[1400px] mx-auto grid md:grid-cols-2 gap-12">
+      <div>
+        <div class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)] mb-4">Sources（主要）</div>
+        <ul class="font-cn text-xs space-y-2 text-[var(--text-muted)]">
+          <li>· Hesai Q4 2025 + FY2025 IR 财报</li>
+          <li>· 李一帆 36氪专访（2024.04）/ 智车星球（2026.04）/ 新浪科技（2017）</li>
+          <li>· DC Court Ruling on Hesai CMC Designation（2025.07）</li>
+          <li>· Yole Group Automotive LiDAR 2025</li>
+          <li>· 速腾聚创 2498.HK 2025 年报</li>
+          <li>· HK 招股书 02525（2025.09）</li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)] mb-4">Disclaimer</div>
+        <p class="font-cn text-xs leading-relaxed text-[var(--text-faint)]">
+          Not investment advice. Data current as of 2026.05.15. All figures subject to independent verification.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const tocLinks = document.querySelectorAll('.toc-item');
+    const sections = document.querySelectorAll('article section[id]');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          tocLinks.forEach((link) => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { rootMargin: '-30% 0% -60% 0%' });
+
+    sections.forEach((s) => observer.observe(s));
+  </script>
+</body>
+</html>

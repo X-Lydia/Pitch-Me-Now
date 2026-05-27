@@ -2,13 +2,14 @@
 
 > 一个 prompt，让 AI 帮你为任何上市公司生成一份**有 bull case、有 bear case、有错误层、有可证伪条件**的投资分析页面。
 
-**输出长这样**：
+**每个公司输出两个互链的 HTML 页面**：
 
-| | |
-|---|---|
-| [📄 Tesla 范例](examples/tesla.html) | [📄 禾赛科技范例](examples/hesai.html) |
+| 公司 | Quick View（扫读型） | Full Memo（长文型）|
+|------|----------------------|----------------------|
+| Tesla | [tesla.html](examples/tesla.html) | [tesla-full.html](examples/tesla-full.html) |
+| 禾赛科技 | [hesai.html](examples/hesai.html) | [hesai-full.html](examples/hesai-full.html) |
 
-下载 `.html` 文件，在浏览器里打开就能看到完整效果（深色主题、可滚动叠卡、Bull/Bear 强度可视化）。
+下载 `.html` 文件**放在同一文件夹**，在浏览器里打开 Quick View，里面有"查看完整投资备忘录"按钮跳转到 Full Memo。
 
 ---
 
@@ -22,7 +23,9 @@
    - `请分析 BYD`
    - `请分析 商汤科技`
 
-AI 会用 3-8 分钟调研 + 生成，输出一段 ```html``` 代码。**复制代码，存为 `公司名.html`**，双击打开就是完整页面。
+AI 会用 5-10 分钟调研 + 生成，输出 **两段** ```html``` 代码（每段前会标"文件 1/2"和"文件 2/2"）。**分别保存为 `{公司名}.html` 和 `{公司名}-full.html`**（例如 `anthropic.html` 和 `anthropic-full.html`），**放在同一文件夹**，双击 Quick View 打开。
+
+**如果 AI 一次只输出了 Quick View**（被截断），追加一句 `继续 full memo`，AI 会给你第 2 个文件。
 
 ---
 
@@ -48,6 +51,13 @@ AI 会用 3-8 分钟调研 + 生成，输出一段 ```html``` 代码。**复制�
 
 ### 关注事项（Watch）
 - **6 个 watch item**，每个都有 Bull / Bear 双方向触发条件 + 下次检查时间
+
+### Full Memo（长文版）独有
+- **完整 3 年财务对照表**（Revenue / GM / NI / FCF / 关键 KPI）
+- **公司速写 8 个子模块**（业务 / 产品 / 商业模式 / 客户 / 资本结构 / 时间线 / 创始人 mental model）
+- **同业 Peer Set 表**（4-8 家可比公司财务对照）
+- **Risk Matrix**（12 类风险 + Probability/Impact + Mitigant 缓释强度）
+- **Recommendation 完整 prose**（含信息缺口 + 未解矛盾 + 下一步研究建议）
 
 ---
 

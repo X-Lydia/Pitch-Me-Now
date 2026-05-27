@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TESLA · 完整投资备忘录 — Pitch Me Now</title>
+
+  <!-- Tailwind CDN with typography plugin -->
+  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://chinese-fonts-cdn.deno.dev/packages/HarmonyOS_Sans_SC/dist/HarmonyOS_Sans_SC/result.css"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg: #0c0c0c;
+      --bg-card: #141417;
+      --border: rgba(215, 226, 234, 0.12);
+      --border-strong: rgba(215, 226, 234, 0.22);
+      --text: #d7e2ea;
+      --text-muted: rgba(215, 226, 234, 0.62);
+      --text-faint: rgba(215, 226, 234, 0.35);
+      --bull: #00d27f;
+      --bear: #ff5c5c;
+      --warn: #ffb13a;
+      --accent: #4dabf7;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Geist', 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .font-cn {
+      font-family: 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+      letter-spacing: 0.005em;
+    }
+
+    .font-mono {
+      font-family: 'Geist Mono', monospace;
+    }
+
+    .hero-heading {
+      background: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Subtle grain */
+    .grain::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.04;
+      z-index: 100;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' /%3E%3C/svg%3E");
+    }
+
+    /* Long-form prose overrides */
+    .prose-memo {
+      font-family: 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 16px;
+    }
+
+    .prose-memo h2 {
+      font-family: 'Geist', sans-serif;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-top: 5rem;
+      margin-bottom: 2rem;
+      background: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .prose-memo h3 {
+      font-family: 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', sans-serif;
+      font-weight: 500;
+      font-size: 1.4rem;
+      color: var(--text);
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .prose-memo h4 {
+      font-family: 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', sans-serif;
+      font-weight: 500;
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .prose-memo p {
+      color: var(--text-muted);
+      margin: 1rem 0;
+    }
+
+    .prose-memo strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .prose-memo em {
+      color: var(--text);
+      font-style: italic;
+    }
+
+    .prose-memo ul, .prose-memo ol {
+      color: var(--text-muted);
+      padding-left: 1.5rem;
+      margin: 1rem 0;
+    }
+
+    .prose-memo ul li, .prose-memo ol li {
+      margin: 0.5rem 0;
+    }
+
+    .prose-memo ul {
+      list-style-type: '· ';
+    }
+
+    .prose-memo ol {
+      list-style-type: decimal;
+    }
+
+    .prose-memo blockquote {
+      border-left: 3px solid var(--warn);
+      padding: 1rem 1.5rem;
+      background: rgba(255, 177, 58, 0.05);
+      margin: 1.5rem 0;
+      font-style: normal;
+      color: var(--text);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .prose-memo blockquote p {
+      color: var(--text);
+      margin: 0;
+    }
+
+    .prose-memo table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 14px;
+      background: var(--bg-card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .prose-memo th {
+      background: rgba(215, 226, 234, 0.05);
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      font-family: 'Geist', sans-serif;
+    }
+
+    .prose-memo td {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      vertical-align: top;
+    }
+
+    .prose-memo td:first-child {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .prose-memo tr:last-child td {
+      border-bottom: none;
+    }
+
+    .prose-memo code {
+      background: rgba(215, 226, 234, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Geist Mono', monospace;
+      font-size: 0.9em;
+      color: var(--warn);
+    }
+
+    .prose-memo hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 3rem 0;
+    }
+
+    .prose-memo a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--accent);
+    }
+
+    .prose-memo a:hover {
+      border-bottom-style: solid;
+    }
+
+    /* Sticky TOC */
+    .toc-sticky {
+      position: sticky;
+      top: 2rem;
+    }
+
+    .toc-item {
+      display: block;
+      padding: 8px 12px;
+      color: var(--text-muted);
+      font-size: 13px;
+      border-left: 1px solid var(--border);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .toc-item:hover {
+      color: var(--text);
+      border-left-color: var(--text);
+    }
+
+    .toc-item.active {
+      color: var(--text);
+      border-left-color: var(--accent);
+    }
+
+    /* Highlight box utilities */
+    .callout-warn {
+      background: rgba(255, 177, 58, 0.05);
+      border: 1px solid rgba(255, 177, 58, 0.25);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 1rem 0;
+      font-size: 14px;
+      color: var(--warn);
+    }
+  </style>
+</head>
+<body class="grain">
+
+  <!-- ============ NAV ============ -->
+  <nav class="px-6 md:px-12 pt-6 md:pt-8 flex items-center justify-between">
+    <a href="#" class="text-sm font-medium tracking-wider uppercase text-[#d7e2ea]">PITCH ME NOW</a>
+    <a href="tesla.html" class="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)] hover:text-[var(--text)] transition">
+      ← 返回 TESLA 概览
+    </a>
+  </nav>
+
+  <!-- ============ HEADER ============ -->
+  <header class="px-6 md:px-12 pt-16 pb-12 border-b border-[var(--border)]">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="flex items-center gap-3 mb-6 font-mono text-xs tracking-wider text-[var(--text-faint)]">
+        <span class="px-3 py-1 border border-[var(--border)] rounded-full">NASDAQ : TSLA</span>
+        <span>·</span>
+        <span>FULL MEMO</span>
+        <span>·</span>
+        <span>UPDATED 2026.05.15</span>
+      </div>
+      <h1 class="hero-heading font-black uppercase tracking-tight" style="font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: 0.95;">
+        Tesla<br />Investment Memorandum
+      </h1>
+      <p class="font-cn font-light text-[var(--text-muted)] mt-6 max-w-3xl text-lg">
+        完整文字版 · 按 7 章结构组织（Situation / Company / Sector / Competition / Bull / Bear / Watch）<br/>
+        <span class="text-[var(--text-faint)] text-sm">本备忘录不含估值定价。所有数字主观判断都可证伪。</span>
+      </p>
+    </div>
+  </header>
+
+  <!-- ============ MAIN: TOC + CONTENT ============ -->
+  <main class="px-6 md:px-12 py-16">
+    <div class="max-w-[1400px] mx-auto grid lg:grid-cols-[240px_1fr] gap-12">
+
+      <!-- TOC -->
+      <aside class="hidden lg:block">
+        <div class="toc-sticky">
+          <div class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)] mb-4">Contents</div>
+          <nav class="space-y-px">
+            <a href="#s1" class="toc-item">1. Situation Overview</a>
+            <a href="#s2" class="toc-item">2. Company Deep Dive</a>
+            <a href="#s3" class="toc-item">3. Sector & Market</a>
+            <a href="#s4" class="toc-item">4. Competitive Positioning</a>
+            <a href="#s5" class="toc-item">5. Why Invest — Bull</a>
+            <a href="#s6" class="toc-item">6. Why Not — Bear</a>
+            <a href="#s7" class="toc-item">7. Watch & Recommendation</a>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- CONTENT -->
+      <article class="prose-memo max-w-4xl">
+
+        <!-- ============ Section 1 ============ -->
+        <section id="s1">
+          <h2>1. Situation Overview</h2>
+          <div class="callout-warn font-cn">
+            <strong>Default scope assumption</strong>：用户未提供具体 investment angle。本备忘录按"二级市场投资人的研究备忘录"撰写，受众假设为对 AI / 机器人 / 自动驾驶长期叙事有 thesis 的成长型基金投资人，时间窗口为 12–24 个月。
+          </div>
+
+          <h3>Trigger events（过去 12 个月，时间倒序）</h3>
+          <ul>
+            <li><strong>2026.04.22</strong>：Q1 2026 业绩——营收 $22.4B（+16% YoY，但 miss 共识），毛利率 21.1%（两年新高），同时上调 2026 资本开支至 <strong>$25B+</strong></li>
+            <li><strong>2026.04.20+</strong>：Cybercab 量产时间表设定（计划 2026 年 4 月）</li>
+            <li><strong>2026.01.27</strong>：FY2025 业绩——<strong>Tesla 史上首次年度营收下滑</strong>（$94.8B vs $97.7B）；被 BYD 超越成为全球第二大 EV 销售商</li>
+            <li><strong>2025.12</strong>：Delaware 最高法院推翻下级法院裁定，<strong>恢复 Musk $56B 2018 薪酬包</strong></li>
+            <li><strong>2025.12</strong>：Robotaxi 无安全员服务在 Austin 开启</li>
+            <li><strong>2025.11.06</strong>：股东以 75%+ 同意票通过 <strong>Musk $1T 长期薪酬包</strong></li>
+            <li><strong>2025 全年</strong>：Tesla 品牌价值蒸发 <strong>$15.4B（-36%）</strong>，至 $27.6B；欧洲销量连续 13 个月下滑</li>
+          </ul>
+
+          <h3>核心问题（本备忘录回答）</h3>
+          <ol>
+            <li>Tesla 现在到底是一家"年销 164 万辆、增速倒退的车厂"还是"全球最有规模的实体 AI 平台"？两套叙事对应的论据强度差距有多大？</li>
+            <li>Robotaxi + Optimus 这两条 AI 二次曲线的执行节奏，是否足以在 24 个月内重新定义这家公司的增长引擎？</li>
+            <li>Musk 的政治化对 Tesla 品牌、销量、人才的损害，是周期性还是结构性？</li>
+            <li>$1T 薪酬包是治理灾难、还是把 CEO 与股东利益捆绑到极致的设计？</li>
+            <li>在汽车业务持续承压的情况下，哪些催化剂值得未来 6–12 个月密切跟踪？</li>
+          </ol>
+        </section>
+
+        <!-- ============ Section 2 ============ -->
+        <section id="s2">
+          <h2>2. Company Deep Dive</h2>
+
+          <h3>2.1 Business Description</h3>
+          <p>
+            Tesla 是一家<strong>起家于电动车制造、目前正在向"实体世界 AI 公司"自我重定位的多业务集成商</strong>。当下业务可拆为三块：（i）整车制造（Model 3/Y/S/X + Cybertruck + 即将量产的 Cybercab），（ii）能源（Megapack 储能 + Solar + 充电网络），（iii）AI / Robotics（FSD 软件、Robotaxi 网络、Optimus 人形机器人、自研 AI 芯片 Dojo / AI5）。
+          </p>
+          <p>
+            类比上的定位变化：<strong>2018 的 Tesla 像"会做软件的车厂"，2026 的 Tesla 在 Musk 的叙事里更接近"用车厂养着的 AI 与机器人公司"</strong>。这个叙事是否落地，是估值核心变量——但<strong>本备忘录不做估值</strong>。
+          </p>
+
+          <h3>2.2 Products & Technology</h3>
+          <table>
+            <thead>
+              <tr><th>产品线</th><th>状态</th><th>战略地位</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Model 3 / Y</td><td>量产成熟，2025 周期性疲软</td><td><strong>现金流来源</strong></td></tr>
+              <tr><td>Model S / X</td><td><strong>2026 Q2 停产</strong>（Fremont 转产 Optimus）</td><td>战略性退出</td></tr>
+              <tr><td>Cybertruck</td><td>量产爬坡，需求不及预期 <code>[unverified]</code></td><td>品牌符号，盈利贡献有限</td></tr>
+              <tr><td>Cybercab</td><td>计划 2026.04 量产</td><td><strong>Robotaxi 网络的硬件载体</strong></td></tr>
+              <tr><td>Megapack</td><td><strong>2025 部署 46.7 GWh</strong></td><td>最快增长 + 最高毛利</td></tr>
+              <tr><td>Optimus（人形机器人）</td><td>V3 计划 2026 夏量产</td><td>下一代增长引擎，未验证</td></tr>
+              <tr><td>FSD（软件订阅）</td><td>Supervised 商用中；Unsupervised 仅 Robotaxi 内部</td><td>AI 叙事的核心 IP</td></tr>
+            </tbody>
+          </table>
+
+          <h4>技术路线核心差异（vs 同业）</h4>
+          <ul>
+            <li><strong>纯视觉 + 端到端神经网络</strong>：Tesla 是唯一规模化坚持"无激光雷达 + 摄像头优先 + 端到端 NN"的路线。Waymo、Cruise、文远、小马、Robotaxi 中国阵营全部依赖激光雷达 + HD 地图</li>
+            <li><strong>垂直整合 AI 算力</strong>：自研 Dojo 训练集群 + AI4 / AI5 推理芯片（AI5 据 Musk 称"40 倍于 AI4"）</li>
+            <li><strong>数据飞轮</strong>：所有量产车（截至 2025 ~700万+ 辆累计销量）都是潜在数据采集端。这是 Tesla 在 AI 叙事中最常被引用的护城河，但其实际转化为 FSD 性能优势的速率，是 bull/bear 争议焦点</li>
+          </ul>
+
+          <h3>2.3 Business Model</h3>
+          <p>
+            <strong>收入构成（FY2025）</strong>：
+          </p>
+          <table>
+            <thead>
+              <tr><th>Segment</th><th>2025 Revenue</th><th>YoY</th><th>占比</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Automotive</td><td>~$69.5B</td><td>-10%</td><td>73%</td></tr>
+              <tr><td>Energy generation & storage</td><td>$12.77B</td><td><strong>+27%</strong></td><td>13%</td></tr>
+              <tr><td>Services & other</td><td>~$12.5B <code>[est.]</code></td><td>n/a</td><td>13%</td></tr>
+              <tr><td>Regulatory credits</td><td>~$2.5B <code>[est.]</code></td><td>declining</td><td>~3%</td></tr>
+            </tbody>
+          </table>
+
+          <h4>Unit economics</h4>
+          <ul>
+            <li>Auto GM (ex-credits) Q1 2026：<strong>19.2%</strong>，从 2024 低点回升但仍远低于 2022 峰值 ~29%</li>
+            <li>Energy GM FY2025：<strong>~30%</strong> —— Tesla 利润率最高的业务</li>
+            <li>Reg credit 占 auto revenue 比例从 3.7% 跌至 1.9% —— 一次性 tailwind 在退潮</li>
+          </ul>
+
+          <h3>2.4 Customer Base</h3>
+          <ul>
+            <li><strong>汽车</strong>：to-consumer，零售为主，无显著客户集中风险</li>
+            <li><strong>Energy storage</strong>：to-business（公用事业、AI 数据中心运营商），<strong>集中度未充分披露 <code>[unverified]</code></strong>——这是潜在风险点</li>
+            <li><strong>Robotaxi</strong>：to-consumer（按行程计费），处于早期，2026.01 累计 70 万付费英里</li>
+            <li><strong>FSD</strong>：现有 Tesla 车主，已购买率约 ~20%（行业估算 <code>[unverified]</code>）</li>
+          </ul>
+
+          <h3>2.5 Operating Metrics</h3>
+          <table>
+            <thead>
+              <tr><th>Metric</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>YoY</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Revenue (US$B)</td><td>96.8</td><td>97.7</td><td><strong>94.8</strong></td><td><strong>-3%</strong> ⚠️</td></tr>
+              <tr><td>Auto Revenue (US$B)</td><td>82.4</td><td>77.1 <code>[est.]</code></td><td><strong>69.5</strong></td><td><strong>-10%</strong></td></tr>
+              <tr><td>Energy Revenue (US$B)</td><td>6.0</td><td>10.1 <code>[est.]</code></td><td><strong>12.77</strong></td><td><strong>+27%</strong></td></tr>
+              <tr><td>Gross Margin</td><td>18.2%</td><td>17.9% <code>[est.]</code></td><td><strong>18.0%</strong></td><td>flat</td></tr>
+              <tr><td>Energy GM</td><td>18.9%</td><td>~25% <code>[est.]</code></td><td><strong>~30%</strong></td><td>+500bps</td></tr>
+              <tr><td>Deliveries (M units)</td><td>1.81</td><td>1.79 <code>[est.]</code></td><td><strong>1.64</strong></td><td><strong>-9%</strong></td></tr>
+              <tr><td>Energy Storage (GWh)</td><td>14.7</td><td>31.4 <code>[est.]</code></td><td><strong>46.7</strong></td><td>+49%</td></tr>
+            </tbody>
+          </table>
+          <p>
+            <strong>Q1 2026 spot check</strong>：Revenue $22.4B (+16% YoY) · Deliveries 358,023 (missed ~7.6k) · Gross Margin <strong>21.1%</strong> · Auto GM ex-credits 19.2% · EPS adj $0.41
+          </p>
+          <div class="callout-warn">
+            ⚠️ <strong>Data gap</strong>: FY2025 完整的 operating margin / net income / FCF 我未在公开新闻摘要中找到精确数据。Banker 应直接查 10-K（filed ~2026.01）。
+          </div>
+
+          <h3>2.6 Capital Structure & Ownership</h3>
+          <ul>
+            <li><strong>Cash + investments</strong>：~$36.8B（Q2 2025）</li>
+            <li><strong>Total debt</strong>：约 $7–8B <code>[est.]</code>——杠杆极低</li>
+            <li><strong>股本结构</strong>：单层股，无双层股。Delaware 注册</li>
+            <li><strong>主要股东</strong>：Elon Musk ~12.8% [pre-1T plan]；Vanguard、BlackRock、State Street 等被动型机构合计 ~25%</li>
+            <li><strong>2026 资本开支</strong>：<strong>$25B+</strong>，覆盖 6 条新生产线</li>
+          </ul>
+
+          <h4>关键资本配置事件</h4>
+          <ul>
+            <li>2025.11：股东批准 <strong>Musk $1T 长期薪酬包</strong>——12 个 tranche，达到 $8.5T 市值可获 424M 股</li>
+            <li>2025.12：Delaware 最高法院恢复 2018 $56B 薪酬包</li>
+            <li>公司未派息、未回购历史；以再投入为主</li>
+          </ul>
+
+          <h3>2.7 Corporate Timeline</h3>
+          <table>
+            <thead>
+              <tr><th>时间</th><th>事件</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2003</td><td>Martin Eberhard、Marc Tarpenning 创立。Musk 2004 年 A 轮投资并任董事长</td></tr>
+              <tr><td>2008</td><td><strong>濒临破产</strong>：Roadster 量产困难，Musk 抵押个人资产救场，自任 CEO</td></tr>
+              <tr><td>2010</td><td>NASDAQ IPO，募资 $226M</td></tr>
+              <tr><td>2017</td><td><strong>"Production Hell"</strong>：Model 3 量产严重落后，Musk 在工厂打地铺</td></tr>
+              <tr><td>2018</td><td>Musk 获 $56B 业绩股票薪酬包</td></tr>
+              <tr><td>2020.10</td><td>市值首破 $1T，进入"Magnificent 7"</td></tr>
+              <tr><td>2022.10</td><td>Musk 完成对 Twitter 收购，开始密集卷入政治议题</td></tr>
+              <tr><td>2024.04</td><td>全球裁员 ~10%（"resetting"），从汽车端转向 AI / 机器人叙事</td></tr>
+              <tr><td>2025.06</td><td>Robotaxi 在 Austin 上线（带安全监督员）</td></tr>
+              <tr><td>2026.01</td><td><strong>首次年度营收下滑</strong>；BYD 超越成为全球最大 EV 销售商</td></tr>
+              <tr><td>2026.07</td><td>计划：Optimus V3 量产启动，Fremont 工厂从 Model S/X 转产</td></tr>
+            </tbody>
+          </table>
+
+          <h3>2.8 Founder / CEO 的核心 mental model</h3>
+          <p>Musk 在最近 12 个月的财报电话会议和股东大会中反复说三件事，每一件都暴露不同层面的赌注：</p>
+          <blockquote>
+            <p>"Tesla really is the leader in real-world AI. <strong>No one can do what we can do with real-world AI.</strong>"</p>
+          </blockquote>
+          <p>——这是他的<strong>估值定位之争</strong>。Musk 在试图把 Tesla 从"汽车股 PEG 5x"重新定价为"AI 平台 PEG 30x"。这不是描述事实，是定价博弈。</p>
+          <blockquote>
+            <p>"Optimus could become <strong>the largest product in history</strong>."</p>
+          </blockquote>
+          <p>——这是他的<strong>叙事保险</strong>。即使 Robotaxi 落地慢，他还有第二个"trillion dollar opportunity"挂在墙上。</p>
+          <blockquote>
+            <p>"We are expecting to have no safety drivers in at least large parts of Austin by the end of this year." <em>(2025 Q3 earnings call，已部分兑现)</em></p>
+          </blockquote>
+          <p>——这是他<strong>执行力的押注</strong>。Musk 历史上的承诺时间表准确率不高（Cybercab、FSD、SemiTruck 全部延期），但 Austin Robotaxi 是少数他<strong>先承诺、后大体兑现</strong>的项目。</p>
+          <p><strong>解读</strong>：这三句话拼起来反映 Musk 的赌注——<strong>用 AI 叙事 + 机器人叙事 + 执行力故事三层叠加，把市场注意力从"汽车销量下滑"上彻底拉走</strong>。一旦任何一层叙事出现"硬证据反驳"，三层会同时塌缩。</p>
+        </section>
+
+        <!-- ============ Section 3 ============ -->
+        <section id="s3">
+          <h2>3. Sector & Market Context</h2>
+
+          <h3>3.1 TAM & Growth — 三个 TAM 必须分开看</h3>
+          <table>
+            <thead>
+              <tr><th>市场</th><th>当前规模</th><th>2030F</th><th>CAGR</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>全球 EV（BEV+PHEV）</td><td>~14M units (2025)</td><td>~30M units</td><td>~15%</td></tr>
+              <tr><td>全球电网储能</td><td>~$50B (2025)</td><td>~$200B</td><td>~25%</td></tr>
+              <tr><td>自动驾驶出行（Robotaxi）</td><td>~$10B (2025)</td><td>$0.5–1T+（2030–2035）</td><td>n/m</td></tr>
+              <tr><td>人形机器人</td><td>&lt;$1B (2025)</td><td>$30–150B (Goldman 2024)</td><td>n/m</td></tr>
+            </tbody>
+          </table>
+
+          <div class="callout-warn">
+            <strong>TAM hype caveat</strong>：
+            <ul style="margin: 0.5rem 0 0; padding-left: 1rem; list-style: '· ';">
+              <li><strong>Robotaxi $10T TAM</strong> 是 Musk 反复引用的数字。但这要求 Robotaxi 替代 80%+ 的全球乘用车出行，时间窗口、法规、消费者偏好均未验证</li>
+              <li><strong>Optimus $1T+ 单产品收入</strong> 是 Musk 在财报电话会议中提的展望。没有任何独立第三方机构验证过这个量级</li>
+            </ul>
+          </div>
+
+          <p><strong>Realistic addressable view</strong>：未来 24 个月，Tesla 的实际 TAM 是 EV（缩量）+ 储能（高增）+ Robotaxi（小规模商用）+ Optimus（pre-revenue）的组合。<strong>AI / 机器人 TAM 大部分是 option value，不是 base case</strong>。</p>
+
+          <h3>3.2 Industry Structure</h3>
+          <ul>
+            <li><strong>EV 行业</strong>：从"先驱者市场"过渡到"传统汽车红海"。中国 NEV 市场前 5：BYD 27.2%、Geely、长安、Wuling、Tesla 4.9%</li>
+            <li><strong>储能</strong>：全球 Top 3 玩家：CATL、Sungrow、Tesla [unverified 排名]——Tesla 是少数 vertically integrated 的西方厂家</li>
+            <li><strong>Robotaxi</strong>：Waymo 当前美国运营规模最大，Tesla 追赶但车队规模小（Austin 19 辆 unsupervised）</li>
+          </ul>
+
+          <h3>3.3 Key Trends</h3>
+          <table>
+            <thead>
+              <tr><th>Trend</th><th>方向</th><th>影响</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>中国 EV 出海加速（BYD、Geely、Xiaomi 进欧洲）</td><td><strong>Headwind</strong></td><td>直接挤压 Tesla 国际市场份额</td></tr>
+              <tr><td>美国 EV 税收抵免 2025 年底到期</td><td><strong>Headwind</strong></td><td>美国本土需求拐点</td></tr>
+              <tr><td>AI 数据中心驱动的电网升级</td><td><strong>Tailwind</strong></td><td>储能需求结构性扩容</td></tr>
+              <tr><td>全球关税 / 贸易壁垒升级</td><td>Mixed</td><td>短期保护本土，长期增加成本</td></tr>
+              <tr><td>FSD 监管路径分化</td><td>Mixed</td><td>美国相对宽松、中国严苛、欧洲不确定</td></tr>
+              <tr><td>通用人工智能讨论热度</td><td>Tailwind to AI 叙事</td><td>但与实际财务关联弱</td></tr>
+            </tbody>
+          </table>
+
+          <h3>3.4 Disruption Vectors</h3>
+          <ul>
+            <li><strong>激光雷达 + HD 地图路线</strong>：若在 L4 上比纯视觉更快通过监管，Tesla FSD 优势会被压缩——<strong>时间窗口：2 年内</strong></li>
+            <li><strong>Optimus 类竞品</strong>：Figure AI / Boston Dynamics / 1X / Apptronik / 宇树——Tesla 不是唯一玩家，可能不是技术领先者——<strong>时间窗口：5 年内</strong></li>
+            <li><strong>AI 算力路径分歧</strong>：若"基础模型 + 模拟训练"比"真实数据飞轮"更快通往 L4，Tesla 数据护城河叙事失效——<strong>时间窗口：3 年内</strong></li>
+          </ul>
+        </section>
+
+        <!-- ============ Section 4 ============ -->
+        <section id="s4">
+          <h2>4. Competitive Positioning</h2>
+
+          <h3>4.1 Peer Set Table</h3>
+          <table>
+            <thead>
+              <tr><th>Company</th><th>Revenue LTM</th><th>YoY</th><th>GM</th><th>Profitability</th><th>Key Differentiator</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Tesla（Target）</strong></td><td><strong>$94.8B</strong></td><td>-3%</td><td>18.0%</td><td>Profitable</td><td>垂直整合 + AI 叙事 + 全球品牌</td></tr>
+              <tr><td>BYD</td><td>~$110B [est.]</td><td>~+25%</td><td>~20% [est.]</td><td>Profitable</td><td>垂直整合电池 + 中国本土规模</td></tr>
+              <tr><td>Geely</td><td>n/a</td><td>growing</td><td>n/a</td><td>Profitable</td><td>多品牌战略（Lynk, Polestar, Zeekr）</td></tr>
+              <tr><td>Xiaomi (Auto)</td><td>~$10B [est.]</td><td>n/a</td><td>negative auto</td><td>unit loss</td><td>跨界 + 软硬一体生态</td></tr>
+              <tr><td>Rivian</td><td>~$5B [est.]</td><td>slow growth</td><td>negative</td><td>unprofitable</td><td>美国 EV 高端皮卡 / SUV</td></tr>
+              <tr><td>Waymo (Alphabet)</td><td>not disclosed</td><td>n/a</td><td>n/a</td><td>n/a</td><td>Robotaxi 商用规模 #1</td></tr>
+              <tr><td>Fluence</td><td>~$3B [est.]</td><td>growing</td><td>low</td><td>unprofitable</td><td>独立储能 pure-play</td></tr>
+            </tbody>
+          </table>
+
+          <h3>4.2 Competitive Dynamics</h3>
+          <ul>
+            <li>Tesla <strong>不再是 EV 销量第一</strong>——BYD 2025 销售 2.26M 辆 vs Tesla 1.64M</li>
+            <li>在中国本土：Tesla 跌至 #5（4.9% 份额）；在欧洲：连续 13 个月销量下滑</li>
+            <li>在美国：仍主导，但优势在收窄——EV 税收抵免到期是结构性逆风</li>
+          </ul>
+
+          <h4>Tesla 在格局中的位置</h4>
+          <ul>
+            <li>汽车业务：<strong>已从领先者降为追赶者</strong>（除美国本土）</li>
+            <li>储能业务：<strong>领先 + 高增长 + 高毛利</strong>——但中国玩家正在低价进攻</li>
+            <li>Robotaxi：<strong>追赶者</strong>（vs Waymo），但 Cybercab + FSD + 自有车队三角整合可能带来后发优势</li>
+            <li>人形机器人：<strong>领先者之一</strong>——但技术路线竞争激烈，量产领先性未验证</li>
+          </ul>
+
+          <h3>4.3 Moat Assessment</h3>
+          <table>
+            <thead>
+              <tr><th>护城河类型</th><th>评估</th><th>5 年视角</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>垂直整合</strong></td><td>工程型护城河，难复制（除 BYD）</td><td>在变浅</td></tr>
+              <tr><td><strong>数据飞轮</strong></td><td>量级护城河，有效性争议</td><td>维持，但可能失效</td></tr>
+              <tr><td><strong>超级充电网络</strong></td><td>分发型护城河，行业标准化中</td><td>变浅</td></tr>
+              <tr><td><strong>品牌</strong></td><td>分发型护城河</td><td><strong>在快速变浅</strong>（-58% in 2 年）</td></tr>
+              <tr><td><strong>AI 算力 / FSD</strong></td><td>工程型护城河</td><td><strong>不确定</strong></td></tr>
+            </tbody>
+          </table>
+          <p><strong>关键问题——护城河有多宽？</strong> 复制 Tesla 的整车 + 软件 + 储能整合需要：<strong>10 年时间 + $100B+ 资本 [est.]</strong>——很少有公司能复制。但<strong>逐段超越</strong>（BYD 在 EV 整车上、Waymo 在 Robotaxi 上、CATL 在储能上）正在发生。</p>
+        </section>
+
+        <!-- ============ Section 5 ============ -->
+        <section id="s5">
+          <h2>5. Why Invest — Bull Case</h2>
+
+          <h3>Thesis #1 — Robotaxi 从"概念"过渡到"早期商用"，2026 是兑现年</h3>
+          <ul>
+            <li><strong>论点</strong>：Austin Robotaxi 已实现无安全员运行、累计 70 万付费英里（2026.01），Houston / Dallas 已 unsupervised 上线，2026 H1 计划扩至 9 个城市。这不是 PPT 上的概念，是有真实付费的商用 service</li>
+            <li><strong>依据</strong>：（i）Austin 6 个月内从 0→25 辆无安全员车队；（ii）Cybercab 量产时间表已设定；（iii）Musk 明确"8–10 个城市覆盖年底"</li>
+            <li><strong>结构性 / 催化剂</strong>：催化剂——12–24 个月内会有多次具体新闻事件验证</li>
+            <li><strong>可证伪条件</strong>：如果到 2026.12 仍未覆盖 ≥ 5 个城市的无安全员服务，或单车日均订单 &lt; 20 单 <code>[est.]</code>，本论点失效</li>
+            <li><strong>验证信号</strong>：每季 Tesla 公开的 Robotaxi 车队数 + 城市数 + 累计付费英里数</li>
+          </ul>
+
+          <h3>Thesis #2 — 储能业务结构性 + 加速：AI 数据中心驱动的电网升级是 5–10 年级别 tailwind</h3>
+          <ul>
+            <li><strong>论点</strong>：储能 FY2025 营收 $12.77B（+27%）、毛利率 ~30%。Deferred revenue $4.96B 将在 2026 确认——这是高可见度增长。AI 数据中心电力需求 + 电网升级是结构性需求</li>
+            <li><strong>依据</strong>：（i）2025 部署 46.7 GWh（YoY +49%）；（ii）储能业务毛利率 ~30%，<strong>显著高于汽车（19% ex-credits）</strong>；（iii）AI 数据中心 capex 周期才刚开始</li>
+            <li><strong>结构性 / 催化剂</strong>：结构性——5+ 年增长曲线</li>
+            <li><strong>可证伪条件</strong>：如果 2026 H2 储能毛利率压缩超过 500bps，或 2026 增长率回落至 &lt; 20%，本论点弱化</li>
+          </ul>
+
+          <h3>Thesis #3 — Q1 2026 毛利率回升暗示汽车业务底部已过</h3>
+          <ul>
+            <li><strong>论点</strong>：Q1 2026 GM 21.1%（vs Q4 2025 20.1%，vs FY2024 ~14%）。Auto GM ex-credits 19.2%。降价 + 产能利用率拐点已过，汽车业务最差时期可能在 2024–2025 已经触底</li>
+            <li><strong>依据</strong>：（i）Q1 GM 优于 Q4 优于 Q3 优于 FY24 平均；（ii）lower average cost per vehicle 是结构性，不是一次性；（iii）平价 Model Y/3 改款</li>
+            <li><strong>可证伪条件</strong>：如果 H2 2026 单季 GM 跌回 &lt; 18%，或汽车 YoY revenue 在 2026 全年仍负增长，本论点失效</li>
+          </ul>
+
+          <h3>Thesis #4 — Musk-股东利益绑定到极致：$1T 薪酬包是治理上的捆绑</h3>
+          <ul>
+            <li><strong>论点</strong>：股东以 75% 同意通过 Musk $1T 薪酬包。Tesla 需达到 $8.5T 市值（vs 当前 ~$1T+ [est.]）才能让 Musk 获得全部 424M 股，过程需达成 12 个 operating + market cap 双重 milestones</li>
+            <li><strong>依据</strong>：（i）薪酬全部为业绩股票，无固定工资 / 现金；（ii）milestones 包括营收、EBITDA、车队规模、机器人交付等 operating 指标；（iii）75% 股东同意率说明机构投资人大体接受</li>
+            <li><strong>结构性 / 催化剂</strong>：结构性——锁定 Musk 至少未来 5–10 年的 attention</li>
+            <li><strong>可证伪条件</strong>：如果 Musk 把更多时间分给 xAI / X / SpaceX / Neuralink 而非 Tesla，本论点弱化</li>
+          </ul>
+
+          <h3>Thesis #5 — AI 平台叙事被市场逐步定价，估值锚从"汽车"切换到"AI"</h3>
+          <ul>
+            <li><strong>论点</strong>：自研 AI5 chip（"40 倍于 AI4"）、Dojo 训练集群、Optimus、FSD、Robotaxi——这些资产分开看每一个都有独立成立 unicorn 的潜力。市场正在缓慢从"看 PE 算 Tesla"切换到"sum-of-parts AI assets"</li>
+            <li><strong>依据</strong>：（i）2026 capex $25B+ 的资本配置明显倾向 AI 基础设施；（ii）Optimus 量产计划锚定 2026 Q3；（iii）股东批准 $1T 薪酬包意味着市场已经接受"市值 $8.5T 不是不可能"</li>
+            <li><strong>可证伪条件</strong>：如果 24 个月内 Robotaxi 单位经济不行 + Optimus 量产卡死 + FSD v15 延期 ≥ 2 季度</li>
+          </ul>
+
+          <h3>Thesis #6（结构性）—— Tesla 是少数能同时具备 AI 算法 + 真实世界数据 + 量产硬件 + 资本四项能力的公司</h3>
+          <ul>
+            <li><strong>论点</strong>：物理 AI 的瓶颈是数据 + 硬件 + 算法 + 资本的<strong>同时具备</strong>。OpenAI 缺硬件、Waymo 缺规模硬件、Boston Dynamics 缺资本——Tesla 是当前唯一可能同时拥有四样的西方公司</li>
+            <li><strong>依据</strong>：（i）2026 capex $25B+；（ii）Tesla 累计销售 ~700万+ 车辆的真实世界数据规模；（iii）自研 AI5 + Dojo</li>
+            <li><strong>可证伪条件</strong>：如果某家 Foundation Model 公司建立独立 embodied AI 数据采集网络，并在 24 个月内规模化</li>
+          </ul>
+        </section>
+
+        <!-- ============ Section 6 ============ -->
+        <section id="s6">
+          <h2>6. Why Not Invest — Bear Case & Risks</h2>
+
+          <h3>Bear Thesis #1 — 汽车业务结构性退化，不只是周期问题</h3>
+          <ul>
+            <li><strong>论点</strong>：Tesla 在三大主战场都在丢份额：中国（#5，4.9%）、欧洲（13 个月连续下滑）、全球 EV 第一被 BYD 取代。<strong>这不只是经济周期，是产品线老化（Model 3/Y 上市 7–8 年）+ 品牌损伤 + 中国对手成本结构碾压的三重结构性问题</strong></li>
+            <li><strong>依据</strong>：（i）FY2025 首次年度营收下滑；（ii）BYD 2025 销量 2.26M vs Tesla 1.64M；（iii）Tesla 品牌价值 1 年蒸发 $15.4B（-36%）</li>
+            <li><strong>触发条件</strong>：如果 2026 全年 auto delivery 再 -5% 或以上</li>
+            <li><strong>缓释因素</strong>：<strong>部分缓释</strong>——平价 Model Y/3 改款、Q1 2026 GM 回升、Cybercab。但对"全球份额被中国 EV 挤压"作用有限</li>
+          </ul>
+
+          <h3>Bear Thesis #2 — Musk 的政治化是结构性品牌资产侵蚀，难逆转</h3>
+          <ul>
+            <li><strong>论点</strong>：Musk 与 Trump 政府的深度绑定 + 公开支持德国 AfD / 英国 Tommy Robinson 等极右翼立场，已对 Tesla 在欧洲、亚洲（部分市场）和美国 progressive 消费者群体造成<strong>结构性品牌损伤</strong>。这不是一两次危机公关能解决的</li>
+            <li><strong>依据</strong>：（i）2025 品牌价值 -36%，至 $27.6B（vs 2023 峰值 $66.2B）；（ii）欧洲销量连 13 个月下滑；（iii）多次抗议事件、Tesla 车主"道歉车贴"现象</li>
+            <li><strong>触发条件</strong>：如果 Musk 在 2026–2027 继续放大政治化立场（已在持续），且 Tesla 不切换 CEO</li>
+            <li><strong>缓释因素</strong>：<strong>无明显缓释</strong>——除非 Musk 主动减少政治曝光，或 Tesla 换 CEO</li>
+          </ul>
+
+          <h3>Bear Thesis #3 — Robotaxi 单位经济（unit economics）至今未验证，可能永远不行</h3>
+          <ul>
+            <li><strong>论点</strong>：Austin Robotaxi 6 个月只达 19 辆 unsupervised 车队——远低于 Musk 承诺曲线。Musk 自己也明确"robotaxi likely will not see material revenue until at least 2027"</li>
+            <li><strong>依据</strong>：（i）Austin 半年从 0 → 25 辆，曲线远 flatter than Waymo 同期；（ii）FSD v15 延期至 2026 末 / 2027 初；（iii）单车经济至今未披露详细数据</li>
+            <li><strong>触发条件</strong>：如果到 2026 年底 Robotaxi 车队 &lt; 5,000 辆 unsupervised</li>
+            <li><strong>缓释因素</strong>：<strong>部分缓释</strong>——Cybercab 2026.04 量产可能改变规模化速度</li>
+          </ul>
+
+          <h3>Bear Thesis #4 — Optimus 商业化路径 + TAM 完全未验证</h3>
+          <ul>
+            <li><strong>论点</strong>：Tesla 把 Optimus 描述为"$1T+ 产品"，但<strong>当前没有任何商业客户、没有详细产品规格、没有第三方测试报告、没有清晰的应用场景</strong>。Musk 在 Cybertruck、SemiTruck、FSD 上的时间表都严重延期过</li>
+            <li><strong>依据</strong>：（i）Optimus 1M units/年 Fremont 产能目标无客户订单背书；（ii）历史时间表延期记录；（iii）Goldman 2024 估算 TAM $30–150B by 2035（区间跨度 5 倍）</li>
+            <li><strong>触发条件</strong>：如果到 2027 末 Optimus 累计外部客户交付 &lt; 5,000 台</li>
+            <li><strong>缓释因素</strong>：<strong>部分缓释</strong>——Tesla 内部使用（工厂、Robotaxi 网络）可以作为冷启动</li>
+          </ul>
+
+          <h3>Bear Thesis #5 — Capex 大幅扩张 + 自由现金流压力，财务弹性下降</h3>
+          <ul>
+            <li><strong>论点</strong>：2026 capex 上调至 $25B+，6 条新生产线同时推进，但汽车业务现金流贡献下滑、储能业务还在成长期。<strong>Tesla 的资本配置在押注 AI 二次曲线，但如果二次曲线落地慢，财务弹性会快速消耗</strong></li>
+            <li><strong>依据</strong>：（i）2026 capex $25B+ vs 2025 ~$11B [est.] 翻倍；（ii）Cash + investments $36.8B；（iii）历史从不派息 / 回购</li>
+            <li><strong>触发条件</strong>：如果 2026 末 cash + investments &lt; $25B，或 FCF 连续 4 季为负</li>
+            <li><strong>缓释因素</strong>：<strong>有效缓释</strong>——Tesla 资产负债表仍强（低杠杆）；储能 deferred revenue $4.96B 为 2026 现金流提供缓冲</li>
+          </ul>
+
+          <h3>Bear Thesis #6 — 治理风险：$1T 薪酬包是 Musk-优先而非股东-优先的设计</h3>
+          <ul>
+            <li><strong>论点</strong>：$1T 薪酬包的 12 个 milestones 中，市场 cap milestones 占比较重。市值是股东行为驱动，可被 Musk 通过"AI 叙事 + 推特带货"短期影响。<strong>这个设计有可能激励 Musk 优先做"叙事工作"而非"基本面工作"</strong></li>
+            <li><strong>依据</strong>：（i）Delaware Chancery 2024 年初步裁定指出董事会与 Musk 关系过于紧密；（ii）Tesla 历史不派息、不回购</li>
+            <li><strong>触发条件</strong>：如果 Musk 在 2026–2027 出现明显的"叙事炒作 &gt; 业务改善"信号</li>
+            <li><strong>缓释因素</strong>：<strong>部分缓释</strong>——薪酬包包含 operating milestones</li>
+          </ul>
+
+          <h3>Bear Thesis #7 — 中国市场可能是"长期失血点"</h3>
+          <ul>
+            <li><strong>论点</strong>：Tesla 在中国从 #3（6.0% 份额，2024）跌至 #5（4.9%，2025）。BYD、Geely、Xiaomi、Leapmotor、华为系等多线挤压。中国市场是全球 EV 最大单一市场（NEV 渗透率 50%+），<strong>失去这个市场 = 失去 EV 长期定价权</strong></li>
+            <li><strong>依据</strong>：（i）中国份额 -110bps YoY；（ii）Xiaomi SU7 / SU7 Ultra 等爆款直接对标 Model 3/Y；（iii）Tesla 在中国本地化的产品迭代速度慢于本土对手</li>
+            <li><strong>触发条件</strong>：如果到 2027 Tesla 中国份额跌至 &lt; 3%</li>
+            <li><strong>缓释因素</strong>：<strong>无明显缓释</strong>——Tesla 上海工厂仍是全球最高产能 + 最低成本基地，但市场份额下滑与生产效率无关，是产品 + 品牌问题</li>
+          </ul>
+
+          <h3>6.2 Risk Matrix</h3>
+          <table>
+            <thead>
+              <tr><th>Category</th><th>Risk</th><th>Prob</th><th>Impact</th><th>Mitigant</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>业务 / 运营</td><td>汽车份额流失（尤其中国）</td><td><strong>H</strong></td><td><strong>H</strong></td><td>平价 Model Y/3、Cybercab — <strong>部分</strong></td></tr>
+              <tr><td>业务 / 运营</td><td>Robotaxi 单位经济不成立</td><td>M</td><td><strong>H</strong></td><td>Cybercab 量产降本 — <strong>部分</strong></td></tr>
+              <tr><td>业务 / 运营</td><td>Optimus 量产卡死</td><td>M</td><td>M</td><td>内部使用兜底 — <strong>部分</strong></td></tr>
+              <tr><td>监管 / 政策</td><td>美国 EV 税收抵免到期</td><td><strong>H</strong>（已发生）</td><td>M</td><td>Q1 2026 GM 回升部分吸收 — <strong>部分</strong></td></tr>
+              <tr><td>监管 / 政策</td><td>FSD 在中国 / 欧洲监管阻碍</td><td>M</td><td>M</td><td>美国主战场优先 — <strong>部分</strong></td></tr>
+              <tr><td>监管 / 政策</td><td>关税 / 贸易战升级</td><td><strong>H</strong></td><td>M</td><td>上海 + Berlin + 美国本土多基地 — <strong>部分</strong></td></tr>
+              <tr><td>财务 / 资本</td><td>高 capex 消耗现金，FCF 转负</td><td>M</td><td>M</td><td>储能 deferred revenue + 强 BS — <strong>有效</strong></td></tr>
+              <tr><td>竞争 / 颠覆</td><td>Waymo + Foundation Model 在 L4 突破</td><td>M</td><td><strong>H</strong></td><td>自研 AI5 + 数据规模 — <strong>部分</strong></td></tr>
+              <tr><td>竞争 / 颠覆</td><td>中国 EV 厂商海外全面突围</td><td><strong>H</strong>（进行中）</td><td><strong>H</strong></td><td><strong>无明显缓释</strong></td></tr>
+              <tr><td>ESG / 声誉</td><td>Musk 政治化侵蚀品牌</td><td><strong>H</strong></td><td><strong>H</strong></td><td><strong>无明显缓释</strong></td></tr>
+              <tr><td>治理 / 关键人</td><td>Musk 时间分散到 xAI / SpaceX / X</td><td><strong>H</strong></td><td><strong>H</strong></td><td>$1T 薪酬包绑定 — <strong>部分</strong></td></tr>
+              <tr><td>治理 / 关键人</td><td>董事会独立性 → ESG ratings 下调</td><td>M</td><td>L</td><td>Delaware 案后改革 — <strong>部分</strong></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- ============ Section 7 ============ -->
+        <section id="s7">
+          <h2>7. Key Watch Items & Recommendation</h2>
+
+          <h3>7.1 Key Watch Items — 让你改变看法的事件</h3>
+          <table>
+            <thead>
+              <tr><th>Item</th><th>方向</th><th>If observed</th><th>对 thesis 的影响</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Q2/Q3 2026 auto delivery YoY</td><td>Bull</td><td>&gt; +5% in any quarter</td><td>确认"汽车触底" thesis (#3)</td></tr>
+              <tr><td>Q2/Q3 2026 auto delivery YoY</td><td>Bear</td><td>continues negative</td><td>验证"结构性退化" bear (#1)</td></tr>
+              <tr><td>FY2026 中国份额</td><td>Bear</td><td>&lt; 4% 份额</td><td>验证"中国失血" bear (#7)</td></tr>
+              <tr><td>Robotaxi 城市覆盖（年底）</td><td>Bull</td><td>≥ 8 城无安全员</td><td>确认 Musk 承诺执行力 (#1, #4)</td></tr>
+              <tr><td>Robotaxi 城市覆盖（年底）</td><td>Bear</td><td>≤ 5 城无安全员</td><td>验证 bear (#3)</td></tr>
+              <tr><td>Optimus V3 量产数（年底）</td><td>Bull</td><td>≥ 5,000 台 + 1 个外部商用</td><td>验证"AI 平台" thesis (#5)</td></tr>
+              <tr><td>Optimus V3 量产数（年底）</td><td>Bear</td><td>&lt; 1,000 台 或延期</td><td>验证"Optimus 未验证" bear (#4)</td></tr>
+              <tr><td>2026 全年储能营收</td><td>Bull</td><td>&gt; $18B (+40%+)</td><td>确认"储能结构性" thesis (#2)</td></tr>
+              <tr><td>2026 全年储能 GM</td><td>Bear</td><td>&lt; 25%</td><td>关注压缩幅度</td></tr>
+              <tr><td>Musk 政治曝光度</td><td>Bull</td><td>显著降低</td><td>缓释品牌损伤</td></tr>
+              <tr><td>Musk 政治曝光度</td><td>Bear</td><td>持续或升级</td><td>加速 bear (#2)</td></tr>
+              <tr><td>$1T 薪酬包第 1 tranche</td><td>Bull</td><td>EBITDA + revenue milestone 达成</td><td>强化治理捆绑 (#4)</td></tr>
+              <tr><td>FSD v15 发布时间</td><td>Bull</td><td>2026 末按计划发布</td><td>强化 AI 平台 (#5)</td></tr>
+              <tr><td>FSD v15 发布时间</td><td>Bear</td><td>延期至 H2 2027</td><td>加速 bear (#3)</td></tr>
+            </tbody>
+          </table>
+
+          <h3>7.2 Confidence Statement</h3>
+          <ul>
+            <li><strong>Bull case 整体强度：Medium</strong> ——AI / Robotics / 储能叙事都有实质数据支撑（Q1 GM 回升、储能高增、Robotaxi 落地），但 Optimus 和 Robotaxi 的规模化仍是 option value 而非 base case</li>
+            <li><strong>Bear case 整体强度：Medium-High</strong> ——汽车业务份额流失、品牌损伤、Musk 政治化是<strong>已发生</strong>且有数据支撑的事实，不是潜在风险</li>
+          </ul>
+
+          <h4>关键信息缺口</h4>
+          <ol>
+            <li>Optimus 单台经济、TAM、客户验证全部未公开</li>
+            <li>Robotaxi 单车经济（保险、维护、利用率）未公开</li>
+            <li>储能业务客户集中度未充分披露</li>
+            <li>FY2025 完整 GAAP 利润表（operating margin、net income、FCF）需查 10-K</li>
+          </ol>
+
+          <h4>未能解决的矛盾</h4>
+          <p>"汽车增速 -10% + GM +500bps 同时存在" ——是健康的产能调整还是数据期错位？需要更多季度数据验证。</p>
+
+          <h3>7.3 Recommendation</h3>
+          <p>本备忘录<strong>不给出价格目标，不给出 buy/sell 二元结论</strong>。</p>
+
+          <h4>Tesla 适合什么样的投资人</h4>
+          <ul>
+            <li>✅ <strong>长期成长型投资人</strong>——相信"实体 AI"是 5–10 年级别大主题、能容忍 12–24 个月汽车承压、能接受 Musk 政治风险作为持仓代价</li>
+            <li>✅ <strong>主题型基金</strong>——把 Tesla 作为"AI / Robotics 主题持仓"一部分，多个子持仓做风险分散</li>
+            <li>✅ <strong>事件驱动型投资人</strong>——能在 Robotaxi、Optimus 等催化剂前后 12 个月持续跟踪</li>
+          </ul>
+
+          <h4>Tesla 不适合什么样的投资人</h4>
+          <ul>
+            <li>❌ 追求确定性、稳定 FCF、稳定派息的<strong>价值型 / 收益型投资人</strong></li>
+            <li>❌ 不能容忍管理层政治化、治理风险溢价的<strong>ESG 严格型基金</strong></li>
+            <li>❌ 只看短期（&lt; 12 个月）汽车基本面、不愿付"AI option value"溢价的<strong>汽车行业分析师视角</strong></li>
+          </ul>
+
+          <h4>在什么条件下会变得更适合 / 更不适合投资</h4>
+          <p>如果 Musk 政治曝光显著降低 + 2026 Q3/Q4 至少 1 个季度 auto delivery 转正 + Robotaxi 覆盖 ≥ 8 个城市 → <strong>bull case 三大支柱都得到强化</strong>。反之，<strong>如果 2026 全年汽车销量再 -5% 以上 + Optimus 量产延期 + Musk 政治化继续 → bear case 风险溢价应该被显著放大</strong>。</p>
+
+          <h4>建议的下一步研究 / 行动</h4>
+          <ol>
+            <li><strong>核对 FY2025 10-K</strong>（filed 2026 年初）—— 补全 operating margin、net income、FCF、storage 客户集中度</li>
+            <li><strong>跟踪 2026 Q2 业绩</strong>（约 2026.07）—— 验证 GM 回升是结构性还是一次性</li>
+            <li><strong>跟踪 Cybercab 量产爬坡数据 + Optimus V3 量产时间</strong></li>
+            <li>建立 watch list：每月监测 Robotaxi 车队规模 + 城市数 + 累计英里数</li>
+            <li>法律 / 治理跟踪：Musk $1T 薪酬包第 1 tranche 进度、Delaware 案后续</li>
+          </ol>
+        </section>
+
+        <!-- Footer note -->
+        <hr />
+        <p class="text-sm text-[var(--text-faint)]" style="font-style: italic;">
+          Draft prepared as qualitative investment memorandum. Does not contain price targets or valuation multiples. All figures subject to independent verification. Data current as of 2026.05.15.
+        </p>
+
+      </article>
+
+    </div>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="px-6 md:px-12 py-12 mt-12 border-t border-[var(--border)]">
+    <div class="max-w-[1400px] mx-auto grid md:grid-cols-2 gap-12">
+      <div>
+        <div class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)] mb-4">Sources（主要）</div>
+        <ul class="font-cn text-xs space-y-2 text-[var(--text-muted)]">
+          <li>· Tesla Q4 2025 + Q1 2026 IR 财报</li>
+          <li>· Tesla Q3 2025 earnings call transcript</li>
+          <li>· Walter Isaacson《Elon Musk》(2023)</li>
+          <li>· CnEVPost 2025-2026 月度销量</li>
+          <li>· Brand Finance 2025 brand value report</li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)] mb-4">Disclaimer</div>
+        <p class="font-cn text-xs leading-relaxed text-[var(--text-faint)]">
+          Not investment advice. Data current as of 2026.05.15. All figures subject to independent verification.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // TOC active state (highlight section in view)
+    const tocLinks = document.querySelectorAll('.toc-item');
+    const sections = document.querySelectorAll('article section[id]');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          tocLinks.forEach((link) => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { rootMargin: '-30% 0% -60% 0%' });
+
+    sections.forEach((s) => observer.observe(s));
+  </script>
+</body>
+</html>
