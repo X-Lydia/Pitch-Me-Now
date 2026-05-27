@@ -7,6 +7,7 @@
 | 公司 | Quick View（扫读型） | Full Memo（长文型）|
 |------|----------------------|----------------------|
 | Tesla | [tesla.html](examples/tesla.html) | [tesla-full.html](examples/tesla-full.html) |
+| NVIDIA | [nvidia.html](examples/nvidia.html) | [nvidia-full.html](examples/nvidia-full.html) |
 | 禾赛科技 | [hesai.html](examples/hesai.html) | [hesai-full.html](examples/hesai-full.html) |
 
 下载 `.html` 文件**放在同一文件夹**，在浏览器里打开 Quick View，里面有"查看完整投资备忘录"按钮跳转到 Full Memo。
@@ -95,10 +96,11 @@ A：可以。HTML 内容直接改（搜中文文本），样式都在 `<style>` 
 
 ## 范例
 
-| 公司 | 行业 | 链接 |
-|------|------|------|
-| Tesla | EV / AI / Robotics | [examples/tesla.html](examples/tesla.html) |
-| 禾赛科技 | 自动驾驶 LiDAR | [examples/hesai.html](examples/hesai.html) |
+| 公司 | 行业 | Quick View | Full Memo |
+|------|------|------------|-----------|
+| Tesla | EV / AI / Robotics | [tesla.html](examples/tesla.html) | [tesla-full.html](examples/tesla-full.html) |
+| NVIDIA | AI / GPU / Accelerated Computing | [nvidia.html](examples/nvidia.html) | [nvidia-full.html](examples/nvidia-full.html) |
+| 禾赛科技 | 自动驾驶 LiDAR | [hesai.html](examples/hesai.html) | [hesai-full.html](examples/hesai-full.html) |
 
 ---
 
