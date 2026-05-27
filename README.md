@@ -2,15 +2,17 @@
 
 > 一个 prompt，让 AI 帮你为任何上市公司生成一份**有 bull case、有 bear case、有错误层、有可证伪条件**的投资分析页面。
 
-**每个公司输出两个互链的 HTML 页面**：
+### 🔗 Live Demo · [pitch-me-now.vercel.app](https://pitch-me-now.vercel.app)
+
+**每个公司输出两个互链的 HTML 页面**——点 Live 链接直接在浏览器渲染，点文件名查看源码：
 
 | 公司 | Quick View（扫读型） | Full Memo（长文型）|
 |------|----------------------|----------------------|
-| Tesla | [tesla.html](examples/tesla.html) | [tesla-full.html](examples/tesla-full.html) |
-| NVIDIA | [nvidia.html](examples/nvidia.html) | [nvidia-full.html](examples/nvidia-full.html) |
-| 禾赛科技 | [hesai.html](examples/hesai.html) | [hesai-full.html](examples/hesai-full.html) |
+| Tesla | 🔗 [Live](https://pitch-me-now.vercel.app/examples/tesla.html) · [tesla.html](examples/tesla.html) | 🔗 [Live](https://pitch-me-now.vercel.app/examples/tesla-full.html) · [tesla-full.html](examples/tesla-full.html) |
+| NVIDIA | 🔗 [Live](https://pitch-me-now.vercel.app/examples/nvidia.html) · [nvidia.html](examples/nvidia.html) | 🔗 [Live](https://pitch-me-now.vercel.app/examples/nvidia-full.html) · [nvidia-full.html](examples/nvidia-full.html) |
+| 禾赛科技 | 🔗 [Live](https://pitch-me-now.vercel.app/examples/hesai.html) · [hesai.html](examples/hesai.html) | 🔗 [Live](https://pitch-me-now.vercel.app/examples/hesai-full.html) · [hesai-full.html](examples/hesai-full.html) |
 
-下载 `.html` 文件**放在同一文件夹**，在浏览器里打开 Quick View，里面有"查看完整投资备忘录"按钮跳转到 Full Memo。
+或者下载 `.html` 文件**放在同一文件夹**，在浏览器里打开 Quick View，里面有"查看完整投资备忘录"按钮跳转到 Full Memo。
 
 ---
 
@@ -96,11 +98,11 @@ A：可以。HTML 内容直接改（搜中文文本），样式都在 `<style>` 
 
 ## 范例
 
-| 公司 | 行业 | Quick View | Full Memo |
-|------|------|------------|-----------|
-| Tesla | EV / AI / Robotics | [tesla.html](examples/tesla.html) | [tesla-full.html](examples/tesla-full.html) |
-| NVIDIA | AI / GPU / Accelerated Computing | [nvidia.html](examples/nvidia.html) | [nvidia-full.html](examples/nvidia-full.html) |
-| 禾赛科技 | 自动驾驶 LiDAR | [hesai.html](examples/hesai.html) | [hesai-full.html](examples/hesai-full.html) |
+| 公司 | 行业 | Live Demo |
+|------|------|-----------|
+| Tesla | EV / AI / Robotics | [Quick](https://pitch-me-now.vercel.app/examples/tesla.html) · [Full Memo](https://pitch-me-now.vercel.app/examples/tesla-full.html) |
+| NVIDIA | AI / GPU / Accelerated Computing | [Quick](https://pitch-me-now.vercel.app/examples/nvidia.html) · [Full Memo](https://pitch-me-now.vercel.app/examples/nvidia-full.html) |
+| 禾赛科技 | 自动驾驶 LiDAR | [Quick](https://pitch-me-now.vercel.app/examples/hesai.html) · [Full Memo](https://pitch-me-now.vercel.app/examples/hesai-full.html) |
 
 ---
 

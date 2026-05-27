@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pitch Me Now — AI 公司分析 Prompt</title>
+  <meta name="description" content="一个 prompt，让 AI 帮你为任何上市公司生成 Bull / Bear 双视角的投资分析页面" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://chinese-fonts-cdn.deno.dev/packages/HarmonyOS_Sans_SC/dist/HarmonyOS_Sans_SC/result.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0c0c; --bg-card: #141417; --bg-card-hover: #1a1a1f;
+      --border: rgba(215, 226, 234, 0.12); --border-strong: rgba(215, 226, 234, 0.22);
+      --text: #d7e2ea; --text-muted: rgba(215, 226, 234, 0.55); --text-faint: rgba(215, 226, 234, 0.35);
+      --bull: #00d27f; --bear: #ff5c5c; --warn: #ffb13a; --accent: #4dabf7;
+    }
+    html, body {
+      background: var(--bg); color: var(--text);
+      font-family: 'Geist', 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-cn { font-family: 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; letter-spacing: 0.005em; }
+    .font-mono { font-family: 'Geist Mono', monospace; }
+    .hero-heading {
+      background: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .grain::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none; opacity: 0.04; z-index: 100;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' /%3E%3C/svg%3E");
+    }
+    .example-card {
+      transition: transform 0.3s, border-color 0.3s, background 0.3s;
+    }
+    .example-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 500;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      background: rgba(215, 226, 234, 0.03);
+      transition: all 0.2s;
+    }
+    .btn:hover { color: var(--text); border-color: var(--border-strong); background: rgba(215, 226, 234, 0.08); }
+    .btn-primary {
+      border-color: rgba(77, 171, 247, 0.4);
+      color: var(--accent);
+      background: rgba(77, 171, 247, 0.08);
+    }
+    .btn-primary:hover { border-color: rgba(77, 171, 247, 0.7); background: rgba(77, 171, 247, 0.15); }
+  </style>
+</head>
+<body class="grain">
+
+  <!-- NAV -->
+  <nav class="px-6 md:px-12 pt-6 md:pt-8 flex items-center justify-between">
+    <a href="/" class="text-sm font-medium tracking-wider uppercase text-[#d7e2ea]">PITCH ME NOW</a>
+    <a href="https://github.com/X-Lydia/Pitch-Me-Now" target="_blank" class="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)] hover:text-[var(--text)] transition">
+      ⬚ GitHub
+    </a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="px-6 md:px-12 pt-20 md:pt-28 pb-16">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="flex items-center gap-3 mb-8 font-mono text-xs tracking-wider text-[var(--text-faint)] flex-wrap">
+        <span class="px-3 py-1 border border-[var(--border)] rounded-full">A DIY PROMPT</span>
+        <span>·</span>
+        <span>BULL & BEAR EQUAL WEIGHT</span>
+        <span>·</span>
+        <span>OPEN SOURCE</span>
+      </div>
+
+      <h1 class="hero-heading font-black uppercase tracking-tighter leading-none" style="font-size: clamp(3.5rem, 13vw, 13rem); margin-left: -0.04em;">
+        PITCH<br/>ME NOW
+      </h1>
+
+      <p class="font-cn font-light text-[var(--text-muted)] mt-8 max-w-3xl" style="font-size: clamp(1rem, 1.6vw, 1.5rem); line-height: 1.5;">
+        一个 prompt，让 AI 帮你为任何上市公司生成<strong class="text-[var(--text)]">有 bull case、有 bear case、有错误层、有可证伪条件</strong>的投资分析页面。下载 HTML 浏览器双击打开即可。
+      </p>
+
+      <div class="mt-12 flex flex-wrap gap-3">
+        <a href="https://github.com/X-Lydia/Pitch-Me-Now/blob/main/pitch-me-now-prompt.md" target="_blank" class="btn btn-primary">
+          复制 Prompt →
+        </a>
+        <a href="https://github.com/X-Lydia/Pitch-Me-Now" target="_blank" class="btn">
+          GitHub Repo
+        </a>
+        <a href="https://github.com/X-Lydia/Pitch-Me-Now/blob/main/how-it-works.md" target="_blank" class="btn">
+          方法论
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAMPLES -->
+  <section class="px-6 md:px-12 py-20">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="flex items-baseline justify-between mb-16 flex-wrap gap-4">
+        <div>
+          <div class="font-mono text-xs tracking-widest text-[var(--text-faint)] uppercase mb-4">Live Examples · 范例</div>
+          <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2rem, 5vw, 4rem);">Examples</h2>
+        </div>
+        <div class="font-cn text-sm text-[var(--text-muted)] max-w-md">
+          每家公司有 <span class="text-[var(--bull)] font-medium">Quick View</span>（5 分钟扫读）和 <span class="text-[var(--warn)] font-medium">Full Memo</span>（深度长文）两个互链版本
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Tesla -->
+        <div class="example-card p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-3xl">
+          <div class="flex items-baseline justify-between mb-6">
+            <h3 class="hero-heading font-black uppercase tracking-tight" style="font-size: clamp(2.5rem, 5vw, 4rem); line-height: 0.9;">TESLA</h3>
+            <span class="font-mono text-xs text-[var(--text-faint)]">NASDAQ : TSLA</span>
+          </div>
+          <p class="font-cn text-sm leading-relaxed text-[var(--text-muted)] mb-6 min-h-[60px]">
+            从濒临破产的硅谷初创，到全球市值最高的车企，再到一家"用车厂养着的 AI 公司"
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="font-mono text-xs text-[var(--text-faint)]">EV</span>
+            <span class="font-mono text-xs text-[var(--text-faint)]">·</span>
+            <span class="font-mono text-xs text-[var(--text-faint)]">ENERGY</span>
+            <span class="font-mono text-xs text-[var(--text-faint)]">·</span>
+            <span class="font-mono text-xs text-[var(--text-faint)]">AI / ROBOTICS</span>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-[var(--border)]">
+            <a href="/examples/tesla.html" class="btn btn-primary">Quick View →</a>
+            <a href="/examples/tesla-full.html" class="btn">Full Memo</a>
+          </div>
+        </div>
+
+        <!-- NVIDIA -->
+        <div class="example-card p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-3xl">
+          <div class="flex items-baseline justify-between mb-6">
+            <h3 class="hero-heading font-black uppercase tracking-tight" style="font-size: clamp(2.5rem, 5vw, 4rem); line-height: 0.9;">NVIDIA</h3>
+            <span class="font-mono text-xs text-[var(--text-faint)]">NASDAQ : NVDA</span>
+          </div>
+          <p class="font-cn text-sm leading-relaxed text-[var(--text-muted)] mb-6 min-h-[60px]">
+            从 30 天破产边缘到全球首家 5 万亿市值——一家用 30 年押注并行计算的硬核工程师公司
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="font-mono text-xs text-[var(--text-faint)]">AI</span>
+            <span class="font-mono text-xs text-[var(--text-faint)]">·</span>
+            <span class="font-mono text-xs text-[var(--text-faint)]">GPU</span>
+            <span class="font-mono text-xs text-[var(--text-faint)]">·</span>
+            <span class="font-mono text-xs text-[var(--text-faint)]">DATA CENTER</span>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-[var(--border)]">
+            <a href="/examples/nvidia.html" class="btn btn-primary">Quick View →</a>
+            <a href="/examples/nvidia-full.html" class="btn">Full Memo</a>
+          </div>
+        </div>
+
+        <!-- HESAI -->
+        <div class="example-card p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-3xl">
+          <div class="flex items-baseline justify-between mb-6">
+            <h3 class="hero-heading font-black uppercase tracking-tight" style="font-size: clamp(2.5rem, 5vw, 4rem); line-height: 0.9;">HESAI</h3>
+            <span class="font-mono text-xs text-[var(--text-faint)]">HSAI · 02525</span>
+          </div>
+          <p class="font-cn text-sm leading-relaxed text-[var(--text-muted)] mb-6 min-h-[60px]">
+            从"危险气体检测"做不下去、被迫 ALL IN 激光雷达的硅谷创业公司，到全球首家全年盈利的 LiDAR 上市公司
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="font-mono text-xs text-[var(--text-faint)]">AUTO LiDAR</span>
+            <span class="font-mono text-xs text-[var(--text-faint)]">·</span>
+            <span class="font-mono text-xs text-[var(--text-faint)]">ROBOTICS</span>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-[var(--border)]">
+            <a href="/examples/hesai.html" class="btn btn-primary">Quick View →</a>
+            <a href="/examples/hesai-full.html" class="btn">Full Memo</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="px-6 md:px-12 py-20">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="mb-16">
+        <div class="font-mono text-xs tracking-widest text-[var(--text-faint)] uppercase mb-4">三步使用 · 3 Steps</div>
+        <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2rem, 5vw, 4rem);">How To Use</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <div class="p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+          <div class="font-black text-5xl text-[var(--text)] mb-4">01</div>
+          <h3 class="font-cn font-medium text-xl mb-3">复制 Prompt</h3>
+          <p class="font-cn text-sm leading-relaxed text-[var(--text-muted)] mb-4">
+            打开 <a href="https://github.com/X-Lydia/Pitch-Me-Now/blob/main/pitch-me-now-prompt.md" target="_blank" class="text-[var(--accent)] underline">pitch-me-now-prompt.md</a>，复制全部内容
+          </p>
+        </div>
+
+        <div class="p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+          <div class="font-black text-5xl text-[var(--text)] mb-4">02</div>
+          <h3 class="font-cn font-medium text-xl mb-3">粘贴到 AI</h3>
+          <p class="font-cn text-sm leading-relaxed text-[var(--text-muted)] mb-4">
+            打开 Claude.ai / ChatGPT / Perplexity（任意带网络搜索的 AI），粘贴 prompt + "请分析 [公司名]"
+          </p>
+        </div>
+
+        <div class="p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+          <div class="font-black text-5xl text-[var(--text)] mb-4">03</div>
+          <h3 class="font-cn font-medium text-xl mb-3">存为 .html 打开</h3>
+          <p class="font-cn text-sm leading-relaxed text-[var(--text-muted)] mb-4">
+            AI 会输出两段 HTML 代码（Quick + Full），分别保存为 <code class="font-mono text-xs text-[var(--warn)]">{name}.html</code> 和 <code class="font-mono text-xs text-[var(--warn)]">{name}-full.html</code>，浏览器打开即可
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="px-6 md:px-12 py-16 mt-20 border-t border-[var(--border)]">
+    <div class="max-w-[1400px] mx-auto flex items-center justify-between flex-wrap gap-4">
+      <div class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)]">PITCH ME NOW · MIT LICENSE</div>
+      <div class="flex gap-4 font-mono text-xs uppercase tracking-widest">
+        <a href="https://github.com/X-Lydia/Pitch-Me-Now" target="_blank" class="text-[var(--text-muted)] hover:text-[var(--text)] transition">GitHub</a>
+        <a href="https://github.com/X-Lydia/Pitch-Me-Now/blob/main/pitch-me-now-prompt.md" target="_blank" class="text-[var(--text-muted)] hover:text-[var(--text)] transition">Prompt</a>
+        <a href="https://github.com/X-Lydia/Pitch-Me-Now/blob/main/how-it-works.md" target="_blank" class="text-[var(--text-muted)] hover:text-[var(--text)] transition">Method</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
