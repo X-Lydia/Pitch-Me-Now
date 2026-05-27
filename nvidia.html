@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NVIDIA — Pitch Me Now</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://chinese-fonts-cdn.deno.dev/packages/HarmonyOS_Sans_SC/dist/HarmonyOS_Sans_SC/result.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0c0c; --bg-card: #141417; --bg-card-hover: #1a1a1f;
+      --border: rgba(215, 226, 234, 0.12); --border-strong: rgba(215, 226, 234, 0.22);
+      --text: #d7e2ea; --text-muted: rgba(215, 226, 234, 0.55); --text-faint: rgba(215, 226, 234, 0.35);
+      --bull: #00d27f; --bear: #ff5c5c; --warn: #ffb13a; --accent: #4dabf7;
+    }
+    html, body {
+      background: var(--bg); color: var(--text);
+      font-family: 'Geist', 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+      font-feature-settings: 'ss01' on, 'ss02' on;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    }
+    .font-cn { font-family: 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; letter-spacing: 0.005em; }
+    .font-mono { font-family: 'Geist Mono', monospace; }
+    .hero-heading { background: linear-gradient(180deg, #646973 0%, #bbccd7 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+    .hero-heading-warm { background: linear-gradient(180deg, #5b5650 0%, #d8c4a8 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+    .grain::before { content: ''; position: fixed; inset: 0; pointer-events: none; opacity: 0.04; z-index: 100; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' /%3E%3C/svg%3E"); }
+    .strength-bar { height: 8px; background: rgba(215, 226, 234, 0.07); border-radius: 999px; overflow: hidden; position: relative; }
+    .strength-bar > span { display: block; height: 100%; border-radius: 999px; transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    .tab-btn { position: relative; padding: 14px 28px; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px; font-weight: 500; transition: color 0.2s; cursor: pointer; }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--text); }
+    .tab-btn.active::after { content: ''; position: absolute; left: 28px; right: 28px; bottom: -1px; height: 2px; background: var(--text); border-radius: 1px; }
+    .layer-stack { position: relative; }
+    .layer-stack-item { position: sticky; margin-bottom: 24px; }
+    .layer-stack-item[data-i="0"] { top: 84px; }
+    .layer-stack-item[data-i="1"] { top: 144px; }
+    .layer-stack-item[data-i="2"] { top: 204px; }
+    .layer-stack-item[data-i="3"] { top: 264px; }
+    .layer-stack-item[data-i="4"] { top: 324px; }
+    .layer-card-shell { background: var(--bg-card); border: 1px solid var(--border); border-radius: 28px; overflow: hidden; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45); transition: border-color 0.3s; }
+    .layer-card-shell:hover { border-color: var(--border-strong); }
+    .layer-card-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 28px; background: var(--bg-card); border-bottom: 1px solid var(--border); min-height: 60px; }
+    .layer-card-body { padding: 32px 28px 40px; }
+    @media (min-width: 768px) { .layer-card-header { padding: 18px 40px; } .layer-card-body { padding: 40px 40px 56px; } }
+    .tl-wrap { position: relative; max-width: 1100px; margin: 0 auto; padding: 16px 0; }
+    .tl-spine { position: absolute; left: 20px; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, transparent 0%, var(--border) 8%, var(--border) 92%, transparent 100%); }
+    @media (min-width: 768px) { .tl-spine { left: 50%; transform: translateX(-0.5px); } }
+    .tl-event { position: relative; padding-left: 56px; margin-bottom: 36px; }
+    @media (min-width: 768px) { .tl-event { padding-left: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; } .tl-event.right .tl-card-wrap { grid-column: 2; } .tl-event.left .tl-card-wrap { grid-column: 1; display: flex; justify-content: flex-end; } }
+    .tl-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 20px 24px; max-width: 420px; transition: border-color 0.3s, background 0.3s, transform 0.3s; cursor: default; }
+    .tl-card:hover { border-color: var(--border-strong); background: var(--bg-card-hover); transform: translateY(-2px); }
+    .tl-card.error { border-color: rgba(255, 92, 92, 0.28); background: linear-gradient(135deg, rgba(255, 92, 92, 0.04), transparent 60%), var(--bg-card); }
+    .tl-card.pivot { border-color: rgba(255, 177, 58, 0.28); background: linear-gradient(135deg, rgba(255, 177, 58, 0.04), transparent 60%), var(--bg-card); }
+    .tl-year { font-family: 'Geist Mono', monospace; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: var(--text); line-height: 1; margin-bottom: 10px; }
+    .tl-card.error .tl-year { color: var(--bear); }
+    .tl-card.pivot .tl-year { color: var(--warn); }
+    .tl-title { font-family: 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 17px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+    .tl-desc { font-family: 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 13.5px; line-height: 1.55; color: var(--text-muted); }
+    .tl-dot { position: absolute; left: 14px; top: 24px; width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--bg); z-index: 2; }
+    @media (min-width: 768px) { .tl-dot { left: 50%; transform: translateX(-50%); } }
+    .tl-dot.milestone { background: var(--text); box-shadow: 0 0 0 4px rgba(215, 226, 234, 0.12); }
+    .tl-dot.error { background: var(--bear); box-shadow: 0 0 0 4px rgba(255, 92, 92, 0.18); }
+    .tl-dot.pivot { background: var(--warn); box-shadow: 0 0 0 4px rgba(255, 177, 58, 0.18); }
+    .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); font-size: 12px; font-weight: 500; color: var(--text-muted); background: rgba(215, 226, 234, 0.03); }
+    .chip.bull { border-color: rgba(0, 210, 127, 0.3); color: var(--bull); background: rgba(0, 210, 127, 0.06); }
+    .chip.bear { border-color: rgba(255, 92, 92, 0.3); color: var(--bear); background: rgba(255, 92, 92, 0.06); }
+    .chip.warn { border-color: rgba(255, 177, 58, 0.3); color: var(--warn); background: rgba(255, 177, 58, 0.06); }
+    .pull-quote { border-left: 2px solid var(--text); padding: 16px 20px; background: rgba(215, 226, 234, 0.025); font-style: italic; color: var(--text); }
+    [data-tab-content] { display: none; }
+    [data-tab-content].active { display: block; animation: fadeIn 0.4s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .thesis-card { transition: transform 0.3s, background 0.3s, border-color 0.3s; }
+    .thesis-card:hover { transform: translateY(-2px); background: var(--bg-card-hover); border-color: var(--border-strong); }
+  </style>
+</head>
+<body class="grain">
+
+  <nav class="px-6 md:px-12 pt-6 md:pt-8">
+    <a href="#" class="text-sm font-medium tracking-wider uppercase text-[#d7e2ea]">PITCH ME NOW</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="px-6 md:px-12 pt-20 md:pt-28 pb-16">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="flex items-center gap-3 mb-8 font-mono text-xs tracking-wider text-[var(--text-faint)] flex-wrap">
+        <span class="px-3 py-1 border border-[var(--border)] rounded-full">NASDAQ : NVDA</span>
+        <span>·</span>
+        <span>UPDATED 2026.05.26</span>
+        <span>·</span>
+        <span>AI · GPU · DATA CENTER · ACCELERATED COMPUTING</span>
+      </div>
+
+      <h1 class="hero-heading font-black uppercase tracking-tighter leading-none whitespace-nowrap" style="font-size: clamp(4rem, 17vw, 17rem); margin-left: -0.04em;">NVIDIA</h1>
+
+      <p class="font-cn font-light text-[var(--text-muted)] mt-6 md:mt-8 max-w-3xl" style="font-size: clamp(1rem, 1.6vw, 1.5rem); line-height: 1.5;">从 30 天破产边缘到全球首家 5 万亿市值——一家用 30 年押注并行计算、最终在生成式 AI 时代成为新基础设施供应商的硬核工程师公司。</p>
+
+      <div class="mt-14 md:mt-20 grid md:grid-cols-2 gap-6 max-w-3xl">
+        <div>
+          <div class="flex items-baseline justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-[var(--bull)] font-mono text-xs tracking-widest uppercase">Bull</span>
+              <span class="font-cn text-sm text-[var(--text-muted)]">论据强度</span>
+            </div>
+            <span class="font-mono text-sm text-[var(--bull)]">HIGH</span>
+          </div>
+          <div class="strength-bar"><span style="width: 85%; background: linear-gradient(90deg, #006e42 0%, #00d27f 100%);"></span></div>
+        </div>
+        <div>
+          <div class="flex items-baseline justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-[var(--bear)] font-mono text-xs tracking-widest uppercase">Bear</span>
+              <span class="font-cn text-sm text-[var(--text-muted)]">论据强度</span>
+            </div>
+            <span class="font-mono text-sm text-[var(--bear)]">MEDIUM</span>
+          </div>
+          <div class="strength-bar"><span style="width: 58%; background: linear-gradient(90deg, #8a2929 0%, #ff5c5c 100%);"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK KPIs -->
+  <section class="px-6 md:px-12 py-12">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-px bg-[var(--border)] border border-[var(--border)] rounded-2xl overflow-hidden">
+        <div class="bg-[var(--bg-card)] p-6">
+          <div class="text-[var(--text-faint)] text-xs font-mono uppercase tracking-wider mb-3">REVENUE FY26</div>
+          <div class="font-mono text-3xl font-semibold">$215.9B</div>
+          <div class="text-[var(--bull)] text-xs font-mono mt-2">▲ +65% YoY · 史上最大年增</div>
+        </div>
+        <div class="bg-[var(--bg-card)] p-6">
+          <div class="text-[var(--text-faint)] text-xs font-mono uppercase tracking-wider mb-3">DATA CENTER Q4</div>
+          <div class="font-mono text-3xl font-semibold">$62.3B</div>
+          <div class="text-[var(--bull)] text-xs font-mono mt-2">▲ +75% YoY · 占比 91%</div>
+        </div>
+        <div class="bg-[var(--bg-card)] p-6">
+          <div class="text-[var(--text-faint)] text-xs font-mono uppercase tracking-wider mb-3">GROSS MARGIN</div>
+          <div class="font-mono text-3xl font-semibold">~75%</div>
+          <div class="text-[var(--bull)] text-xs font-mono mt-2">▲ 半导体史上罕见</div>
+        </div>
+        <div class="bg-[var(--bg-card)] p-6">
+          <div class="text-[var(--text-faint)] text-xs font-mono uppercase tracking-wider mb-3">Q1 FY27 REV</div>
+          <div class="font-mono text-3xl font-semibold">$81.6B</div>
+          <div class="text-[var(--bull)] text-xs font-mono mt-2">▲ +85% YoY · 超指引</div>
+        </div>
+        <div class="bg-[var(--bg-card)] p-6">
+          <div class="text-[var(--text-faint)] text-xs font-mono uppercase tracking-wider mb-3">MARKET CAP</div>
+          <div class="font-mono text-3xl font-semibold">~$5.7T</div>
+          <div class="text-[var(--bull)] text-xs font-mono mt-2">▲ 全球第一</div>
+        </div>
+        <div class="bg-[var(--bg-card)] p-6">
+          <div class="text-[var(--text-faint)] text-xs font-mono uppercase tracking-wider mb-3">CHINA REVENUE</div>
+          <div class="font-mono text-3xl font-semibold">$0</div>
+          <div class="text-[var(--bear)] text-xs font-mono mt-2">▼ 95% → 0% 份额</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB NAV -->
+  <section class="px-6 md:px-12 pt-12 sticky top-0 z-40" style="background: linear-gradient(180deg, var(--bg) 70%, transparent 100%);">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="flex items-center justify-between border-b border-[var(--border)]">
+        <div class="flex">
+          <button class="tab-btn active" data-tab="story">公司故事 · Story</button>
+          <button class="tab-btn" data-tab="thesis">投资观点 · Thesis</button>
+          <button class="tab-btn" data-tab="watch">关注事项 · Watch</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY TAB -->
+  <div data-tab-content="story" class="active">
+
+    <!-- TIMELINE -->
+    <section class="px-6 md:px-12 py-20">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="flex items-baseline justify-between mb-12 flex-wrap gap-4">
+          <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2rem, 5vw, 4rem);">Timeline</h2>
+          <div class="hidden sm:flex items-center gap-4 text-xs font-cn tracking-wider text-[var(--text-muted)]">
+            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[var(--text)]"></span>里程碑</span>
+            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[var(--bear)]"></span>至暗时刻</span>
+            <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[var(--warn)]"></span>转向</span>
+          </div>
+        </div>
+
+        <div class="tl-wrap">
+          <div class="tl-spine"></div>
+
+          <div class="tl-event left">
+            <div class="tl-card-wrap"><div class="tl-card">
+              <div class="tl-year">1993</div>
+              <div class="tl-title">Denny's 创立</div>
+              <div class="tl-desc">Jensen Huang + Chris Malachowsky + Curtis Priem 在圣何塞 Denny's 用 $40K 创立 NVIDIA，三人来自 LSI / Sun / IBM。</div>
+            </div></div>
+            <div class="tl-dot milestone"></div>
+          </div>
+
+          <div class="tl-event right">
+            <div class="tl-card-wrap"><div class="tl-card error">
+              <div class="tl-year">1996</div>
+              <div class="tl-title">距破产 30 天</div>
+              <div class="tl-desc">首款产品 NV1 失败，员工从 100 砍到 40 人。世嘉 $5M 救命款 + Jensen 飞东京坦白错误，押注 RIVA 128。</div>
+            </div></div>
+            <div class="tl-dot error"></div>
+          </div>
+
+          <div class="tl-event left">
+            <div class="tl-card-wrap"><div class="tl-card">
+              <div class="tl-year">1997</div>
+              <div class="tl-title">RIVA 128 救命</div>
+              <div class="tl-desc">第一款集成 3D 加速的消费 GPU，6 个月卖出 100 万片，NVIDIA 起死回生。</div>
+            </div></div>
+            <div class="tl-dot milestone"></div>
+          </div>
+
+          <div class="tl-event right">
+            <div class="tl-card-wrap"><div class="tl-card">
+              <div class="tl-year">1999</div>
+              <div class="tl-title">IPO + 发明 GPU</div>
+              <div class="tl-desc">1 月纳斯达克 IPO（发行价 $12）。8 月发布 GeForce 256，正式定义"GPU"这个词。</div>
+            </div></div>
+            <div class="tl-dot milestone"></div>
+          </div>
+
+          <div class="tl-event left">
+            <div class="tl-card-wrap"><div class="tl-card pivot">
+              <div class="tl-year">2006</div>
+              <div class="tl-title">CUDA 转向通用计算</div>
+              <div class="tl-desc">11 月发布 CUDA + GeForce 8800 GTX。把图形芯片做成通用并行计算机——全公司未来 20 年的 bet。</div>
+            </div></div>
+            <div class="tl-dot pivot"></div>
+          </div>
+
+          <div class="tl-event right">
+            <div class="tl-card-wrap"><div class="tl-card">
+              <div class="tl-year">2012</div>
+              <div class="tl-title">AlexNet 时刻</div>
+              <div class="tl-desc">Hinton 团队用 2 块 GTX 580 训练 AlexNet 横扫 ImageNet——深度学习革命启动，CUDA 终于撞上历史风口。</div>
+            </div></div>
+            <div class="tl-dot milestone"></div>
+          </div>
+
+          <div class="tl-event left">
+            <div class="tl-card-wrap"><div class="tl-card error">
+              <div class="tl-year">2018</div>
+              <div class="tl-title">第一次加密寒冬</div>
+              <div class="tl-desc">挖矿需求骤降，渠道库存爆表，股价从 $290 跌至 $130，腰斩。Jensen 承认对加密敞口判断失误。</div>
+            </div></div>
+            <div class="tl-dot error"></div>
+          </div>
+
+          <div class="tl-event right">
+            <div class="tl-card-wrap"><div class="tl-card error">
+              <div class="tl-year">2022</div>
+              <div class="tl-title">第二次加密崩盘</div>
+              <div class="tl-desc">Q2 FY23 游戏业务季度环比 -44%，实际营收较指引短缺 $14 亿。再次证明：加密驱动需求是借的，不是真的。</div>
+            </div></div>
+            <div class="tl-dot error"></div>
+          </div>
+
+          <div class="tl-event left">
+            <div class="tl-card-wrap"><div class="tl-card">
+              <div class="tl-year">2022.11</div>
+              <div class="tl-title">ChatGPT 引爆</div>
+              <div class="tl-desc">OpenAI 发布 ChatGPT，5 天破百万用户。数据中心订单暴增，H100 成为全球最稀缺的工业品。</div>
+            </div></div>
+            <div class="tl-dot milestone"></div>
+          </div>
+
+          <div class="tl-event right">
+            <div class="tl-card-wrap"><div class="tl-card">
+              <div class="tl-year">2024</div>
+              <div class="tl-title">Blackwell 量产</div>
+              <div class="tl-desc">B200 / GB200 NVL72 整机柜系统出货。ASP 从单芯片 $30K 跃升至单机柜 $3M，开启系统级转型。</div>
+            </div></div>
+            <div class="tl-dot milestone"></div>
+          </div>
+
+          <div class="tl-event left">
+            <div class="tl-card-wrap"><div class="tl-card error">
+              <div class="tl-year">2025.04</div>
+              <div class="tl-title">H20 中国禁令</div>
+              <div class="tl-desc">美国 4 月 9 日新规要求 H20 出口许可。Q1 FY26 计提 $45 亿库存损失 + 失 $25 亿订单，中国份额从 95% 归零。</div>
+            </div></div>
+            <div class="tl-dot error"></div>
+          </div>
+
+          <div class="tl-event right">
+            <div class="tl-card-wrap"><div class="tl-card">
+              <div class="tl-year">2026.03</div>
+              <div class="tl-title">GTC + Vera Rubin</div>
+              <div class="tl-desc">Jensen 宣布 18 个月节奏：Blackwell Ultra → Vera Rubin → Rubin Ultra。承诺 2027 年前 Blackwell + Rubin 累计销售超 $1T。</div>
+            </div></div>
+            <div class="tl-dot milestone"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 LAYER CARDS -->
+    <section class="px-6 md:px-12 pt-12 pb-32">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="flex items-baseline justify-between mb-16">
+          <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2rem, 5vw, 4rem);">五层结构</h2>
+          <span class="font-mono text-xs tracking-widest text-[var(--text-faint)]">5 LAYERS / SCROLL TO STACK</span>
+        </div>
+
+        <div class="layer-stack">
+
+          <!-- Layer 01 — 人物 -->
+          <div class="layer-stack-item" data-i="0">
+            <div class="layer-card-shell">
+              <div class="layer-card-header">
+                <div class="flex items-center gap-4">
+                  <span class="font-black text-3xl md:text-4xl leading-none" style="color: var(--text);">01</span>
+                  <div class="h-8 w-px bg-[var(--border)]"></div>
+                  <span class="font-cn text-sm font-medium uppercase tracking-wider text-[var(--text-muted)]">人物层 · Who</span>
+                </div>
+                <span class="font-mono text-xs text-[var(--text-faint)] tracking-widest hidden md:inline">FIRST PRINCIPLES</span>
+              </div>
+              <div class="layer-card-body">
+                <h3 class="font-cn font-medium text-2xl md:text-3xl leading-tight mb-6">黄仁勋——硬核工程师 + 30 年单点押注的执着</h3>
+                <ul class="font-cn space-y-3 text-[var(--text-muted)] text-base leading-relaxed mb-6">
+                  <li>· <strong>1993 年于 Denny's 创立 NVIDIA</strong>，$40K 启动资金。30 岁创业，连续担任 CEO <strong>32 年</strong>——美股上市公司中任期最长之一</li>
+                  <li>· 工程师出身：俄勒冈州立电气工程本科，斯坦福电气工程硕士。AMD 起家做芯片设计，LSI 转管理</li>
+                  <li>· 持股比例 <strong>~3.5%</strong>，按当前市值身价约 $1500 亿，但坚持每周开 30 个直接下属会议，自称 "60 个 reports"——扁平化到极致</li>
+                </ul>
+                <div class="pull-quote font-cn text-lg max-w-2xl">
+                  "我们 30 天后就要破产了——所以我们 29 天后再担心。"
+                  <div class="text-xs not-italic text-[var(--text-faint)] font-mono mt-2">— Jensen Huang 回忆 1996，Acquired 播客, 2023</div>
+                </div>
+                <p class="font-cn text-sm text-[var(--text-muted)] mt-6 max-w-2xl">
+                  <span class="text-[var(--accent)] font-medium">这一层告诉我们：</span>NVIDIA 不是科技泡沫产物，是同一个 CEO 用 30 年熬出来的——这种长期视角和决策一致性是 5T 市值最深的底座
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layer 02 — 押注 -->
+          <div class="layer-stack-item" data-i="1">
+            <div class="layer-card-shell">
+              <div class="layer-card-header">
+                <div class="flex items-center gap-4">
+                  <span class="font-black text-3xl md:text-4xl leading-none" style="color: var(--text);">02</span>
+                  <div class="h-8 w-px bg-[var(--border)]"></div>
+                  <span class="font-cn text-sm font-medium uppercase tracking-wider text-[var(--text-muted)]">押注层 · Bet</span>
+                </div>
+                <span class="font-mono text-xs text-[var(--text-faint)] tracking-widest hidden md:inline">CONTRARIAN</span>
+              </div>
+              <div class="layer-card-body">
+                <h3 class="font-cn font-medium text-2xl md:text-3xl leading-tight mb-6">"GPU 是新一代通用计算"——在 CPU 主导的时代赌 16 年</h3>
+                <ul class="font-cn space-y-3 text-[var(--text-muted)] text-base leading-relaxed mb-6">
+                  <li>· <strong>2006 年 CUDA 是 NVIDIA 史上最重要的转向</strong>：让图形芯片跑通用并行计算，连续 6 年华尔街质疑、毛利率被拖累</li>
+                  <li>· 没人需要并行计算时，每年烧 <strong>5 亿美金</strong>做 CUDA 工具链，把竞争对手 ATI / 3dfx 远远甩开</li>
+                  <li>· 2012 AlexNet 后兑现，2022 ChatGPT 后引爆——<strong>护城河不是芯片，是 CUDA + 400 万开发者生态</strong></li>
+                </ul>
+                <div class="pull-quote font-cn text-lg max-w-2xl">
+                  "我看到 2027 年前至少 $1T 的 AI 基础设施支出——而且我可以确定，这个数字会更高，我们会短缺。"
+                  <div class="text-xs not-italic text-[var(--text-faint)] font-mono mt-2">— Jensen Huang, GTC 2026 Keynote, 2026.03</div>
+                </div>
+                <p class="font-cn text-sm text-[var(--text-muted)] mt-6 max-w-2xl">
+                  <span class="text-[var(--accent)] font-medium">这一层告诉我们：</span>NVIDIA 的真护城河是软件 + 生态，不是单点芯片性能；竞争对手要复制的是整个开发者社区，不是某一颗芯片
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layer 03 — 错误 -->
+          <div class="layer-stack-item" data-i="2">
+            <div class="layer-card-shell" style="background: linear-gradient(180deg, rgba(255, 92, 92, 0.04), var(--bg-card) 30%);">
+              <div class="layer-card-header">
+                <div class="flex items-center gap-4">
+                  <span class="font-black text-3xl md:text-4xl leading-none" style="color: var(--bear);">03</span>
+                  <div class="h-8 w-px bg-[var(--border)]"></div>
+                  <span class="font-cn text-sm font-medium uppercase tracking-wider" style="color: var(--bear);">错误层 · Errors</span>
+                </div>
+                <span class="font-mono text-xs text-[var(--text-faint)] tracking-widest hidden md:inline">THREE NEAR-DEATHS</span>
+              </div>
+              <div class="layer-card-body">
+                <h3 class="font-cn font-medium text-2xl md:text-3xl leading-tight mb-6">三次几乎死掉、两次被加密泡沫打回原形</h3>
+                <ul class="font-cn space-y-3 text-[var(--text-muted)] text-base leading-relaxed mb-6">
+                  <li>· <strong>1996 第一次濒死</strong>：NV1 押错技术路线（四边形渲染 vs DirectX 三角形）→ 30 天破产倒计时，员工 100 砍到 40 人</li>
+                  <li>· <strong>2018-2019 加密第一次崩盘</strong>：渠道库存爆表，FY19 营收同比 -7%，股价 -50%。Jensen 公开承认"低估加密需求弹性"</li>
+                  <li>· <strong>2022 加密第二次崩盘</strong>：Q2 FY23 游戏业务环比 -44%，营收较指引 <strong>短缺 $14 亿</strong>。同样的剧本演了第二遍</li>
+                </ul>
+                <p class="font-cn text-sm text-[var(--text-muted)] mt-6 max-w-2xl">
+                  <span class="text-[var(--bear)] font-medium">这一层告诉我们：</span>NVIDIA 是周期性资本品——风口时狂飙，风口转向时库存反噬。AI 基础设施这一波是否会重演 2022？没有公开记录证明这次"不一样"
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layer 04 — 飞轮 -->
+          <div class="layer-stack-item" data-i="3">
+            <div class="layer-card-shell">
+              <div class="layer-card-header">
+                <div class="flex items-center gap-4">
+                  <span class="font-black text-3xl md:text-4xl leading-none" style="color: var(--text);">04</span>
+                  <div class="h-8 w-px bg-[var(--border)]"></div>
+                  <span class="font-cn text-sm font-medium uppercase tracking-wider text-[var(--text-muted)]">飞轮层 · Flywheel</span>
+                </div>
+                <span class="font-mono text-xs text-[var(--text-faint)] tracking-widest hidden md:inline">COMPOUNDING ENGINE</span>
+              </div>
+              <div class="layer-card-body">
+                <h3 class="font-cn font-medium text-2xl md:text-3xl leading-tight mb-6">三层飞轮——CUDA 软件栈 × 系统级硬件 × 客户多元化</h3>
+                <ul class="font-cn space-y-3 text-[var(--text-muted)] text-base leading-relaxed mb-6">
+                  <li>· <strong>CUDA 锁定</strong>：400 万开发者、4000+ 应用库（cuDNN / TensorRT / NeMo），迁移成本 = 重写整个软件栈</li>
+                  <li>· <strong>系统级转型</strong>：从单芯片 $30K → 整机柜 GB200 NVL72 $3M。网络 (NVLink + InfiniBand + Spectrum-X) FY26 增长 <strong>142%</strong></li>
+                  <li>· <strong>客户多元化</strong>：超大规模云厂占 50%，剩 50% 来自主权 AI、企业、新型 AI 云（CoreWeave / Lambda 等）→ 抗集中度</li>
+                </ul>
+                <p class="font-cn text-sm text-[var(--text-muted)] mt-6 max-w-2xl">
+                  <span class="text-[var(--accent)] font-medium">这一层告诉我们：</span>NVIDIA 不是在卖芯片，是在卖"加速计算基础设施"——竞争对手要复制的不是单颗硅片，是整套生态 + 工具链 + 客户关系
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layer 05 — 时机 -->
+          <div class="layer-stack-item" data-i="4">
+            <div class="layer-card-shell">
+              <div class="layer-card-header">
+                <div class="flex items-center gap-4">
+                  <span class="font-black text-3xl md:text-4xl leading-none" style="color: var(--text);">05</span>
+                  <div class="h-8 w-px bg-[var(--border)]"></div>
+                  <span class="font-cn text-sm font-medium uppercase tracking-wider text-[var(--text-muted)]">时机层 · Timing</span>
+                </div>
+                <span class="font-mono text-xs text-[var(--text-faint)] tracking-widest hidden md:inline">WAVES RIDDEN</span>
+              </div>
+              <div class="layer-card-body">
+                <h3 class="font-cn font-medium text-2xl md:text-3xl leading-tight mb-6">押对了三波——游戏 GPU、加密短线、生成式 AI 长线</h3>
+                <ul class="font-cn space-y-3 text-[var(--text-muted)] text-base leading-relaxed mb-6">
+                  <li>· <strong>2012 AlexNet 时刻</strong>：3 块 GTX 580 改写深度学习——CUDA 投入 6 年终于撞上 ImageNet 那一刻</li>
+                  <li>· <strong>2017 Transformer + 2022.11 ChatGPT</strong>：生成式 AI 让数据中心从 $3B/季 暴增至 $75B/季，<strong>25 倍量级</strong></li>
+                  <li>· <strong>2026 Agentic AI + 主权 AI</strong>：Jensen 在 GTC 提出未来 15 年 $85T 基础设施叙事，从企业转向"国家"层级买家</li>
+                </ul>
+                <p class="font-cn text-sm text-[var(--text-muted)] mt-6 max-w-2xl">
+                  <span class="text-[var(--accent)] font-medium">这一层告诉我们：</span>时机不是运气——是长期押注 + 多次失败后才能在风口来时"已经准备好了"。但风口的另一端，是 2018 / 2022 那种回调
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- OPEN QUESTIONS -->
+    <section class="px-6 md:px-12 py-24 md:py-32">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="mb-16">
+          <div class="font-mono text-xs tracking-widest text-[var(--text-faint)] uppercase mb-4">Unresolved · 还没答案</div>
+          <h2 class="hero-heading-warm font-black uppercase tracking-tight" style="font-size: clamp(2.5rem, 8vw, 7rem); line-height: 0.95;">Open<br />Questions</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-x-12 gap-y-10 max-w-5xl">
+          <div>
+            <div class="font-mono text-sm text-[var(--text-faint)] mb-3">Q1</div>
+            <p class="font-cn text-lg leading-relaxed text-[var(--text-muted)]"><span class="text-[var(--text)]">定制 ASIC 浪潮</span>——Google TPU / AWS Trainium / OpenAI-Broadcom 2026 出货增速 44.6%，远超 GPU 的 16.1%，CUDA 护城河会被绕过吗？</p>
+          </div>
+          <div>
+            <div class="font-mono text-sm text-[var(--text-faint)] mb-3">Q2</div>
+            <p class="font-cn text-lg leading-relaxed text-[var(--text-muted)]"><span class="text-[var(--text)]">中国市场归零</span>后（曾占公司 20%+ 收入），华为昇腾会不会借机走向全球，反过来侵蚀 NVIDIA 海外份额？</p>
+          </div>
+          <div>
+            <div class="font-mono text-sm text-[var(--text-faint)] mb-3">Q3</div>
+            <p class="font-cn text-lg leading-relaxed text-[var(--text-muted)]"><span class="text-[var(--text)]">75% 毛利率</span>在半导体史上罕见——什么定价压力（客户议价、AMD MI400、ASIC）会触发回落到 60% 区间？</p>
+          </div>
+          <div>
+            <div class="font-mono text-sm text-[var(--text-faint)] mb-3">Q4</div>
+            <p class="font-cn text-lg leading-relaxed text-[var(--text-muted)]"><span class="text-[var(--text)]">客户集中度</span>——5 家 hyperscaler 占数据中心收入 50%，任一家 capex 减速 20%，对 NVIDIA 单季度营收的冲击有多大？</p>
+          </div>
+          <div class="md:col-span-2">
+            <div class="font-mono text-sm text-[var(--text-faint)] mb-3">Q5</div>
+            <p class="font-cn text-lg leading-relaxed text-[var(--text-muted)]"><span class="text-[var(--text)]">训练 vs 推理之争</span>——如果未来 3 年推理占 AI 算力 70%+（目前 ~50%），更便宜的专用推理硅（Groq / Cerebras / 自研 ASIC）会侵蚀 NVIDIA 的份额吗？还是 Rubin 的"推理 90% 降本"足以守住？</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- THESIS TAB -->
+  <div data-tab-content="thesis">
+
+    <!-- COMPANY SNAPSHOT -->
+    <section class="px-6 md:px-12 pt-16 pb-20">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="mb-12">
+          <div class="font-mono text-xs tracking-widest text-[var(--text-faint)] uppercase mb-4">Snapshot · 公司速写</div>
+          <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2rem, 5vw, 4rem);">Company</h2>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)] mb-4">Business</div>
+            <p class="font-cn text-lg leading-relaxed text-[var(--text)]">NVIDIA 设计 AI 加速计算的核心硬件（GPU + 网络芯片 + 整机柜系统）+ 软件平台（CUDA + cuDNN + TensorRT + NeMo），主要客户为超大规模云厂商、AI 实验室、主权 AI、企业。FY2026 数据中心收入占公司总营收 90%+，已从单芯片公司转型为机柜级系统 + 网络 + 软件全栈供应商——定位是"AI 工厂的基础设施供应商"，类比"AI 时代的台积电 + 思科 + 微软合体"。</p>
+          </div>
+
+          <div class="p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)] mb-4">Founder Mental Model</div>
+            <p class="font-cn text-lg leading-relaxed text-[var(--text)] italic mb-4">"$1T 远远不够——AI 资本支出会走向 $3-4T，未来 15 年估值 $85T 基础设施。"</p>
+            <p class="font-mono text-xs text-[var(--text-faint)] mb-6">— Jensen Huang, Q1 FY27 财报会, 2026.05</p>
+            <p class="font-cn text-sm leading-relaxed text-[var(--text-muted)]">Jensen 不卖单季度业绩，他在卖"未来 10 年 NVIDIA = 世界 GDP 增长基础设施"的叙事。这种话只能由真信徒讲——但它也意味着估值已经被这种叙事撑起，业绩不及预期就是叙事破裂的开始</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BULL CASE -->
+    <section class="px-6 md:px-12 py-20">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="flex items-baseline justify-between mb-16">
+          <div>
+            <div class="font-mono text-xs tracking-widest text-[var(--bull)] uppercase mb-4">Bull Case · 为什么投</div>
+            <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2.5rem, 7vw, 6rem);">Why Invest</h2>
+          </div>
+          <div class="font-mono text-xs tracking-widest text-[var(--text-faint)]">5 THESES</div>
+        </div>
+
+        <div class="space-y-4">
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bull)]" style="font-size: clamp(3rem, 7vw, 6rem);">01</div>
+              <span class="chip mt-3">Structural</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">AI 基建超级周期 5 年内 $1T+，NVIDIA 是最大受益者</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">超大规模云厂 2026 年 capex 合计已超 $700B，Jensen 看到 2027 年前 AI 基础设施支出 $1T+，未来 5 年走向 $3-4T。NVIDIA 在加速计算的市场份额 80%+，相当于"卖铲子"的人在淘金热里垄断铲子供应。</p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · Q1 FY27 数据中心 $75.2B / +92%</span>
+                <span class="chip">证据 · hyperscaler capex 共识 $700B+</span>
+                <span class="chip bear">⊘ 证伪 · 任一 hyperscaler Q3 capex 砍 15%+</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bull)]" style="font-size: clamp(3rem, 7vw, 6rem);">02</div>
+              <span class="chip mt-3">Structural</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">CUDA 生态锁定——400 万开发者 = 迁移成本无穷大</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">CUDA 经过 20 年迭代，4000+ 应用库、几乎所有主流 AI 框架原生支持。客户迁移到 AMD ROCm 或 TPU 意味着重写工具链 + 重训模型 + 重培训工程师——这是真正的复利护城河。</p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · 400 万 CUDA 开发者 [unverified, NV 官方]</span>
+                <span class="chip">证据 · AMD MI300 实际外部份额 &lt;5%</span>
+                <span class="chip bear">⊘ 证伪 · 主流模型公司宣布原生 TPU/MI 训练</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bull)]" style="font-size: clamp(3rem, 7vw, 6rem);">03</div>
+              <span class="chip mt-3">Catalyst</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">系统级转型——单台 ASP 从 $30K 跃升至 $3M</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">Blackwell GB200 NVL72 整机柜系统改变了 NVIDIA 的销售模型——不再卖 H100 单卡，而是卖配齐了 NVLink + 液冷 + 机柜的"AI 工厂模块"。网络业务 FY26 增长 142% 就是系统化的直接证据。</p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · 网络收入 FY26 +142%</span>
+                <span class="chip">证据 · Q4 FY26 ProViz +159% YoY</span>
+                <span class="chip bear">⊘ 证伪 · 客户大规模拆机柜自组装</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bull)]" style="font-size: clamp(3rem, 7vw, 6rem);">04</div>
+              <span class="chip mt-3">Catalyst</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">Vera Rubin 18 个月迭代——竞争对手追不上的产品节奏</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">Hopper → Blackwell → Blackwell Ultra → Vera Rubin → Rubin Ultra，每 18 个月一代。Rubin 据称推理成本比 GB200 降 90%。AMD / Intel 跟不上节奏，定制 ASIC 项目周期 2-3 年，结构性落后。</p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · Rubin H2 2026 量产</span>
+                <span class="chip">证据 · Jensen 月度飞台积电要产能</span>
+                <span class="chip bear">⊘ 证伪 · Rubin 延期 6 个月以上</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bull)]" style="font-size: clamp(3rem, 7vw, 6rem);">05</div>
+              <span class="chip mt-3">Structural</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">主权 AI + 企业市场打开新维度——非云收入 50%</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">FY27 Q1 数据中心收入 50% 已来自非 hyperscaler：主权 AI（沙特、UAE、印度、英国）、新型 AI 云（CoreWeave、Lambda、Crusoe）、企业（医疗、制造、金融）。客户多元化降低周期性风险。</p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · Q1 FY27 非云占 50% [NV 财报会]</span>
+                <span class="chip">证据 · 沙特 Humain 多 GW 订单</span>
+                <span class="chip bear">⊘ 证伪 · 主权 AI 项目集体延期</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BEAR CASE -->
+    <section class="px-6 md:px-12 py-20">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="flex items-baseline justify-between mb-16">
+          <div>
+            <div class="font-mono text-xs tracking-widest text-[var(--bear)] uppercase mb-4">Bear Case · 为什么不投</div>
+            <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2.5rem, 7vw, 6rem);">Why Not</h2>
+          </div>
+          <div class="font-mono text-xs tracking-widest text-[var(--text-faint)]">5 THESES</div>
+        </div>
+
+        <div class="space-y-4">
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bear)]" style="font-size: clamp(3rem, 7vw, 6rem);">01</div>
+              <span class="chip warn mt-3">⚠ 部分缓释</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">定制 ASIC 浪潮——所有大客户都在自研芯片</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">Google TPU Ironwood（v7）、AWS Trainium 2、Meta MTIA、OpenAI-Broadcom XPU、Apple/xAI 自研 ASIC——大客户都在"去 NVIDIA 化"。2026 ASIC 出货增速 44.6% vs GPU 16.1%。每个 hyperscaler 用自研芯片节省 30-40% 成本就是 NVIDIA 利润下降的对价。</p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · Google TPU v7 已外卖</span>
+                <span class="chip">证据 · ASIC 26 增速 44.6%</span>
+                <span class="chip warn">⚡ 触发 · 推理工作负载 ASIC 份额 &gt; 25%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bear)]" style="font-size: clamp(3rem, 7vw, 6rem);">02</div>
+              <span class="chip bear mt-3">⊗ 无缓释</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">中国市场归零——$15-50B/年 收入永久流失</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">Q1 FY27 中国数据中心 $0，CFO 已确认不再纳入基础预测。中国 AI 加速芯片市场预计走向 $50B，全部归华为昇腾 + 摩尔线程 + 寒武纪。更糟的是：本土替代成熟后，未来在东南亚 / 中东出口竞争中也会成为对手。</p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · Q1 FY27 中国 = $0</span>
+                <span class="chip">证据 · 中国份额 95% → 0%</span>
+                <span class="chip warn">⚡ 触发 · 华为昇腾出口订单 &gt; $1B</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bear)]" style="font-size: clamp(3rem, 7vw, 6rem);">03</div>
+              <span class="chip warn mt-3">⚠ 部分缓释</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">客户集中度——5 家 hyperscaler 占数据中心收入 50%</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">微软 / Meta / Google / Amazon / Oracle 五家加起来 ~50% 数据中心收入。一旦其中一家 capex 减速（GPT-6 训练效果不及预期 / 反垄断 / 投资回报率压力），NVIDIA 营收增速会立刻见顶。历史上 2018 / 2022 的回调都是从大客户库存调整开始。</p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · Top 4 hyperscaler ~46% 收入</span>
+                <span class="chip">证据 · 主权 AI 收入仍 &lt; 15%</span>
+                <span class="chip warn">⚡ 触发 · 任一 hyperscaler Q3 capex 下调 10%+</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bear)]" style="font-size: clamp(3rem, 7vw, 6rem);">04</div>
+              <span class="chip warn mt-3">⚠ 部分缓释</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">资本支出周期顶部——NVIDIA 是周期股，不是科技股</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">2018 加密寒冬 -50%、2022 加密二次崩盘 +Gaming -44%——NVIDIA 历史上每次周期顶部都跌幅惨烈。AI 资本支出当前已超 $700B/年，"先建后用"的产能扩张如果回报率不及预期（推理 ARR vs capex），周期回调几乎不可避免。</p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · 2018 / 2022 两次股价 -50%</span>
+                <span class="chip">证据 · OpenAI 2026 收入估算 &lt; $20B</span>
+                <span class="chip warn">⚡ 触发 · 美股 hyperscaler capex YoY 转负</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card grid grid-cols-12 gap-6 md:gap-10 p-6 md:p-10 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="col-span-12 md:col-span-2">
+              <div class="font-black leading-none text-[var(--bear)]" style="font-size: clamp(3rem, 7vw, 6rem);">05</div>
+              <span class="chip bear mt-3">⊗ 无缓释</span>
+            </div>
+            <div class="col-span-12 md:col-span-10">
+              <h3 class="font-cn font-medium text-xl md:text-2xl mb-3">高基数 + 高估值——预期已经定价完美执行</h3>
+              <p class="font-cn text-[var(--text-muted)] leading-relaxed mb-4">$5.7T 市值在大约 $216B 营收基础上意味着 ~26x P/S。即使按 FY27 共识 $300B 营收 + 50% 净利率，未来 3 年高速增长几乎已被定价。任何瑕疵——延期、毛利率回落、单季度不及指引——都会被放大。Q1 FY27 指引超 $91B 但股价当日下跌，已是早期信号。</p>
+              <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <span class="chip">证据 · ~26x P/S，半导体史上罕见</span>
+                <span class="chip">证据 · Q1 FY27 超预期股价仍跌</span>
+                <span class="chip warn">⚡ 触发 · 单季营收 miss 指引 &gt; 3%</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FIT -->
+    <section class="px-6 md:px-12 py-20">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="mb-12">
+          <div class="font-mono text-xs tracking-widest text-[var(--text-faint)] uppercase mb-4">Investor Fit · 适合谁</div>
+          <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2rem, 5vw, 4rem);">Fit</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="text-[var(--bull)] font-mono text-xs uppercase tracking-widest mb-6">✓ 适合</div>
+            <ul class="font-cn space-y-4 text-[var(--text)]">
+              <li>· <strong>长期 AI 信徒</strong>——相信"AI 是下一个工业革命"叙事，愿意持有 5-10 年穿越周期</li>
+              <li>· <strong>接受 30%+ 回撤的科技投资者</strong>——历史上 2018 / 2022 均 -50%，未来周期回调几乎必然发生</li>
+              <li>· <strong>寻找"现金牛 + 高增长"组合的人</strong>——75% 毛利率 + 65% 营收增长，半导体史上罕见的组合</li>
+            </ul>
+          </div>
+          <div class="p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="text-[var(--bear)] font-mono text-xs uppercase tracking-widest mb-6">✗ 不适合</div>
+            <ul class="font-cn space-y-4 text-[var(--text)]">
+              <li>· <strong>价值投资者</strong>——26x P/S、~50x P/E forward，按格雷厄姆标准无法买入</li>
+              <li>· <strong>需要稳定现金流的人</strong>——尽管 Q1 FY27 把分红提高 25 倍，仍是分红收益率 &lt; 0.05% 的成长股</li>
+              <li>· <strong>对周期性资本品反感者</strong>——本质上是个半导体公司，受 capex 周期 / 库存 / 客户集中度共同影响</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- WATCH TAB -->
+  <div data-tab-content="watch">
+    <section class="px-6 md:px-12 py-20">
+      <div class="max-w-[1400px] mx-auto">
+        <div class="mb-12">
+          <div class="font-mono text-xs tracking-widest text-[var(--text-faint)] uppercase mb-4">Key Watch Items · 改变看法的事件</div>
+          <h2 class="hero-heading font-black uppercase" style="font-size: clamp(2rem, 5vw, 4rem);">Watch</h2>
+        </div>
+
+        <div class="space-y-4">
+
+          <div class="thesis-card p-6 md:p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="flex flex-wrap items-baseline justify-between gap-4 mb-3">
+              <h3 class="font-cn font-medium text-xl">Q2 FY27 实际 vs $91B 指引</h3>
+              <div class="font-mono text-xs text-[var(--text-faint)]">下次检查：2026.08</div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3">
+                <span class="chip bull">▲ Bull</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">&gt; $95B 实际 → 系统级转型动能继续，Bull 论点 03 / 04 巩固</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="chip bear">▼ Bear</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">&lt; $89B 或下季指引保守 → Bear 论点 04 / 05 启动，周期顶部信号</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card p-6 md:p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="flex flex-wrap items-baseline justify-between gap-4 mb-3">
+              <h3 class="font-cn font-medium text-xl">AMD MI400 出货量 + 外部客户</h3>
+              <div class="font-mono text-xs text-[var(--text-faint)]">下次检查：2026.10</div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3">
+                <span class="chip bull">▲ Bull</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">&lt; $10B 全年收入 → AMD 仍&lt; 5% 市场份额，CUDA 锁定继续</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="chip bear">▼ Bear</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">&gt; $15B + Meta / Microsoft 大单 → 替代品开始有规模化部署</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card p-6 md:p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="flex flex-wrap items-baseline justify-between gap-4 mb-3">
+              <h3 class="font-cn font-medium text-xl">Google TPU Ironwood 外部客户进展</h3>
+              <div class="font-mono text-xs text-[var(--text-faint)]">下次检查：2026.11</div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3">
+                <span class="chip bull">▲ Bull</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">仍仅 Google Cloud 内部 + 少量第三方 → ASIC 难以扩散到非 Google 客户</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="chip bear">▼ Bear</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">≥ 3 家主流模型公司用 TPU 训练新一代模型 → CUDA 护城河出现裂缝</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card p-6 md:p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="flex flex-wrap items-baseline justify-between gap-4 mb-3">
+              <h3 class="font-cn font-medium text-xl">主权 AI 订单（沙特/UAE/印度/英国）</h3>
+              <div class="font-mono text-xs text-[var(--text-faint)]">下次检查：2026.09</div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3">
+                <span class="chip bull">▲ Bull</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">&gt; $30B 主权 AI 累计签单 → Bull 论点 05 客户多元化兑现</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="chip bear">▼ Bear</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">主权 AI 订单 &lt; $15B 且交付延期 → 50% 非云占比承诺打折</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card p-6 md:p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="flex flex-wrap items-baseline justify-between gap-4 mb-3">
+              <h3 class="font-cn font-medium text-xl">中国市场政策变化（H20 / B30 重启可能）</h3>
+              <div class="font-mono text-xs text-[var(--text-faint)]">下次检查：2026.07</div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3">
+                <span class="chip bull">▲ Bull</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">许可证发放 / 阉割版 B30 获批 → 中国收入从 $0 重新打开</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="chip bear">▼ Bear</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">华为昇腾出口订单 &gt; $1B → 中国对手反向出海，Bear 论点 02 加深</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="thesis-card p-6 md:p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-2xl">
+            <div class="flex flex-wrap items-baseline justify-between gap-4 mb-3">
+              <h3 class="font-cn font-medium text-xl">Vera Rubin 量产时间</h3>
+              <div class="font-mono text-xs text-[var(--text-faint)]">下次检查：2026.10</div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="flex items-start gap-3">
+                <span class="chip bull">▲ Bull</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">2026 H2 如期出货 + 推理成本降 90% 兑现 → 产品节奏护城河巩固</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="chip bear">▼ Bear</span>
+                <span class="font-cn text-sm text-[var(--text-muted)]">延期至 2027 Q2+ 或良率问题 → 给 AMD / ASIC 6+ 月窗口</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="px-6 md:px-12 py-16 mt-20 border-t border-[var(--border)]">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="grid md:grid-cols-2 gap-12">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)] mb-4">Sources（主要）</div>
+          <ul class="font-cn text-xs space-y-2 text-[var(--text-muted)]">
+            <li>· NVIDIA Q4 FY2026 + Q1 FY2027 IR 财报 / 电话会议（2026.02 / 2026.05）</li>
+            <li>· NVIDIA Newsroom 官方公告（nvidianews.nvidia.com）</li>
+            <li>· Jensen Huang GTC 2026 Keynote（2026.03 / San Jose）</li>
+            <li>· Dwarkesh Podcast — Jensen Huang 访谈（2025）</li>
+            <li>· CNBC / Fortune / S&amp;P Global / Reuters 报道（2025-2026）</li>
+            <li>· ServeTheHome / Futurum Group 行业财报分析（2026）</li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)] mb-4">Disclaimer</div>
+          <p class="font-cn text-xs leading-relaxed text-[var(--text-faint)]">
+            Draft prepared as qualitative investment memorandum. Does not contain price targets or valuation multiples. All figures subject to independent verification. Data current as of 2026.05.26. Not investment advice. Generated by Pitch Me Now.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('[data-tab-content]');
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        tabContents.forEach((c) => c.classList.toggle('active', c.dataset.tabContent === target));
+        window.scrollTo({ top: btn.closest('section').offsetTop - 100, behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>
