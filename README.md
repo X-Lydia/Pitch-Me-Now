@@ -96,16 +96,6 @@ A：可以。HTML 内容直接改（搜中文文本），样式都在 `<style>` 
 
 ---
 
-## 范例
+## Disclaimer
 
-| 公司 | 行业 | Live Demo |
-|------|------|-----------|
-| Tesla | EV / AI / Robotics | [Quick](https://pitch-me-now.vercel.app/examples/tesla.html) · [Full Memo](https://pitch-me-now.vercel.app/examples/tesla-full.html) |
-| NVIDIA | AI / GPU / Accelerated Computing | [Quick](https://pitch-me-now.vercel.app/examples/nvidia.html) · [Full Memo](https://pitch-me-now.vercel.app/examples/nvidia-full.html) |
-| 禾赛科技 | 自动驾驶 LiDAR | [Quick](https://pitch-me-now.vercel.app/examples/hesai.html) · [Full Memo](https://pitch-me-now.vercel.app/examples/hesai-full.html) |
-
----
-
-## License & Disclaimer
-
-MIT License. 本项目仅供学习与研究，不构成投资建议。AI 生成的分析有事实错误风险，决策前请独立核实。
+本项目仅供学习与研究，不构成投资建议。AI 生成的分析有事实错误风险，决策前请独立核实。
