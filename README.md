@@ -21,8 +21,8 @@
 1. **复制** [`pitch-me-now-prompt.md`](pitch-me-now-prompt.md) 全部内容
 2. **粘贴**到 [Claude.ai](https://claude.ai) / [ChatGPT.com](https://chatgpt.com) / [Perplexity](https://perplexity.ai) —— 任何带网络搜索的 AI 都行
 3. **追加一句**："请分析 [公司名]"，例如：
-   - `请分析 Anthropic`
    - `请分析 Stripe`
+   - `请分析 Databricks`
    - `请分析 BYD`
    - `请分析 商汤科技`
 

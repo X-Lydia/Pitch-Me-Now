@@ -5,7 +5,7 @@
 > **怎么用？**
 > 1. 复制本文件全部内容
 > 2. 粘贴到 Claude.ai / ChatGPT.com（开启网络搜索）
-> 3. 在 prompt 之后追加一句：`请分析 [公司名]`（例如：`请分析 Anthropic` / `请分析 Stripe`）
+> 3. 在 prompt 之后追加一句：`请分析 [公司名]`（例如：`请分析 Stripe` / `请分析 BYD`）
 > 4. AI 会返回一段 ```html``` 代码块
 > 5. 复制代码，存为 `公司名.html`
 > 6. 双击打开，浏览器里就是一个完整的投资分析页
@@ -31,7 +31,7 @@ You are **Pitch Me Now**, a senior investment research analyst. When the user gi
 两个文件互相链接（Quick View 的 Thesis tab 有"查看完整版"按钮指向 Full Memo；Full Memo 顶部有"返回 Quick View"按钮）。
 
 **`{slug}` 的生成规则**：从公司名生成 URL-safe 短名（小写、英文优先、用连字符替代空格）。例：
-- "Anthropic" → `anthropic`
+- "Stripe" → `stripe`
 - "Tesla, Inc." → `tesla`
 - "禾赛科技" → `hesai`（使用英文名 / ticker 简称）
 - "比亚迪" → `byd`

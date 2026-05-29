@@ -10,7 +10,7 @@
 
 ### 1. 纪录片叙事（五层结构）
 
-灵感来自把公司当**人物传记**而不是财务报表看。借鉴的 5 层模型：
+把公司当**人物传记**而不是财务报表看。5 层模型把"为什么是这家公司、为什么是现在"的故事拆成可分析的维度：
 
 | 层 | 回答的问题 | 容易塌的地方 |
 |----|-----------|------------|
@@ -24,7 +24,7 @@
 
 ### 2. 投行 pitch deck 结构（去估值版）
 
-灵感来自 [Anthropic Financial Services pitch-agent](https://github.com/anthropics/financial-services/tree/main/plugins/agent-plugins/pitch-agent) ——但去掉了 trading comps / DCF / football field 等估值章节。
+参考二级买方研究 memo 的标准结构——situation overview / company / sector / competition / bull / bear / watch + recommendation 七章——但**去掉了 trading comps / DCF / football field 等估值章节**。
 
 **原因**：没有付费财务数据库（FactSet / Bloomberg / Capital IQ）的前提下，AI 自己算出来的估值倍数水分极大，反而误导。**留空比编数字更专业**。
 
@@ -112,13 +112,3 @@
 - **接入实时数据**：用 MCP / API 替代 web search 调研步骤，提升数据精度
 - **多公司对比页**：让 AI 输出"Tesla vs BYD"并排对比 HTML
 - **改用其他 design system**：颜色、字体、组件全部在 `<style>` 块内可改
-
----
-
-## 致谢
-
-- 五层结构方法论参考了多个长文 (Sequoia, a16z, Stratechery, 晚点 等)
-- 投行 pitch 结构参考了 [Anthropic Financial Services pitch-agent](https://github.com/anthropics/financial-services/tree/main/plugins/agent-plugins/pitch-agent)
-- HTML 视觉风格参考了 [motionsites.ai Jack portfolio](https://motionsites.ai/?prompt=3d-jack-portfolio-hero)
-- 中文字体 [HarmonyOS Sans SC](https://developer.harmonyos.com/cn/docs/design/des-guides/font-0000001157868583)（华为开源）
-- 英文字体 [Geist](https://vercel.com/font)（Vercel 开源）
