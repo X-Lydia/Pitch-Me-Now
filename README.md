@@ -10,7 +10,7 @@
 |------|----------------------|----------------------|
 | Tesla | 🔗 [Live](https://pitch-me-now.vercel.app/examples/tesla.html) · [tesla.html](examples/tesla.html) | 🔗 [Live](https://pitch-me-now.vercel.app/examples/tesla-full.html) · [tesla-full.html](examples/tesla-full.html) |
 | NVIDIA | 🔗 [Live](https://pitch-me-now.vercel.app/examples/nvidia.html) · [nvidia.html](examples/nvidia.html) | 🔗 [Live](https://pitch-me-now.vercel.app/examples/nvidia-full.html) · [nvidia-full.html](examples/nvidia-full.html) |
-| 禾赛科技 | 🔗 [Live](https://pitch-me-now.vercel.app/examples/hesai.html) · [hesai.html](examples/hesai.html) | 🔗 [Live](https://pitch-me-now.vercel.app/examples/hesai-full.html) · [hesai-full.html](examples/hesai-full.html) |
+| Pop Mart 泡泡玛特 | 🔗 [Live](https://pitch-me-now.vercel.app/examples/popmart.html) · [popmart.html](examples/popmart.html) | 🔗 [Live](https://pitch-me-now.vercel.app/examples/popmart-full.html) · [popmart-full.html](examples/popmart-full.html) |
 
 或者下载 `.html` 文件**放在同一文件夹**，在浏览器里打开 Quick View，里面有"查看完整投资备忘录"按钮跳转到 Full Memo。
 

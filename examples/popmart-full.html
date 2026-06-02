@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POP MART · 完整投资备忘录 — Pitch Me Now</title>
+  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://chinese-fonts-cdn.deno.dev/packages/HarmonyOS_Sans_SC/dist/HarmonyOS_Sans_SC/result.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0c0c; --bg-card: #141417;
+      --border: rgba(215, 226, 234, 0.12); --border-strong: rgba(215, 226, 234, 0.22);
+      --text: #d7e2ea; --text-muted: rgba(215, 226, 234, 0.62); --text-faint: rgba(215, 226, 234, 0.35);
+      --bull: #00d27f; --bear: #ff5c5c; --warn: #ffb13a; --accent: #4dabf7;
+    }
+    html, body { background: var(--bg); color: var(--text); font-family: 'Geist', 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; -webkit-font-smoothing: antialiased; }
+    .font-cn { font-family: 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; letter-spacing: 0.005em; }
+    .font-mono { font-family: 'Geist Mono', monospace; }
+    .hero-heading { background: linear-gradient(180deg, #646973 0%, #bbccd7 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .grain::before { content: ''; position: fixed; inset: 0; pointer-events: none; opacity: 0.04; z-index: 100; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' /%3E%3C/svg%3E"); }
+    .prose-memo { font-family: 'HarmonyOS_Sans_SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; color: var(--text); line-height: 1.75; font-size: 16px; }
+    .prose-memo h2 { font-family: 'Geist', sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; font-size: clamp(2rem, 4vw, 3rem); margin-top: 5rem; margin-bottom: 2rem; background: linear-gradient(180deg, #646973 0%, #bbccd7 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+    .prose-memo h3 { font-family: 'HarmonyOS_Sans_SC', sans-serif; font-weight: 500; font-size: 1.4rem; color: var(--text); margin-top: 2.5rem; margin-bottom: 1rem; }
+    .prose-memo h4 { font-family: 'HarmonyOS_Sans_SC', sans-serif; font-weight: 500; font-size: 1.1rem; color: var(--text); margin-top: 1.5rem; margin-bottom: 0.75rem; }
+    .prose-memo p { color: var(--text-muted); margin: 1rem 0; }
+    .prose-memo strong { color: var(--text); font-weight: 600; }
+    .prose-memo em { color: var(--text); font-style: italic; }
+    .prose-memo ul, .prose-memo ol { color: var(--text-muted); padding-left: 1.5rem; margin: 1rem 0; }
+    .prose-memo ul li, .prose-memo ol li { margin: 0.5rem 0; }
+    .prose-memo ul { list-style-type: '· '; }
+    .prose-memo ol { list-style-type: decimal; }
+    .prose-memo blockquote { border-left: 3px solid var(--warn); padding: 1rem 1.5rem; background: rgba(255, 177, 58, 0.05); margin: 1.5rem 0; color: var(--text); border-radius: 0 8px 8px 0; }
+    .prose-memo blockquote p { color: var(--text); margin: 0; }
+    .prose-memo table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 14px; background: var(--bg-card); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+    .prose-memo th { background: rgba(215, 226, 234, 0.05); padding: 12px 16px; text-align: left; font-weight: 600; color: var(--text); border-bottom: 1px solid var(--border); font-family: 'Geist', sans-serif; }
+    .prose-memo td { padding: 10px 16px; border-bottom: 1px solid var(--border); color: var(--text-muted); vertical-align: top; }
+    .prose-memo td:first-child { color: var(--text); font-weight: 500; }
+    .prose-memo tr:last-child td { border-bottom: none; }
+    .prose-memo code { background: rgba(215, 226, 234, 0.08); padding: 2px 6px; border-radius: 4px; font-family: 'Geist Mono', monospace; font-size: 0.9em; color: var(--warn); }
+    .prose-memo hr { border: none; border-top: 1px solid var(--border); margin: 3rem 0; }
+    .prose-memo a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent); }
+    .prose-memo a:hover { border-bottom-style: solid; }
+    .toc-sticky { position: sticky; top: 2rem; }
+    .toc-item { display: block; padding: 8px 12px; color: var(--text-muted); font-size: 13px; border-left: 1px solid var(--border); transition: color 0.2s, border-color 0.2s; }
+    .toc-item:hover { color: var(--text); border-left-color: var(--text); }
+    .toc-item.active { color: var(--text); border-left-color: var(--accent); }
+    .callout-warn { background: rgba(255, 177, 58, 0.05); border: 1px solid rgba(255, 177, 58, 0.25); border-radius: 8px; padding: 12px 16px; margin: 1rem 0; font-size: 14px; color: var(--warn); }
+  </style>
+</head>
+<body class="grain">
+
+  <nav class="px-6 md:px-12 pt-6 md:pt-8 flex items-center justify-between">
+    <a href="#" class="text-sm font-medium tracking-wider uppercase text-[#d7e2ea]">PITCH ME NOW</a>
+    <a href="popmart.html" class="text-xs font-mono uppercase tracking-widest text-[var(--text-muted)] hover:text-[var(--text)] transition">
+      ← 返回 POP MART 概览
+    </a>
+  </nav>
+
+  <header class="px-6 md:px-12 pt-16 pb-12 border-b border-[var(--border)]">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="flex items-center gap-3 mb-6 font-mono text-xs tracking-wider text-[var(--text-faint)] flex-wrap">
+        <span class="px-3 py-1 border border-[var(--border)] rounded-full">HK : 09992</span>
+        <span>·</span>
+        <span>FULL MEMO</span>
+        <span>·</span>
+        <span>UPDATED 2026.06.01</span>
+      </div>
+      <h1 class="hero-heading font-black uppercase tracking-tight" style="font-size: clamp(2.5rem, 7vw, 5.5rem); line-height: 0.95;">
+        Pop Mart International<br />Investment Memorandum
+      </h1>
+      <p class="font-cn font-light text-[var(--text-muted)] mt-6 max-w-3xl text-lg">
+        完整文字版 · 按 7 章结构组织（Situation / Company / Sector / Competition / Bull / Bear / Watch）<br/>
+        <span class="text-[var(--text-faint)] text-sm">本备忘录不含估值定价。所有数字主观判断都可证伪。</span>
+      </p>
+    </div>
+  </header>
+
+  <main class="px-6 md:px-12 py-16">
+    <div class="max-w-[1400px] mx-auto grid lg:grid-cols-[240px_1fr] gap-12">
+
+      <aside class="hidden lg:block">
+        <div class="toc-sticky">
+          <div class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)] mb-4">Contents</div>
+          <nav class="space-y-px">
+            <a href="#s1" class="toc-item">1. Situation Overview</a>
+            <a href="#s2" class="toc-item">2. Company Deep Dive</a>
+            <a href="#s3" class="toc-item">3. Sector & Market</a>
+            <a href="#s4" class="toc-item">4. Competitive Positioning</a>
+            <a href="#s5" class="toc-item">5. Why Invest — Bull</a>
+            <a href="#s6" class="toc-item">6. Why Not — Bear</a>
+            <a href="#s7" class="toc-item">7. Watch & Recommendation</a>
+          </nav>
+        </div>
+      </aside>
+
+      <article class="prose-memo max-w-4xl">
+
+        <!-- Section 1 -->
+        <section id="s1">
+          <h2>1. Situation Overview</h2>
+          <div class="callout-warn font-cn">
+            <strong>Scope assumption</strong>：用户未提供具体 investment angle。本备忘录按"二级市场投资人的研究备忘录"撰写，受众假设为对中国消费 / IP 出海 / Z 世代主题有 thesis 的成长型基金投资人，时间窗口为 12-24 个月。
+          </div>
+
+          <h3>Trigger events（过去 12 个月，时间倒序）</h3>
+          <ul>
+            <li><strong>2026.03.20</strong>：FY25 业绩公布 —— 营收 ¥37.12B (+184.7%)、净利 ¥13.01B (+293%)、GM 72.1%——<strong>全部超预期</strong>，但 <strong>2026 增长指引仅 +20%</strong>。股价当日 -22.65%，市值单日蒸发 580 亿港元</li>
+            <li><strong>2025.末 - 2026.Q1</strong>：Labubu 二级市场价格从 ¥2800 跌至 ¥800（-70%）；"月影假面"等热门款单月跌 -43%——黄牛退潮信号</li>
+            <li><strong>2025.09</strong>：玩具业务营收超越 Disney + Bandai Namco，<strong>全球第二大玩具公司（仅次乐高）</strong></li>
+            <li><strong>2025.H1</strong>：半年营收 ¥137 亿——单半年超过 2024 全年；海外增速 +440%，单只薄荷色 Labubu 二级拍出 108 万元</li>
+            <li><strong>2024 全年</strong>：营收 ¥130.4 亿 (+107%)；Labubu 单 IP +727% 至 ¥30 亿，明星 Lisa / Beckham / Rihanna 等带货</li>
+          </ul>
+
+          <h3>核心问题（本备忘录回答）</h3>
+          <ol>
+            <li>2026 增长指引从 +185% 骤降至 +20%，是周期顶部信号还是管理层保守口径？</li>
+            <li>Labubu 占 38% 收入的集中度风险，能否通过 Skullpanda / Dimoo 等"第二梯队"IP 缓解？</li>
+            <li>海外营收 +292% 的爆发是结构性还是周期性？2026 高基数后能否维持 ≥ +50% 增速？</li>
+            <li>100x P/E 是按"IP 平台"定价 vs 玩具公司基准 15-25x，估值身份认同会如何收敛？</li>
+            <li>二级市场降温（¥2800 → ¥800）与 Pop Mart 财报数据的 disconnect 能持续多久？</li>
+          </ol>
+        </section>
+
+        <!-- Section 2 -->
+        <section id="s2">
+          <h2>2. Company Deep Dive</h2>
+
+          <h3>2.1 Business Description</h3>
+          <p>
+            Pop Mart（泡泡玛特，<strong>HK: 09992</strong>）是全球第二大玩具集团（仅次于乐高），主营<strong>艺术家潮玩 IP + 盲盒分销</strong>。签约 200+ 全球艺术家，运营 200+ IP，其中 Labubu / Molly / Dimoo / Skullpanda 等头部 IP 占主要收入。通过 <strong>700+ 实体店 + 2,597 个 Robo Shop 自动售卖机</strong>覆盖 100+ 国家。
+          </p>
+          <p>
+            商业模式本质是<strong>"艺术家赛马 + 盲盒制造惊喜 + 二级市场放大溢价"</strong>。定位上，王宁的叙事锚正从"中国潮玩龙头"切换到"<strong>全球 IP 平台 / 中国版 Disney</strong>"——这种叙事重定位决定了估值能否维持 100x P/E。
+          </p>
+
+          <h3>2.2 Products & Technology</h3>
+          <table>
+            <thead><tr><th>产品线</th><th>状态</th><th>战略地位</th></tr></thead>
+            <tbody>
+              <tr><td>Labubu / THE MONSTERS</td><td>主力 IP，FY25 营收 ¥14.2B（+726% YoY）</td><td><strong>现金流核心</strong>，占总收入 38%</td></tr>
+              <tr><td>Molly</td><td>公司第一个明星 IP，2016 起</td><td>稳定基本盘，<strong>艺术家联名形象代表</strong></td></tr>
+              <tr><td>Skullpanda</td><td>第二梯队 IP，FY25 营收 ¥3-5B [est.]</td><td>IP 矩阵分散化关键</td></tr>
+              <tr><td>Dimoo</td><td>第二梯队 IP</td><td>同上</td></tr>
+              <tr><td>Crybaby / Hirono / PUCKY</td><td>新晋 / 长尾 IP（2026.Q1 PUCKY Knock Knock 系列爆款）</td><td>赛马机制下的次梯队储备</td></tr>
+              <tr><td>毛绒品类</td><td>2025 首次成为收入支柱（Labubu 毛绒挂件爆火）</td><td><strong>品类扩张证据</strong></td></tr>
+              <tr><td>主题乐园 / 内容</td><td>北京、上海有限规模运营</td><td>试探"中国版 Disney"路径，pre-revenue 阶段</td></tr>
+            </tbody>
+          </table>
+
+          <h4>技术路线核心差异（vs 同业）</h4>
+          <ul>
+            <li><strong>"赛马机制"IP 孵化</strong>：签 200+ 全球艺术家，新 IP 从概念到上市 3-6 个月，成本几百万 RMB——比传统动画公司快 10 倍，便宜 100 倍</li>
+            <li><strong>盲盒 + 二级市场放大</strong>：黄牛溢价 + 隐藏款机制让每款产品自带营销，<strong>二级市场反过来成为 Pop Mart 的实时市场反馈系统</strong>（可观察 Labubu 二级价是用户兴趣的领先指标）</li>
+            <li><strong>Robo Shop 自动售卖机模型</strong>：低成本高效率分销，特别适合海外渠道扩张——18 国部署、Lego 也没做到</li>
+          </ul>
+
+          <h3>2.3 Business Model</h3>
+          <p>
+            <strong>收入来源</strong>：
+          </p>
+          <ul>
+            <li><strong>盲盒 / 潮玩销售</strong>（~85% 收入）：单价 ¥69-99 入门盲盒、¥299-2999 限量款；通过直营店 + Robo Shop + 电商 + 经销商 4 个渠道</li>
+            <li><strong>毛绒玩具</strong>（FY25 首次成为重要支柱）：Labubu 毛绒挂件爆火带动品类突破</li>
+            <li><strong>主题乐园 / 联名授权 / 内容</strong>（小规模）：策略性扩张</li>
+          </ul>
+          <h4>Unit economics（毛利率分析）</h4>
+          <ul>
+            <li>FY25 GM <strong>72.1%</strong>（+5.3pp YoY）——消费品行业稀有</li>
+            <li>对比乐高（私有，~70%）/ Bandai 玩具部门（~30%）/ Miniso（~32%）/ Hasbro（~50%）</li>
+            <li>NI margin ~35%（远高于消费品行业平均 8-15%）</li>
+          </ul>
+
+          <h3>2.4 Customer Base</h3>
+          <ul>
+            <li><strong>客户画像</strong>：18-35 岁年轻消费者为主，女性占多数。注册会员超 1 亿（2026.02 王宁披露）</li>
+            <li><strong>地理分布</strong>：FY25 中国 56% + 海外 44%。海外细分：亚太 22% / 美洲 18% / 欧洲及其他 4%</li>
+            <li><strong>渠道结构</strong>：实体店为主（自营 + 加盟）、Robo Shop 自动售卖机、电商、线下经销商</li>
+            <li><strong>客户粘性</strong>：盲盒的"开盒成瘾"+ 收藏完整性诉求 + 隐藏款追求——形成高复购</li>
+          </ul>
+
+          <h3>2.5 Operating Metrics</h3>
+          <table>
+            <thead><tr><th>Metric</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>YoY</th></tr></thead>
+            <tbody>
+              <tr><td>Revenue (RMB B)</td><td>6.30</td><td>13.04</td><td><strong>37.12</strong></td><td><strong>+184.7%</strong></td></tr>
+              <tr><td>Gross Margin</td><td>61.3% [est.]</td><td>66.8% [est.]</td><td><strong>72.1%</strong></td><td>+5.3pp</td></tr>
+              <tr><td>Net Income (RMB B)</td><td>1.08 [est.]</td><td>3.31</td><td><strong>13.01</strong></td><td><strong>+293%</strong></td></tr>
+              <tr><td>Adj Net Income (RMB B)</td><td>n/a [unverified]</td><td>3.40 [est.]</td><td><strong>13.08</strong></td><td>+284.5%</td></tr>
+              <tr><td>NI Margin</td><td>17%</td><td>25%</td><td><strong>35%</strong></td><td>+1000bps</td></tr>
+              <tr><td>Stores (Self-operated)</td><td>363</td><td>~480 [est.]</td><td><strong>~700</strong></td><td>+45%</td></tr>
+              <tr><td>Robo Shops</td><td>2,190</td><td>~2,400 [est.]</td><td><strong>2,597</strong></td><td>+8%</td></tr>
+              <tr><td>Overseas Revenue (RMB B)</td><td>1.07</td><td>5.07</td><td><strong>16.27</strong></td><td><strong>+292%</strong></td></tr>
+            </tbody>
+          </table>
+          <div class="callout-warn">⚠️ <strong>Data gap</strong>：FY23 Net Income 和 FY24 Adj Net Income 精确数据需查 9992.HK 年报披露。FY23 数据 [est.] 项基于公开新闻摘要推断。</div>
+
+          <h4>Labubu / 关键 IP 拆分</h4>
+          <table>
+            <thead><tr><th>IP</th><th>FY24 Rev (RMB B)</th><th>FY25 Rev (RMB B)</th><th>占比 FY25</th></tr></thead>
+            <tbody>
+              <tr><td>Labubu / THE MONSTERS</td><td>3.04</td><td><strong>14.16</strong></td><td><strong>38.1%</strong></td></tr>
+              <tr><td>Molly</td><td>~2.0 [est.]</td><td>~4 [est.]</td><td>~11%</td></tr>
+              <tr><td>Skullpanda</td><td>~1.5 [est.]</td><td>~3-5 [est.]</td><td>~8-13%</td></tr>
+              <tr><td>Dimoo</td><td>~1.0 [est.]</td><td>~2-3 [est.]</td><td>~5-8%</td></tr>
+              <tr><td>其他 + 长尾</td><td>~5.5</td><td>~13-15</td><td>~30-40%</td></tr>
+            </tbody>
+          </table>
+
+          <h3>2.6 Capital Structure & Ownership</h3>
+          <ul>
+            <li><strong>HKEX 上市</strong>：2020.12.11，9992.HK，招股价 HKD 38.5，首日 +79%</li>
+            <li><strong>Cash + investments</strong>：~HKD 20-30B [est.]，强现金流 + 持续回购</li>
+            <li><strong>Total debt</strong>：极低 [unverified specific]</li>
+            <li><strong>股本结构</strong>：单层股，Cayman 注册，VIE 架构</li>
+            <li><strong>主要股东</strong>：王宁 + 家族 / 一致行动人 ~49% 控股；早期 VC：红杉、华泰、ZWC、华金资本等</li>
+            <li><strong>资本回报</strong>：2026 启动股票回购（"回购潮"中)</li>
+          </ul>
+
+          <h3>2.7 Corporate Timeline</h3>
+          <table>
+            <thead><tr><th>时间</th><th>事件</th></tr></thead>
+            <tbody>
+              <tr><td>1987</td><td>王宁生于河南新乡，2009 年毕业于郑州大学西亚斯学院广告系</td></tr>
+              <tr><td>2009</td><td>短暂任职新浪（Sina）</td></tr>
+              <tr><td>2010.11</td><td>北京中关村 EC Mall 开第一家 Pop Mart 店，初期什么都卖</td></tr>
+              <tr><td>2015-16</td><td><strong>战略转向</strong>：遇见香港艺术家 Kenny Wong，砍掉所有杂货 SKU 单押 Molly 潮玩</td></tr>
+              <tr><td>2016</td><td>独家签约 Molly IP</td></tr>
+              <tr><td>2017</td><td>引入日本扭蛋式盲盒机制，潮玩 + 盲盒飞轮第一次跑通</td></tr>
+              <tr><td>2019</td><td>独家签下香港艺术家 Kasing Lung 的 THE MONSTERS 系列（含 Labubu）</td></tr>
+              <tr><td>2020.12</td><td><strong>HKEX IPO（9992.HK）</strong>，招股价 HKD 38.5，首日 +79%，市值破 HKD 1000 亿</td></tr>
+              <tr><td>2021</td><td>营收 ¥4.5B (+78%)，国内龙头确立</td></tr>
+              <tr><td>2022</td><td><strong>COVID 寒冬</strong>：营收增速腰斩至 +2.8%，股价 HKD 107 → 12 (-89%)</td></tr>
+              <tr><td>2023</td><td>恢复期，营收 ¥6.3B (+36.5%)</td></tr>
+              <tr><td>2024</td><td><strong>Labubu 病毒式爆发</strong>：营收翻倍至 ¥13B，Lisa / Beckham / Rihanna 等明星带货</td></tr>
+              <tr><td>2025.H1</td><td>半年营收超 2024 全年；单只 Labubu 二级 ¥108 万</td></tr>
+              <tr><td>2025.09</td><td>玩具业务超越 Disney / Bandai，<strong>全球第二（次于乐高）</strong></td></tr>
+              <tr><td>2025.末</td><td><strong>二级市场降温</strong>：Labubu 价格 ¥2800 → ¥800</td></tr>
+              <tr><td>2026.03</td><td>FY25 业绩超预期但 2026 指引仅 +20%，股价 -22%</td></tr>
+            </tbody>
+          </table>
+
+          <h3>2.8 Founder / CEO 的核心 mental model</h3>
+          <p>王宁在过去 18 个月反复说三件事：</p>
+          <blockquote>
+            <p>"<strong>成为世界的</strong>泡泡玛特。"</p>
+          </blockquote>
+          <p>—— 王宁，新华网专访 2025.07。这是他的<strong>叙事重定位</strong>：从"中国潮玩龙头"切换到"全球 IP 平台"。这种重定位决定了 100x P/E 的支撑还是回归玩具公司基准。</p>
+
+          <blockquote>
+            <p>"<strong>无用才是真正的永恒。</strong>"</p>
+          </blockquote>
+          <p>—— 王宁，前瞻经济学人 2025.06。这是他的<strong>哲学锚</strong>：把潮玩定义为"成年人合法的无意义消费"——这种艺术哲学和商业敏感的混合，是同业难复制的稀缺资产。</p>
+
+          <blockquote>
+            <p>"2026 年要努力做到<strong>不低于 20%</strong> 的增长速度。"</p>
+          </blockquote>
+          <p>—— 王宁，FY25 业绩会 2026.03。这是他的<strong>执行预期管理</strong>：从 +185% 主动降到 +20%，要么是保守口径（埋伏 beat），要么是真实信号（红利已消化）。市场目前在用脚投票相信后者。</p>
+
+          <p><strong>解读</strong>：王宁的关键能力不是设计、不是营销，是<strong>"敢于砍掉一切只留一条线"的决断</strong>——2015 砍 SKU 押 Molly、2019 押 Labubu、2024 押海外都是这种决断的体现。15 年没踩过致命错误本身就是稀缺资产。但当下面对的考验和前两次（COVID + 摸索期）同源：单点集中度过高。</p>
+        </section>
+
+        <!-- Section 3 -->
+        <section id="s3">
+          <h2>3. Sector & Market Context</h2>
+
+          <h3>3.1 TAM & Growth</h3>
+          <table>
+            <thead><tr><th>市场</th><th>当前规模 (2024-25)</th><th>2030-32F</th><th>CAGR</th><th>来源</th></tr></thead>
+            <tbody>
+              <tr><td>全球盲盒 / 收藏品市场</td><td>$13.5B (2024)</td><td>$31B (2032)</td><td>~9% / 5.5%</td><td>Verified Market Research 2025</td></tr>
+              <tr><td>全球玩具市场（整体）</td><td>~$110B</td><td>~$160B</td><td>~4-5%</td><td>NPD / Statista 2025</td></tr>
+              <tr><td>全球设计师玩具 / 潮玩</td><td>$3-5B [est.]</td><td>$15-20B [est.]</td><td>~15-20%</td><td>行业估算（Pop Mart 自身披露）</td></tr>
+              <tr><td>中国 Z 世代非必需消费</td><td>~$200B (2024)</td><td>~$350B</td><td>~10-12%</td><td>麦肯锡 / 艾瑞 2024</td></tr>
+            </tbody>
+          </table>
+          <div class="callout-warn"><strong>TAM hype caveat</strong>：王宁口径的"潮玩市场" TAM 是把 Pop Mart 定位为"中国版 Disney"——但 Disney 全球消费品业务 ~$50B/年（含影视 IP + 主题乐园 + 内容），<strong>Pop Mart 把潮玩 TAM 扩展到这个量级需要至少 10 年</strong>。短期内现实的 TAM 是"全球设计师潮玩 + 收藏品"，Pop Mart 已占其中 60-70%。</div>
+
+          <h3>3.2 Industry Structure</h3>
+          <ul>
+            <li><strong>玩具行业整体集中度极低</strong>：乐高 ~10% 全球份额、Bandai ~6%、Hasbro / Mattel 各 ~5%。Pop Mart 2025 跻身全球第二是"按收入"而非"按品类份额"——主要因为单价高 + 高增长</li>
+            <li><strong>潮玩 / 设计师玩具细分</strong>：Pop Mart 占 60-70%，第二梯队是 52TOYS（中国，私有）、Top Toy（Miniso 子品牌）、Sonny Angel（Dreams Inc. 日本）</li>
+            <li><strong>价值链位置</strong>：Pop Mart 同时做 IP 孵化（艺术家签约）+ 产品设计 + 制造（外包代工）+ 全渠道分销——纵向整合最深</li>
+            <li><strong>地理分布</strong>：FY25 中国 56% + 海外 44%。中国市场已较成熟，未来增长引擎主要在海外</li>
+          </ul>
+
+          <h3>3.3 Key Trends</h3>
+          <table>
+            <thead><tr><th>Trend</th><th>方向</th><th>影响</th></tr></thead>
+            <tbody>
+              <tr><td>中国 Z 世代消费上行（收入增长 + 文化自信）</td><td><strong>Tailwind</strong></td><td>核心客群消费能力提升</td></tr>
+              <tr><td>中国软实力 / 文化出海（TikTok、Labubu、网文等）</td><td><strong>Tailwind</strong></td><td>海外市场扩张窗口</td></tr>
+              <tr><td>明星带货 / 社交媒体传播（Lisa、Beckham、Rihanna）</td><td><strong>Tailwind</strong></td><td>低成本全球营销，但难持续</td></tr>
+              <tr><td>盲盒经济监管压力（多国讨论盲盒 = 赌博）</td><td><strong>Headwind</strong></td><td>潜在监管风险，中国已限未成年人</td></tr>
+              <tr><td>仿冒品产业链成熟</td><td><strong>Headwind</strong></td><td>品牌价值稀释，特别在新兴市场</td></tr>
+              <tr><td>中国宏观经济 / 消费降级</td><td><strong>Headwind</strong></td><td>非必需消费首先受冲击</td></tr>
+            </tbody>
+          </table>
+
+          <h3>3.4 Disruption Vectors</h3>
+          <ul>
+            <li><strong>新潮玩品牌 / 跨界竞争</strong>：Miniso（Top Toy）、52TOYS、奥飞娱乐等中国对手 + Funko、Sonny Angel 等海外玩家——同业越来越多——<strong>时间窗口：2-3 年内</strong></li>
+            <li><strong>Z 世代消费偏好迁移</strong>：从实物收藏向数字收藏品（NFT / 虚拟物品 / 游戏皮肤）迁移可能侵蚀 Pop Mart 的青年市场——<strong>时间窗口：3-5 年</strong></li>
+            <li><strong>监管打击盲盒模式</strong>：各国对"盲盒 = 未成年赌博"的法规已开始（中国 2022 已限制 8 岁以下、上海 2022 起对成年人盲盒也有审查），未来扩散到其他市场风险高——<strong>时间窗口：1-3 年</strong></li>
+            <li><strong>Lego 反攻 IP 潮玩市场</strong>：乐高 2024 起加大与 IP 合作（漫威、星战、Friends），同样目标 Z 世代——<strong>时间窗口：已开始</strong></li>
+          </ul>
+        </section>
+
+        <!-- Section 4 -->
+        <section id="s4">
+          <h2>4. Competitive Positioning</h2>
+
+          <h3>4.1 Peer Set Table</h3>
+          <table>
+            <thead><tr><th>Company</th><th>Ticker</th><th>Rev LTM</th><th>YoY</th><th>GM</th><th>盈利</th><th>差异化</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Pop Mart（Target）</strong></td><td>9992.HK</td><td><strong>¥37.1B</strong></td><td><strong>+184.7%</strong></td><td><strong>72.1%</strong></td><td>Highly Profitable</td><td>艺术家 IP + 盲盒 + 全球分销</td></tr>
+              <tr><td>Lego (private)</td><td>—</td><td>~$10.5B</td><td>+13%</td><td>~70%</td><td>Highly Profitable</td><td>全球玩具 #1，自有 IP + 授权 IP 混合</td></tr>
+              <tr><td>Bandai Namco</td><td>7832.T</td><td>~$7B</td><td>+10%</td><td>~30%</td><td>Profitable</td><td>玩具 + 游戏 + 动画 + IP，万代鹰</td></tr>
+              <tr><td>Hasbro</td><td>HAS</td><td>~$4.5B</td><td>declining</td><td>~50%</td><td>Marginal</td><td>传统大型玩具，依赖 D&D / Magic IP</td></tr>
+              <tr><td>Mattel</td><td>MAT</td><td>~$5.4B</td><td>flat</td><td>~50%</td><td>Profitable</td><td>Barbie + Hot Wheels + Fisher-Price</td></tr>
+              <tr><td>Miniso</td><td>MNSO</td><td>~$2.5B</td><td>+25%</td><td>~45%</td><td>Profitable</td><td>大众零售 + 盲盒/IP 收藏品（Top Toy 子品牌直接对标）</td></tr>
+              <tr><td>Funko</td><td>FNKO</td><td>~$1B</td><td>declining</td><td>~30%</td><td>Marginal</td><td>授权 IP 公仔（Pop! 系列），影视周边</td></tr>
+              <tr><td>52TOYS（中国）</td><td>—</td><td>~¥800M [est.]</td><td>growing</td><td>n/a</td><td>n/a</td><td>中国第二大潮玩，私有</td></tr>
+            </tbody>
+          </table>
+          <div class="callout-warn">⚠️ <strong>Data gap</strong>：Lego 是私有公司，估算来自 2024 年报；Hasbro / Mattel / Funko 数据为最近 4 个季度 LTM 估算，正式 pitch 应核对 10-K 原文。</div>
+
+          <h3>4.2 Competitive Dynamics</h3>
+          <p>
+            Pop Mart 在<strong>"艺术家潮玩 + 盲盒"细分赛道处于绝对主导地位</strong>（份额 60-70%）。第二梯队（52TOYS、Top Toy、Sonny Angel）合计仅 ~20%。这种结构在 5 年内难有挑战者，因为：
+          </p>
+          <ul>
+            <li><strong>艺术家网络</strong>：200+ 签约艺术家是 10 年积累，新进入者难快速复制</li>
+            <li><strong>分销基础设施</strong>：700+ 实体店 + 2,597 个 Robo Shop 是重资产，进入门槛高</li>
+            <li><strong>数据反馈循环</strong>：盲盒销量 + 二级市场价格反过来指导新 IP 投入，是真正的数据驱动 IP 孵化平台</li>
+          </ul>
+          <p>
+            <strong>但 Pop Mart 在"广义玩具市场"还是追赶者</strong>：
+          </p>
+          <ul>
+            <li>对 Lego：Lego 在 6-12 岁市场依然主导，Pop Mart 主攻成人潮玩。短期不直接冲突</li>
+            <li>对 Bandai：Bandai 有完整 IP 矩阵（高达、口袋妖怪、火影）+ 动画 + 游戏闭环，Pop Mart 只有"无故事"IP，难以做内容延伸</li>
+            <li>对 Disney：Disney IP 有 100 年历史，Labubu 才 6 年——长期价值未被时间验证</li>
+          </ul>
+
+          <h3>4.3 Moat Assessment</h3>
+          <table>
+            <thead><tr><th>护城河类型</th><th>当前评估</th><th>5 年视角</th></tr></thead>
+            <tbody>
+              <tr><td><strong>艺术家网络（200+ 签约）</strong></td><td>工程型护城河，10 年积累难复制</td><td>维持，但需持续投入维护关系</td></tr>
+              <tr><td><strong>赛马机制（数据驱动 IP 选拔）</strong></td><td>工程型 + 系统型护城河</td><td>维持，海外数据相对薄弱是短板</td></tr>
+              <tr><td><strong>盲盒 + 二级市场飞轮</strong></td><td>商业模式护城河</td><td><strong>变浅</strong>——可复制（Miniso 等已模仿）</td></tr>
+              <tr><td><strong>Robo Shop 全球分销</strong></td><td>规模型护城河</td><td>维持，但海外渠道仍需教育</td></tr>
+              <tr><td><strong>品牌 / 王宁个人品牌</strong></td><td>分发型护城河</td><td>维持，但仿冒品稀释中</td></tr>
+            </tbody>
+          </table>
+          <p><strong>关键问题——护城河有多宽？</strong> 复制 Pop Mart 的能力需要：<strong>10 年时间 + ¥10-20B 资本 + 系统性艺术家关系</strong>。这道护城河深，但<strong>关键风险是"IP 本身的周期性"——艺术家网络再大，也无法保证 IP 永远火</strong>。Labubu 之后能不能孵化下一个 Labubu 量级 IP 是终极考验。</p>
+        </section>
+
+        <!-- Section 5 -->
+        <section id="s5">
+          <h2>5. Why Invest — Bull Case</h2>
+
+          <h3>Thesis #1 — 全球第二大玩具集团地位刚刚确立，护城河深度还在加固</h3>
+          <ul>
+            <li><strong>论点</strong>：2025.09 营收超越 Disney 玩具业务 + Bandai Namco，仅次于乐高。这不是一次性现象，是从 2010 一家店到 2025 全球第二的 15 年累积。FY25 营收 ¥37.1B (+185%)、GM 72.1%、全球 700+ 门店、100+ 国家——结构性优势已成型</li>
+            <li><strong>依据</strong>：（i）2025.09 全球玩具排名 #2；（ii）FY25 GM 72.1% 远高于行业；（iii）海外营收 ¥16.3B (+292%) 还在加速</li>
+            <li><strong>结构性 / 催化剂</strong>：结构性 ——5+ 年增长曲线</li>
+            <li><strong>可证伪条件</strong>：如果 FY26 营收增长 < +20%（即 < ¥44.5B），"高速增长 + 全球化"叙事破裂</li>
+            <li><strong>验证信号</strong>：每季营收 YoY、海外占比、净利率走势</li>
+          </ul>
+
+          <h3>Thesis #2 — "赛马机制"IP 平台模式比单 IP 公司更抗周期</h3>
+          <ul>
+            <li><strong>论点</strong>：200+ 签约艺术家、数据驱动选拔——单个 IP 失效不影响平台。Skullpanda / Dimoo / Molly / Crybaby 等"第二梯队"IP 各自数十亿收入级别。这套体系是真正的工程型护城河</li>
+            <li><strong>依据</strong>：（i）200+ 签约艺术家；（ii）至少 4 个 IP 营收破 ¥10B（包括 Labubu）；（iii）新 IP 上市周期 3-6 个月，比 Disney/Bandai 快 10 倍</li>
+            <li><strong>结构性 / 催化剂</strong>：结构性 ——3-5 年级别叙事</li>
+            <li><strong>可证伪条件</strong>：如果 2026-27 末，Labubu 之外的所有 IP 营收增速均 < +20%，"赛马机制有效性"叙事失效</li>
+          </ul>
+
+          <h3>Thesis #3 — 海外市场仍处早期，未来 5 年潜力空间巨大</h3>
+          <ul>
+            <li><strong>论点</strong>：2024 海外仅 39%，2025 升至 44%，2030 共识可达 60-70%。美洲 +748% / 欧洲 +506% / 东南亚 +619% 的增速来自结构性触达扩张，不是一次性现象——Robo Shop 渠道、明星带货、社媒病毒效应共同驱动</li>
+            <li><strong>依据</strong>：（i）海外 ¥16.3B (+292%)；（ii）Robo Shop 18 国 + 2,597 台；（iii）注册会员超 1 亿</li>
+            <li><strong>结构性 / 催化剂</strong>：结构性</li>
+            <li><strong>可证伪条件</strong>：如果 2026 海外增速 < +50%（vs FY25 +292%），全球化叙事打折</li>
+          </ul>
+
+          <h3>Thesis #4 — 毛利率 72% 是消费品行业稀有水平，护城河量化指标</h3>
+          <ul>
+            <li><strong>论点</strong>：FY25 GM 72.1% 远高于乐高（~70%）、孩之宝（~50%）、奥飞娱乐（~40%）、Miniso（~32%）。这种毛利率源于自营渠道占比高 + IP 议价权 + 制造规模化——三重红利在 5 年内难被竞争对手追平</li>
+            <li><strong>依据</strong>：（i）FY25 GM 72.1%（+5.3pp YoY）；（ii）NI margin ~35%；（iii）海外自营 GM > 国内</li>
+            <li><strong>结构性 / 催化剂</strong>：结构性</li>
+            <li><strong>可证伪条件</strong>：如果 2026 全年 GM < 65%</li>
+          </ul>
+
+          <h3>Thesis #5 — 王宁 + 团队 15 年没踩过致命错误，决策一致性是稀缺资产</h3>
+          <ul>
+            <li><strong>论点</strong>：从 2010 单店到 2025 全球第二玩具公司——2016 砍 SKU、2019 收 Labubu、2020 IPO、2024 出海加速——每个转折都成功。这种 15 年级的决策一致性，本身就是估值溢价的来源（参考马斯克之于 Tesla / 黄仁勋之于 NVIDIA）</li>
+            <li><strong>依据</strong>：（i）4 次重大决策全成功；（ii）王宁 39 岁仍 CEO，团队稳定；（iii）COVID 寒冬后快速重启增长</li>
+            <li><strong>结构性 / 催化剂</strong>：结构性</li>
+            <li><strong>可证伪条件</strong>：如果连续 2 季业绩 miss 共识 > 5%，或核心管理层离职</li>
+          </ul>
+        </section>
+
+        <!-- Section 6 -->
+        <section id="s6">
+          <h2>6. Why Not Invest — Bear Case & Risks</h2>
+
+          <h3>Bear Thesis #1 — Labubu 占 38% 收入，单 IP 集中度风险极高</h3>
+          <ul>
+            <li><strong>论点</strong>：Labubu 占比从 2024 的 23% 升至 2025 的 38%——集中度反而在恶化。一旦热度回落，营收回撤压力巨大。二级市场 ¥2800 → ¥800 已经在给出明确信号</li>
+            <li><strong>依据</strong>：（i）Labubu 占比 23% → 38% YoY；（ii）二级价 ¥2800 → ¥800 (-70%)；（iii）"月影假面"等热门款单月跌 -43%</li>
+            <li><strong>触发条件</strong>：如果 Labubu 占比超 45%，或 Labubu 月度 GMV YoY 转负</li>
+            <li><strong>缓释因素</strong>：<strong>部分缓释</strong>（赛马机制 + 200+ 艺术家备选）</li>
+          </ul>
+
+          <h3>Bear Thesis #2 — 2026 指引从 +185% 骤降至 +20%，市场重新定价中</h3>
+          <ul>
+            <li><strong>论点</strong>：这种增长断崖式回落是估值重估的核心触发器。FY25 业绩公布当日股价 -22%，市值蒸发 580 亿港元——市场已经在用脚投票"高速增长故事讲完了"。指引 +20% 还可能被高估，因为高基数效应</li>
+            <li><strong>依据</strong>：（i）2026 指引 +20%（vs FY25 +185%）；（ii）业绩日 -22%，580 亿港元蒸发；（iii）卖方研究 2026 共识下修</li>
+            <li><strong>触发条件</strong>：如果 2026 实际增长 < +15%</li>
+            <li><strong>缓释因素</strong>：<strong>无明显缓释</strong>——除非新 IP 突破或海外加速</li>
+          </ul>
+
+          <h3>Bear Thesis #3 — 100x P/E 按 IP 平台定价，玩具公司基准是 15-25x</h3>
+          <ul>
+            <li><strong>论点</strong>：估值倍数若回归玩具公司水平，下行空间巨大。Hasbro ~14x P/E、Mattel ~12x P/E、Bandai ~18x P/E——Pop Mart 100x 是按"中国 Disney"定价的，但 Disney 自己 P/E 只有 ~30x</li>
+            <li><strong>依据</strong>：（i）Pop Mart P/E ~100x；（ii）同业平均 15-25x；（iii）IP 平台估值 vs 玩具公司估值的身份认同悬而未决</li>
+            <li><strong>触发条件</strong>：如果主流卖方下调评级 / 国际机构降目标价</li>
+            <li><strong>缓释因素</strong>：<strong>无明显缓释</strong>——估值水平本身就是 thesis 风险</li>
+          </ul>
+
+          <h3>Bear Thesis #4 — 仿冒品泛滥 + 二级市场冷却双重打击品牌价值</h3>
+          <ul>
+            <li><strong>论点</strong>：仿冒货已是产业链常态（义乌、东莞等地大规模仿造）——海关查获数万件假货只是冰山。二级冷却显示收藏价值在缩水：从 5-10x 溢价降至 1-2x，"开盒搏一搏"心智正在弱化</li>
+            <li><strong>依据</strong>：（i）仿冒已成产业链；（ii）二级溢价 5-10x → 1-2x；（iii）Pop Mart 正在升级防伪码系统（事后补救）</li>
+            <li><strong>触发条件</strong>：如果主力产品二级价倒挂（< 一级零售价）</li>
+            <li><strong>缓释因素</strong>：<strong>部分缓释</strong>（防伪 + 海关合作）</li>
+          </ul>
+
+          <h3>Bear Thesis #5 — 中国宏观经济疲软 + Z 世代消费降级双重压力</h3>
+          <ul>
+            <li><strong>论点</strong>：Pop Mart 高度依赖年轻人非必需品消费，宏观下行直接打击。FY25 中国 +135% 但基数从 COVID 低位反弹放大；可比快消品（奈雪、瑞幸、海伦司等）已先行下行——"反弹后回落"的剧本经常发生</li>
+            <li><strong>依据</strong>：（i）中国增速 +135% 含 COVID 反弹效应；（ii）同业奈雪、瑞幸等已下行；（iii）中国青年失业率高位（虽近期有所改善）</li>
+            <li><strong>触发条件</strong>：如果中国大陆同店增长 < +10%</li>
+            <li><strong>缓释因素</strong>：<strong>部分缓释</strong>（海外占比上升降低对中国宏观敞口）</li>
+          </ul>
+
+          <h3>Bear Thesis #6 — 盲盒模式监管打压风险（特别是海外）</h3>
+          <ul>
+            <li><strong>论点</strong>："盲盒 = 未成年赌博"的讨论已在中国 + 美国 + 欧盟开始。中国 2022 限制 8 岁以下盲盒消费，上海 2022 起对成年人盲盒也有审查。若海外市场（特别是欧盟）出台类似法规，Pop Mart 全球化叙事直接受挫</li>
+            <li><strong>依据</strong>：（i）中国已有限制；（ii）美国/欧盟监管讨论中；（iii）盲盒 + 心理成瘾的批评声音增多</li>
+            <li><strong>触发条件</strong>：欧盟或美国任一州出台盲盒销售限制</li>
+            <li><strong>缓释因素</strong>：<strong>部分缓释</strong>（公司可调整商业模式，如"明盒" / "可选购买"机制）</li>
+          </ul>
+
+          <h3>6.2 Risk Matrix</h3>
+          <table>
+            <thead><tr><th>Category</th><th>Risk</th><th>Prob</th><th>Impact</th><th>Mitigant</th></tr></thead>
+            <tbody>
+              <tr><td>业务 / 运营</td><td>Labubu 单 IP 集中度过高</td><td><strong>H</strong></td><td><strong>H</strong></td><td>赛马机制 + 200+ IP 备选 — <strong>部分缓释</strong></td></tr>
+              <tr><td>业务 / 运营</td><td>新 IP 孵化失败（无 Labubu 接班）</td><td>M</td><td><strong>H</strong></td><td>持续艺术家签约 — <strong>部分缓释</strong></td></tr>
+              <tr><td>业务 / 运营</td><td>海外增长降速（高基数）</td><td>M</td><td>M</td><td>Robo Shop 渠道铺垫 — <strong>部分缓释</strong></td></tr>
+              <tr><td>业务 / 运营</td><td>二级市场崩盘传导一级销售</td><td>M</td><td><strong>H</strong></td><td><strong>无明显缓释</strong></td></tr>
+              <tr><td>监管 / 政策</td><td>盲盒模式被定性为赌博性消费</td><td>M</td><td><strong>H</strong></td><td>商业模式可调整 — <strong>部分缓释</strong></td></tr>
+              <tr><td>监管 / 政策</td><td>中国 / 海外 IP 版权纠纷</td><td>L</td><td>M</td><td>艺术家独家签约 — <strong>有效缓释</strong></td></tr>
+              <tr><td>财务 / 资本</td><td>FY25 高基数下营收负增长</td><td>L</td><td><strong>H</strong></td><td>2026 +20% 指引提供下限 — <strong>部分缓释</strong></td></tr>
+              <tr><td>竞争 / 颠覆</td><td>Miniso Top Toy + 52TOYS 等同业追赶</td><td>M</td><td>M</td><td>艺术家网络深度 — <strong>部分缓释</strong></td></tr>
+              <tr><td>竞争 / 颠覆</td><td>Z 世代消费迁移到数字收藏品 / 游戏</td><td>L</td><td>M</td><td>Pop Mart 自身布局数字资产 — <strong>部分缓释</strong></td></tr>
+              <tr><td>ESG / 声誉</td><td>仿冒品扩散 + 盲盒"诱导消费"指控</td><td><strong>H</strong></td><td>M</td><td>防伪 + 监管合作 — <strong>部分缓释</strong></td></tr>
+              <tr><td>治理 / 关键人</td><td>王宁个人风险 / 健康 / 退休</td><td>L</td><td><strong>H</strong></td><td>团队相对稳定 — <strong>部分缓释</strong></td></tr>
+              <tr><td>地缘 / 宏观</td><td>中国宏观经济疲软 / 消费降级</td><td>M</td><td>M</td><td>海外占比上升 — <strong>部分缓释</strong></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <!-- Section 7 -->
+        <section id="s7">
+          <h2>7. Key Watch Items & Recommendation</h2>
+
+          <h3>7.1 Key Watch Items — 让你改变看法的事件</h3>
+          <table>
+            <thead><tr><th>Item</th><th>方向</th><th>If observed</th><th>对 thesis 的影响</th></tr></thead>
+            <tbody>
+              <tr><td>Labubu 单 IP 月度营收 YoY</td><td>Bull</td><td>&gt; +30% 持续</td><td>Labubu 仍是引擎，bull #1 强化</td></tr>
+              <tr><td>Labubu 单 IP 月度营收 YoY</td><td>Bear</td><td>&lt; +15% 或转负</td><td>验证"单 IP 集中度" bear #1</td></tr>
+              <tr><td>海外营收占比（FY26 末）</td><td>Bull</td><td>&gt; 55%</td><td>全球化叙事兑现，bull #3 验证</td></tr>
+              <tr><td>海外营收占比</td><td>Bear</td><td>&lt; 50%</td><td>海外增长降速，依赖中国市场风险加大</td></tr>
+              <tr><td>"次梯队 IP"合计增速（FY26）</td><td>Bull</td><td>&gt; +30%</td><td>IP 矩阵分散化兑现，bull #2 强化</td></tr>
+              <tr><td>"次梯队 IP"合计增速</td><td>Bear</td><td>持平或下降</td><td>赛马机制失效，Labubu 之后无人接力</td></tr>
+              <tr><td>Labubu 主力款二级价格</td><td>Bull</td><td>稳在 ¥600-800</td><td>二级市场企稳，泡沫破裂 thesis 失效</td></tr>
+              <tr><td>Labubu 主力款二级价格</td><td>Bear</td><td>&lt; ¥500（低于一级零售价）</td><td>收藏价值崩塌</td></tr>
+              <tr><td>2026 Q1/Q2 实际 vs +20% 指引</td><td>Bull</td><td>&gt; +30%</td><td>管理层保守，估值修复</td></tr>
+              <tr><td>2026 Q1/Q2 实际 vs +20% 指引</td><td>Bear</td><td>&lt; +15%</td><td>验证"高速增长讲完"</td></tr>
+              <tr><td>新 IP 矩阵是否有 ¥10B+ 级黑马</td><td>Bull</td><td>至少 1 个新 IP 入 ¥10B</td><td>赛马机制兑现，估值锚固</td></tr>
+              <tr><td>新 IP 矩阵</td><td>Bear</td><td>所有非 Labubu IP &lt; ¥5B</td><td>平台 thesis 破裂</td></tr>
+              <tr><td>盲盒模式监管动态</td><td>Bear</td><td>欧盟 / 美国出台限制</td><td>全球化叙事直接受挫</td></tr>
+            </tbody>
+          </table>
+
+          <h3>7.2 Confidence Statement</h3>
+          <ul>
+            <li><strong>Bull case 整体强度：MEDIUM-HIGH</strong> ——全球玩具 #2 地位、72% GM、海外 +292%、200+ 艺术家网络、王宁 15 年决策一致性——5 条 thesis 都有<strong>真实数据支撑</strong>。Pop Mart 是少数中国消费品牌完成全球化兑现的样本</li>
+            <li><strong>Bear case 整体强度：MEDIUM-HIGH</strong> ——Labubu 集中度、增长断崖、估值过高、二级市场降温、监管风险——bear case 大部分是<strong>已发生 / 正在发生</strong>的结构性问题。这是一只"两边论据都很强"的争议股</li>
+          </ul>
+
+          <h4>关键信息缺口</h4>
+          <ol>
+            <li>"次梯队 IP"（Skullpanda / Dimoo / Crybaby）的精确营收 breakdown 未充分披露</li>
+            <li>海外各国 / 城市 / 渠道的同店销售数据未披露</li>
+            <li>Labubu 一级 / 二级销售的 split 未披露（用于评估"二级泡沫"对一级实际打击）</li>
+            <li>仿冒品对营收的实际影响量化数据缺失</li>
+            <li>2026 指引 +20% 的内部假设（IP 组合 / 地理组合 / 价格变动）未明示</li>
+          </ol>
+
+          <h4>未能解决的矛盾</h4>
+          <p>
+            "FY25 营收 +185% 超预期" vs "FY25 业绩日股价 -22%" vs "2026 指引仅 +20%" 三者构成一个核心矛盾：<strong>财报数据是历史最好，但市场反应是历史最差</strong>。这种 disconnect 意味着市场已经在按"周期顶部"定价，而管理层指引也某种程度上确认了这个判断。可证伪点：如果 H1 2026 实际超 +30%，市场可能重新定价；如果不及 +15%，bear thesis 全面启动。
+          </p>
+
+          <h3>7.3 Recommendation</h3>
+          <p>本备忘录<strong>不给出价格目标，不给出 buy/sell 二元结论</strong>。</p>
+          <h4>Pop Mart 适合什么样的投资人</h4>
+          <ul>
+            <li>✅ <strong>相信中国 IP 全球化叙事的成长型投资人</strong> —— 把 Pop Mart 当作中国软实力出海的核心标的，能接受 18 个月的盘整</li>
+            <li>✅ <strong>主题型 / 行业基金</strong> —— Z 世代消费、China-overseas、IP 平台等主题持仓配置</li>
+            <li>✅ <strong>事件驱动型投资人</strong> —— 跟踪每季出海销量公告、新 IP 发布、王宁路演等催化剂</li>
+          </ul>
+          <h4>Pop Mart 不适合什么样的投资人</h4>
+          <ul>
+            <li>❌ <strong>价值投资者</strong> —— 100x P/E 按格雷厄姆标准完全不可接受</li>
+            <li>❌ <strong>周期性资本品反感者</strong> —— IP 经济周期性极强（参考迪士尼、孩之宝）</li>
+            <li>❌ <strong>严格 ESG 基金</strong> —— 盲盒类产品有"诱导赌博式消费"争议（多国监管讨论中）</li>
+          </ul>
+          <h4>在什么条件下会变得更适合 / 更不适合投资</h4>
+          <p>
+            如果 H1 2026 实际营收增长 > +30% + 新 IP 中至少 1 个进入 ¥10B 级别 + 海外占比突破 55% → <strong>bull case 全面强化，估值有上行空间</strong>。反之，<strong>如果 H1 2026 增长 < +15% + Labubu 占比超 45% + Skullpanda/Dimoo 等次梯队 IP 增长停滞 → bear case 全面启动，估值重估难免</strong>。
+          </p>
+          <h4>建议的下一步研究 / 行动</h4>
+          <ol>
+            <li><strong>核对 FY2025 完整年报（HKEX 披露）</strong>—— 补全各 IP / 地理 / 渠道的 segment breakdown</li>
+            <li><strong>跟踪 H1 2026 业绩</strong>（约 2026.08）—— 验证 +20% 指引是保守口径还是真实下行</li>
+            <li><strong>建立 Labubu 二级市场跟踪表</strong>：每月监测主力款（薄荷色 / 月影假面 / 等）二级价</li>
+            <li><strong>跟踪海外渠道扩张</strong>：每季新增 Robo Shop / 实体店 / 国家数</li>
+            <li><strong>监管动态</strong>：中国 + 欧盟 + 美国对盲盒商业模式的法规变化</li>
+          </ol>
+        </section>
+
+        <hr />
+        <p class="text-sm text-[var(--text-faint)]" style="font-style: italic;">
+          Draft prepared as qualitative investment memorandum. Does not contain price targets or valuation multiples. All figures subject to independent verification. Data current as of 2026.06.01. Generated by Pitch Me Now.
+        </p>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="px-6 md:px-12 py-12 mt-12 border-t border-[var(--border)]">
+    <div class="max-w-[1400px] mx-auto grid md:grid-cols-2 gap-12">
+      <div>
+        <div class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)] mb-4">Sources（主要）</div>
+        <ul class="font-cn text-xs space-y-2 text-[var(--text-muted)]">
+          <li>· Pop Mart 9992.HK 年报与中期报告（2025.08 / 2026.03）</li>
+          <li>· 王宁新华网专访（2025.07）/ 36氪 / 前瞻经济学人 / 第一上海证券（2025.08）</li>
+          <li>· 华尔街见闻 / 上海证券报 / 21世纪经济报道（2026.03 业绩点评）</li>
+          <li>· Time Magazine "Inside Pop Mart's Global Toy Takeover"（2025）</li>
+          <li>· SCMP Wang Ning Profile / S&P Global / Bloomberg Billionaires Index</li>
+          <li>· Verified Market Research / NPD / 麦肯锡 / 艾瑞 行业报告</li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-mono text-xs uppercase tracking-widest text-[var(--text-faint)] mb-4">Disclaimer</div>
+        <p class="font-cn text-xs leading-relaxed text-[var(--text-faint)]">
+          Not investment advice. Data current as of 2026.06.01. All figures subject to independent verification.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const tocLinks = document.querySelectorAll('.toc-item');
+    const sections = document.querySelectorAll('article section[id]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          tocLinks.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === '#' + id));
+        }
+      });
+    }, { rootMargin: '-30% 0% -60% 0%' });
+    sections.forEach((s) => observer.observe(s));
+  </script>
+</body>
+</html>
